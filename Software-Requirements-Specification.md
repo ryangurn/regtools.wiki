@@ -12,6 +12,7 @@
 |---|---|---|
 |2020-02-13|OM|created initial document|
 |2020-02-13|OM/JG|created first version of the Concept of Operations|
+|2020-02-13|JG|added more operational scenarios|
 
 ## The Concept of Operations
 
@@ -32,7 +33,7 @@ The target user for r3gT0Ols is CIS students at the University of Oregon, althou
 The student use mode will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. The testing mode will be used solely by Developers and Administrators for testing new features and bug checking during development.  
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
-#### Case A: First Launch
+#### Case A: First launch
 
 **Preconditions:** A CIS student at the University of Oregon has logged in to DuckWeb and have downloaded their unofficial transcript in HTML format. 
 
@@ -42,9 +43,9 @@ The student use mode will be the primary mode of operation, providing the studen
 3. The system processes the file, generating a user profile that stores their course history and major/degree progress.
 4. The user is now ready to use all functionality of the system.
 
-**Postconditions:** The students data is loaded into the system and readily available upon the next use
+**Postconditions:** The student's data is loaded into the system and readily available upon the next use
 
-#### Case B: Adding Courses to Watchlist
+#### Case B: Adding courses to the watchlist
 
 **Preconditions:** The student knows which courses they wish to monitor for future registration.
 
@@ -55,6 +56,23 @@ The student use mode will be the primary mode of operation, providing the studen
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
  
+#### Case C: Importing a new transcript
+
+**Preconditions:** The student has finished new courses since first importing their unofficial transcript and has manually downloaded it in HTML format from Duckweb.
+
+1. The user launches r3gT0Ols, clicks on the 'import transcript' button, and chooses the file.
+2. The system reads the file and updates the user profile as appropriate (e.g. adding to their course history, checking off major requirements, etc.)
+3. The user may now use the program with up-to-date information for degree roadmaps and course recommendations.
+
+**Postconditions:** The student's data is updated and ready for future use with all system functions.
+
+#### Case D: Class availability notifications
+
+**Preconditions:** The student has added courses to the waitlist for monitoring
+
+1. The user launches r3gT0Ols and leaves it open.
+   * [optional requirement] The user may also enable an option to have r3gT0Ols always be running in the background.
+2. 
 
 ## Specific Requirements
 
