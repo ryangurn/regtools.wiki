@@ -1,4 +1,4 @@
-# r3gt0Ols Project Plan
+# Project Plan
 
 ## Revision History
 | Date | Author | Description |
