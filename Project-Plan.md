@@ -81,9 +81,17 @@ In summary, Discord will act as real time conversation that takes place asynchro
 ![Gantt Chart](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Gantt%20Chart.png)
 ![PERT Chart](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Pert%20Chart.png)
 
+
 |Task|Date Assigned|Date Completed|Time Spent| Completed By|
 |---|---|---|---|---|
-|First Group Meeting|2020-02-12|2020-02-13|4 Hours| ALL|
+|First Group Meeting|2/12/20|2/13/20|4 Hours| All Staff|
+|Initial Documents|2/13/20|2/14/20|20+ staff hours| All Staff|
+|SRS|2/13/20|N/A|10+ staff hours| N/A|
+|SDS|2/13/20|N/A|10+ staff hours| N/A|
+|Project Plan|2/13/20|N/A|4 hours| N/A|
+|Web Scraping|2/14/20|N/A|10 staff hours| N/A|
+|More will be added below as the development and design processes more.|
+
 ## Rationale
 We have agreed as a group that attempting to use Incremental Development to build this application, which will include building a variety of prototypes that we will end up molding into the final codebase. We are attempting to build an application that the University of Oregon could decide to implement for all students, however for this project we are restricting ourselves to computer science majors. We plan to have various components of this application that are going to be developed in tandem, which adds some extra complexity. We are aiming to ensure that we reduce complexity as much as possible to allow each module to handle their specific task and not much else. This means that when it comes to decisions about coding we will be working to produce weak coupling with other modules and strong cohesion within modules. We want to ensure that this application is as modular as possible and would be compatible with a server environment if desired. 
 
