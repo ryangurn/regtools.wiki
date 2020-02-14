@@ -28,6 +28,8 @@ The system, r3gT0Ols, is being created with the intent of providing CIS students
 ### User Classes
 The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration 
+* * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major.
+* * The student has to be able to get a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.   
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features
 
 ### Modes of Operation
