@@ -36,7 +36,7 @@ The target user for r3gT0Ols is CIS students at the University of Oregon, althou
 ### Modes of Operation
 The student use mode will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. Student mode would be in charge of creating the schedule for the student through the schedule builder functionality. The student would also have an information view that the student can use to browse all of the credit/course/time information for the available courses.
 
-The testing mode will be used solely by Developers and Administrators for testing new features and bug checking during development. It will be its own configuration, and will contain a UI that can be easily used by developers and with administers to make changes. 
+The testing mode will be used solely by Developers and Administrators for testing new features and bug checking during development. It will be its own configuration, and will contain a UI that can be easily used by developers and with administers to make changes. This can change settings in the parser as well as what links that are going to be accessed when building the schedules.   
  
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
