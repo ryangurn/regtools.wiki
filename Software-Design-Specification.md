@@ -18,6 +18,7 @@
 | 2/13/2020 | sl     | Initial SDS Template |
 | 2/13/2020 | sl     | SDS Rough Draft      |
 | 2/14/2020 | jg | Updated formatting, Migrated software module descriptions to the appropriate section, added basic acknowledgements, added brief rough draft of software architecture section |
+| 2/14/2020 | rg | moving changes over from gd |
 
 ## 2. System Overview
 
