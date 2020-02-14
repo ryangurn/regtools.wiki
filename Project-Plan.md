@@ -3,9 +3,12 @@
 ## Revision History
 | Date | Author | Description |
 | -- | -- | -- |
-| 2/13/2020 | rg | initial document creation |
+| 2/13/2020 | rg | initial document creation, team organization, design making considerations |
 
 ## Team Organization
+Our team has decided that we will work together for the majority of the work. No single person will do all of the work. We have decided that for smaller tasks we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do over sight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that ever team member understands the full breath of the application.
+
+Each member of the team will be responsible for updating documentation for the portions of the application that they work on as well as updating the time log for each task. Tasks will be divided up in a first come first serve way, where all tasks will be posted on a github wiki page and then each team member will be able to assign themselves to the tasks. When no team member is assigned the person doing oversight will assign a team member to the task.
 
 ## Design Making Considerations
 There is no single decision maker within our group, we all work together to come to a consensus on what to develop based on the plan, requirements, and design specification. All decisions regarding design are intended to be worked on as a group to ensure that the integration is seamless. We will settle any disputes by a simple majority vote, however it is unlikely that this will occur. 
@@ -37,6 +40,21 @@ Can a standalone prototype be developed within the given time?
 
 
 ## Communication Procedures
+We as a team have consolidated out communication process to the following.
+
+1. First we expect most ideas to start with conversation.
+* If conversation happens in person we will take notes and continue the conversation online with Discord.
+* Online conversation that didn't originate in discord should be copied into or noted in Discord for logistics. Group members involved will be mentioned using '@' which will trigger a Discord notification. Discord notifications will send to their PC and Phone immediately in a manner similar to a text message.
+2. If necessary the conversation will ensue and become formalized via the Github wiki by generating a task within the tasks list. 
+* We monitor the task(s) and their progress officially via Github wiki or through discord communications.
+* All formal decisions will be noted via Github and Discord to ensure consistency among team members and to divide work in an equitable way.
+3. Team members will be assigned to specific task(s) if necessary and will record official progress on the task tracker within Github wiki.
+* The Github task tracker page will change states and have tags denoting what state it is currently in.
+* Things like work in progress, testing, waiting, etc;
+4. When completed and integrated as intended the task will be marked as closed in github.
+
+In summary, Discord will act as real time conversation that takes place asynchronously but allows for all of us to keep track of conversations. Discord will act as an extension of in person interactions allowing them to take place from great distances by providing text and voice communication. Then the information that gets refined from those conversations via discord and in person interactions is formalized in the Github task tracker page and progress is tracked from there.
+
 
 ## Milestones
 * Successfully scraped/parsed data
