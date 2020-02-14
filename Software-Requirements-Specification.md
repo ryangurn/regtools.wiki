@@ -47,7 +47,9 @@ Preconditions: The student knows which courses they wish to monitor for future r
 2. The system displays a list of courses for students to add to the watchlist.
 3. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
 4. The user exits the 'add courses' interface.
- 
+
+Postconditions: The system is now constantly monitoring courses on the watchlist for changes in availability.
+
 
 ## Specific Requirements
 
