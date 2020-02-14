@@ -15,8 +15,8 @@
 
 | Date    | Author | Description          |
 | ------- | ------ | -------------------- |
-| 2/13/20 | sl     | Initial SDS Template |
-| 2/13/20 | sl     | SDS Rough Draft      |
+| 2/13/2020 | sl     | Initial SDS Template |
+| 2/13/2020 | sl     | SDS Rough Draft      |
 
 ## 2. System Overview
 
