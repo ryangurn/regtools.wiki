@@ -6,6 +6,9 @@
 | 2/13/2020 | rg | initial document creation |
 
 ## Team Organization
+Our team has decided that we will work together for the majority of the work. No single person will do all of the work. We have decided that for smaller tasks we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do over sight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that ever team member understands the full breath of the application.
+
+Each member of the team will be responsible for updating documentation for the portions of the application that they work on as well as updating the time log for each task. Tasks will be divided up in a first come first serve way, where all tasks will be posted on a github wiki page and then each team member will be able to assign themselves to the tasks. When no team member is assigned the person doing oversight will assign a team member to the task.
 
 ## Design Making Considerations
 There is no single decision maker within our group, we all work together to come to a consensus on what to develop based on the plan, requirements, and design specification. All decisions regarding design are intended to be worked on as a group to ensure that the integration is seamless. We will settle any disputes by a simple majority vote, however it is unlikely that this will occur. 
