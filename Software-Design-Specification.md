@@ -15,6 +15,7 @@
 ## 3. Software Architecture
 
 ## 4. Software Modules
+![DataFlowDiagram](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Data%20Flow%20Diagram.png)
 
 ### 4.1 Module Name
 
