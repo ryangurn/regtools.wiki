@@ -79,6 +79,7 @@ In summary, Discord will act as real time conversation that takes place asynchro
 
 #### Build Plan
 ![Gantt Chart](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Gantt%20Chart.png)
+![PERT Chart](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Pert%20Chart.png)
 
 |Task|Date Assigned|Date Completed|Time Spent| Completed By|
 |---|---|---|---|---|
