@@ -69,11 +69,30 @@ The student use mode will be the primary mode of operation, providing the studen
 
 #### Case D: Class availability notifications
 
-**Preconditions:** The student has added courses to the waitlist for monitoring
+**Preconditions:** The student has added courses to the waitlist for monitoring.
 
 1. The user launches r3gT0Ols and leaves it open.
    * [optional requirement] The user may also enable an option to have r3gT0Ols always be running in the background.
-2. 
+2. r3gT0Ols periodically checks classes.uoregon.edu, updating its course database with the latest availability information.
+3. When a class that is on the watchlist meets the following conditions, the system will alert the user with a notification on their device/via email.
+  * A course has become full and no longer has any seats open for registration
+  * The number of open seats in a course has fallen to a specified threshold
+  * A course has become available again when it was previously full (due to added seats or students dropping)
+4. The student may open Duckweb to act on the alert (or know that one of their options have been eliminated).
+
+**Postconditions:** r3gT0Ols continues to monitor for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
+
+#### Case E: Viewing major/degree progress and potential roadmaps
+
+**Preconditions:** The student has imported an up-to-date transcript to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
+
+1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
+2. The system initially displays a list of CIS degree requirements that have been met and are yet to be met by the user.
+3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, etc.
+4. The system, using the conditions that were input and existing profile data, generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
+5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
+
+**Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
 
 ## Specific Requirements
 
