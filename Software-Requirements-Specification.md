@@ -1,18 +1,18 @@
 # SRS
 |Authors|Key|
 |---|---|
-|Ryan Gurnick|RG|
-|Joseph Goh|JG|
-|Samuel Lundquist|SL|
-|Mason Sayyadi|MS|
-|Owen McEvoy|OM|
+|Ryan Gurnick|rg|
+|Joseph Goh|jg|
+|Samuel Lundquist|sl|
+|Mason Sayyadi|ms|
+|Owen McEvoy|om|
 
 ## SRS Revision History
 |Date|Author|Description|
 |---|---|---|
-|2020-02-13|OM|created initial document|
-|2020-02-13|OM/JG|created first version of the Concept of Operations|
-|2020-02-13|JG|added more operational scenarios|
+|02/13/2020|om|created initial document|
+|02/13/2020|om/jg|created first version of the Concept of Operations|
+|02/13/2020|jg|added more operational scenarios|
 
 ## The Concept of Operations
 
