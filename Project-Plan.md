@@ -51,7 +51,7 @@ We as a team have consolidated out communication process to the following.
 3. Team members will be assigned to specific task(s) if necessary and will record official progress on the task tracker within Github wiki.
 * The Github task tracker page will change states and have tags denoting what state it is currently in.
 * Things like work in progress, testing, waiting, etc;
-When completed and integrated as intended the thread will be closed.
+4. When completed and integrated as intended the task will be marked as closed in github.
 
 In summary, Discord will act as real time conversation that takes place asynchronously but allows for all of us to keep track of conversations. Discord will act as an extension of in person interactions allowing them to take place from great distances by providing text and voice communication. Then the information that gets refined from those conversations via discord and in person interactions is formalized in the Github task tracker page and progress is tracked from there.
 
