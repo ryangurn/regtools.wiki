@@ -4,6 +4,7 @@
 | Date | Author | Description |
 | -- | -- | -- |
 | 2/13/2020 | rg | initial document creation, team organization, design making considerations |
+| 2/13/2020 | ms | adding milestones | 
 
 ## Team Organization
 Our team has decided that we will work together for the majority of the work. No single person will do all of the work. We have decided that for smaller tasks we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do over sight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that ever team member understands the full breath of the application.
