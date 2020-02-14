@@ -28,16 +28,25 @@ The system is being created with the intent to provide CIS students with quick a
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
 #### Case A: First Launch
-Preconditions: A student at the University of Oregon logs in to DuckWeb and downloads their unofficial transcript. 
-1. The student then launches regTools for the first time and imports their transcript 
-2. After the system collects relevant data it provides the student with a list of classes, their corresponding professors, and a brief description of each class
-3. The student closes the application
+
+Preconditions: A CIS student at the University of Oregon has logged in to DuckWeb and have downloaded their unofficial transcript in HTML format. 
+
+1. The user launches r3gT0Ols for the first time.
+2. The system performs initial information scraping to build a database of courses.
+3. The system prompts the user to import their transcript file and the user does so.
+3. The system processes the file, generating a user profile that stores their course history and major/degree progress.
+4. The user is now ready to use all functionality of the system.
+
 Postconditions: The students data is loaded into the system and readily available upon the next use
 
-#### Case B: 
+#### Case B: Adding Courses to Watchlist
 
+Preconditions: The student knows which courses they wish to monitor for future registration.
 
-
+1. The user launches r3gT0Ols and clicks on the 'add courses' button.
+2. The system displays a list of courses for students to add to the watchlist.
+3. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
+4. The user exits the 'add courses' interface.
  
 
 ## Specific Requirements
