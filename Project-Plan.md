@@ -40,6 +40,21 @@ Can a standalone prototype be developed within the given time?
 
 
 ## Communication Procedures
+We as a team have consolidated out communication process to the following.
+
+1. First we expect most ideas to start with conversation.
+* If conversation happens in person we will take notes and continue the conversation online with Discord.
+* Online conversation that didn't originate in discord should be copied into or noted in Discord for logistics. Group members involved will be mentioned using '@' which will trigger a Discord notification. Discord notifications will send to their PC and Phone immediately in a manner similar to a text message.
+2. If necessary the conversation will ensue and become formalized via the Github wiki by generating a task within the tasks list. 
+* We monitor the task(s) and their progress officially via Github wiki or through discord communications.
+* All formal decisions will be noted via Github and Discord to ensure consistency among team members and to divide work in an equitable way.
+3. Team members will be assigned to specific task(s) if necessary and will record official progress on the task tracker within Github wiki.
+* The Github task tracker page will change states and have tags denoting what state it is currently in.
+* Things like work in progress, testing, waiting, etc;
+When completed and integrated as intended the thread will be closed.
+
+In summary, Discord will act as real time conversation that takes place asynchronously but allows for all of us to keep track of conversations. Discord will act as an extension of in person interactions allowing them to take place from great distances by providing text and voice communication. Then the information that gets refined from those conversations via discord and in person interactions is formalized in the Github task tracker page and progress is tracked from there.
+
 
 ## Milestones
 * Successfully scraped/parsed data
