@@ -1,4 +1,4 @@
-# SRS
+# Software Requirements Specification
 |Authors|Key|
 |---|---|
 |Ryan Gurnick|rg|
