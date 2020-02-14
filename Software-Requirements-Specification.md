@@ -1,32 +1,35 @@
-# SRS
+# Software Requirements Specification
 |Authors|Key|
 |---|---|
-|Ryan Gurnick|RG|
-|Joseph Goh|JG|
-|Samuel Lundquist|SL|
-|Mason Sayyadi|MS|
-|Owen McEvoy|OM|
+|Ryan Gurnick|rg|
+|Joseph Goh|jg|
+|Samuel Lundquist|sl|
+|Mason Sayyadi|ms|
+|Owen McEvoy|om|
 
 ## SRS Revision History
 |Date|Author|Description|
 |---|---|---|
-|2020-02-13|OM|created initial document|
-|2020-02-13|OM/JG|created first version of the Concept of Operations|
-|2020-02-13|JG|added more operational scenarios|
+|02/13/2020|om|created initial document|
+|02/13/2020|om/jg|created first version of the Concept of Operations|
+|02/13/2020|jg|added more operational scenarios|
 
 ## The Concept of Operations
 
 ### Current System or Situation
-To register for classes at the University of Oregon, CIS students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes. 
+To register for classes at the University of Oregon, CIS students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective schedules in an easy and simple way. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes. 
 
 ### Justification for a New System
-In order to determine which classes to select for the next term a CIS student must thoroughly review the CIS departments _Degree Overview_ which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take up to two weeks. Furthermore, class registration typically takes place during a time where students are stressed out from working on final projects and preparing for finals. 
+In order to determine which classes to select for the next term a CIS student must thoroughly review the CIS departments _Degree Overview_ which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take up to two weeks. Class registration typically takes place during a time where students are stressed out from working on final projects and preparing for finals. 
 
 ### Operational Features of the Proposed System
-The system, r3gT0Ols, is being created with the intent of providing CIS students with quick and reliable assistance during registration periods. The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening. 
+The system, r3gT0Ols, is being created with the intent of providing CIS students with quick and reliable assistance during registration periods. The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening. Furthermore, the system will only suggest classes that the student is actually eligible for, unlike schedule builder. 
+
 ### User Classes
 The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration 
+* * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major.
+* * The student has to be able to get a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.   
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features
 
 ### Modes of Operation
@@ -68,11 +71,30 @@ The student use mode will be the primary mode of operation, providing the studen
 
 #### Case D: Class availability notifications
 
-**Preconditions:** The student has added courses to the waitlist for monitoring
+**Preconditions:** The student has added courses to the waitlist for monitoring.
 
 1. The user launches r3gT0Ols and leaves it open.
    * [optional requirement] The user may also enable an option to have r3gT0Ols always be running in the background.
-2. 
+2. r3gT0Ols periodically checks classes.uoregon.edu, updating its course database with the latest availability information.
+3. When a class that is on the watchlist meets the following conditions, the system will alert the user with a notification on their device/via email.
+  * A course has become full and no longer has any seats open for registration
+  * The number of open seats in a course has fallen to a specified threshold
+  * A course has become available again when it was previously full (due to added seats or students dropping)
+4. The student may open Duckweb to act on the alert (or know that one of their options have been eliminated).
+
+**Postconditions:** r3gT0Ols continues to monitor for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
+
+#### Case E: Viewing major/degree progress and potential roadmaps
+
+**Preconditions:** The student has imported an up-to-date transcript to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
+
+1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
+2. The system initially displays a list of CIS degree requirements that have been met and are yet to be met by the user.
+3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, etc.
+4. The system, using the conditions that were input and existing profile data, generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
+5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
+
+**Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
 
 ## Specific Requirements
 
