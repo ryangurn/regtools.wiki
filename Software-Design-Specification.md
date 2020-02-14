@@ -9,8 +9,11 @@
 | Date    | Author | Description          |
 | ------- | ------ | -------------------- |
 | 2/13/20 | SL     | Initial SDS Template |
+| 2/13/20 | SL     | SDS Rough Draft      |
 
 ## 2. System Overview
+
+This project is designed to be a class registration and planning assistant for CIS students. It provides useful information to the student about what classes are available and how often they are offered. Users will also be able to structure a course roadmap for their college career based on their current status within the major. The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit from duckweb if they choose to provide it.
 
 ## 3. Software Architecture
 
