@@ -1,4 +1,11 @@
 # Software Design Specification
+|Authors|Key|
+|---|---|
+|Ryan Gurnick|rg|
+|Joseph Goh|jg|
+|Samuel Lundquist|sl|
+|Mason Sayyadi|ms|
+|Owen McEvoy|om|
 
 ## Table of Contents
 
@@ -8,8 +15,8 @@
 
 | Date    | Author | Description          |
 | ------- | ------ | -------------------- |
-| 2/13/20 | SL     | Initial SDS Template |
-| 2/13/20 | SL     | SDS Rough Draft      |
+| 2/13/20 | sl     | Initial SDS Template |
+| 2/13/20 | sl     | SDS Rough Draft      |
 
 ## 2. System Overview
 
