@@ -5,4 +5,4 @@
 | Week 1 | Project Plan (initial document)| in progress | rg, ms | 2/13/20 | 3 | 2/19/20 | N/A | N/A | N/A | N/A | N/A | This will include the design considerations, team organization, communication procedure, project rationale and more |
 | Week 1 | SRS (initial document)| in progress | om, jg | 2/13/20 | 10 | 2/19/20 | N/A | N/A | N/A | N/A | N/A | |
 | Week 1 | SDS (initial document) | in progress | sl | 2/13/20 | 10-15 | 2/19/20 | N/A | N/A | N/A | N/A | N/A | |
-| Week 1 | Initial Prototype of data scraper | rg, sl | 2/13/20 | 5-8 | 2/17/20 | N/A | N/A | N/A | N/A | N/A | |
+| Week 1 | Initial Prototype of data scraper | rg, sl | 2/13/20 | 5-8 | 2/17/20 | N/A | N/A | N/A | N/A | N/A | N/A | |
