@@ -12,14 +12,15 @@
 | -- | -- | -- |
 | 2/13/2020 | rg | initial document creation, team organization, design making considerations |
 | 2/13/2020 | ms | adding milestones | 
+| 2/14/2020 | jg | Updated overall formatting |
 
 ## Team Organization
-Our team has decided that we will work together for the majority of the work. No single person will do all of the work. We have decided that for smaller tasks we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do over sight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that ever team member understands the full breath of the application.
+Our team has decided that we will work together for the majority of the work. No single person will do all of the work. We have decided that for smaller tasks we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
 
 Each member of the team will be responsible for updating documentation for the portions of the application that they work on as well as updating the time log for each task. Tasks will be divided up in a first come first serve way, where all tasks will be posted on a github wiki page and then each team member will be able to assign themselves to the tasks. When no team member is assigned the person doing oversight will assign a team member to the task.
 
 ## Design Making Considerations
-There is no single decision maker within our group, we all work together to come to a consensus on what to develop based on the plan, requirements, and design specification. All decisions regarding design are intended to be worked on as a group to ensure that the integration is seamless. We will settle any disputes by a simple majority vote, however it is unlikely that this will occur. 
+There is no single decision maker within our group, we all work together to come to a consensus on what to develop based on the plan, requirements, and design specification. All decisions regarding design are intended to be worked on as a group to ensure that the integration is seamless. We will settle any disputes by a simple majority vote, however it is unlikely that this will occur.
 
 When we are working through making decisions we will attempt to make decisions based on the following criteria:
 
@@ -69,7 +70,6 @@ In summary, Discord will act as real time conversation that takes place asynchro
 * Successfully scraped/parsed data\t\t(PROJECTED :: ~ 02/19/2020)
 * * Has tables populated with the class/major data that will be needed for the project.
 * Created UI (Tkinter) (PROJECTED :: ~ 02/24/2020)
-* *
 * Working Prototype 1 (PROJECTED :: ~ 02/28/2020)
 * Completed basic backend functionality (PROJECTED :: ~ 03/04/2020)
 * Debugged all major error test cases (PROJECTED :: ~ 03/08/2020)
@@ -89,8 +89,10 @@ We have agreed as a group that attempting to use Incremental Development to buil
 
 With this specific project our two main goals that are moving us forward would be our desire to make this application something that the University of Oregon could introduce to all of the students enrolled. Secondly, we are attempting to build this application in such a way that it can be expanded/extended with ease to aid in the largest part of the application development cycle, maintenance. 
 
-## Risk Strategies
-In developing this application there are various risks that could hinder us from being able to fully complete the application. First, we anticipate that building a desktop application rather than a website or cloud based application will cause the user some additional issues. In dealing with this risk we plan to build a system that can have the functionality to work with a remote server and constantly communicate over the internet, however that will not be showcased in this project. Secondly, as with any project there is always risk that we will underestimate the amount of time that a specific task will take. For this reason we have set strict deadlines with plenty of time built in for troubleshooting and debugging. In addition we structured the development of this application in such a way that for larger modules there will be multiple team members working on the development at any given time. We want to “cross-train” our on team members so that all of us are more than comfortable with working on any component of this application. 
 
-Dealing with various risks we will attempt to be very flexible in our implementation as well as software architecture so that if we need to change direction it can be done with ease.
+## Risk Strategies
+We have agreed as a group that attempting to use Incremental Development to build this application, which will include building a variety of prototypes that we will end up molding into the final codebase. We are attempting to build an application that the University of Oregon could decide to implement for all students, however for this project we are restricting ourselves to computer science majors. We plan to have various components of this application that are going to be developed in tandem, which adds some extra complexity. We are aiming to ensure that we reduce complexity as much as possible to allow each module to handle their specific task and not much else. This means that when it comes to decisions about coding we will be working to produce weak coupling with other modules and strong cohesion within modules. We want to ensure that this application is as modular as possible and would be compatible with a server environment if desired. 
+
+With this specific project our two main goals that are moving us forward would be our desire to make this application something that the University of Oregon could introduce to all of the students enrolled. Secondly, we are attempting to build this application in such a way that it can be expanded/extended with ease to aid in the largest part of the application development cycle, maintenance. 
+
 
