@@ -48,41 +48,64 @@ The **Interface Accumulation Modules** will periodically gather and send data to
 Work in progress
 
 ## 4. Software Modules
+
 ### Information Accumulation Modules
+
 #### Transcript Ingestion Interface
+
 **Purpose:** The purpose of this module is to parse through the student’s transcript to determine which classes the student has taken and which classes the student still needs to take. It plays a vital role in filtering the data that is ultimately passed into the Class & Status Store.
+
 **Interactions:** This module is triggered into execution by the Data Processing Scheduler.
+
 **Rationale:** Work in progress
 
 #### Class Web Scraper
+
 **Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This will capture information such as lecture/lab times and course information. Collection of this information is crucial to the rest of the system functioning with accuracy.
+
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
+
 **Rationale:** Work in progress
 
 #### Data Processing Scheduler
+
 **Purpose:** The purpose of this module is to trigger other modules within the information and accumulation component to perform data retrieval which will be used to update the class & status data store. This allows updates to any data to be done in a clean and concise manner. It operates as a clock to ensure that the correct data is collected at the proper time and stored to the correct location.
+
 **Interactions:** The data processing scheduler will be the code that triggers the class web scraper and the transcript ingestion interface. 
+
 **Rationale:** Work in progress
 
 #### Class & Status Data Store
+
 **Purpose:** The purpose of the Class & Status Data store is to store the relevant data pertaining to the classes the student must or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
+
 **Interactions:** This module consistently receives fresh data from Information Accumulation modules. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the Student Interaction Center modules. 
+
 **Rationale:** Work in progress
 
 #### Background Notification System
 **Purpose:** This module is here to provide the user with some notification of change of information from classes.uoregon.edu. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user. In most cases this system will just be a daemon that listens in the background as the user is going about their normal life.
+
 **Interactions:** Background notification system relies on the class and status data store to operate properly however it also relies on the data provided by the class web scraper and the transcript ingestion interface. 
+
 **Rationale:** Work in progress
 
 ### Student Interaction Center (UI)
+
 #### Long Term Planning
-**Purpose:** The long term planning module is designed to provide an effective user interface to the student for planning out their long term goals throughout their college career. It will provide information to the student about what terms to take certain classes and how to evenly spread out their computer science classes over four years of education.
+
+**Purpose:** The long term planning module is designed to provide an effective user interface to the student for planning out their long term goals throughout their college career. It will provide information to the student about what terms to take certain classes and how to evenly spread out their 
+computer science classes over four years of education.
+
 **Interactions:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
+
 **Rationale:** Work in progress
 
 #### Class Management
 **Purpose:** The class management system is to aid the student user in determining how many open spots there are in a class, seeing various different options for course scheduling, and gaining and understanding of the information associated with courses.  
+
 **Interactions:** This module will interact with the class and status data store, mainly to gather class information and allow the student user to monitor courses that are of interest. 
+
 **Rationale:** Work in progress
 
 ## 5. Operational Scenarios (Use Cases)
