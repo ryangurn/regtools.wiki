@@ -57,8 +57,10 @@ In summary, Discord will act as real time conversation that takes place asynchro
 
 
 ## Milestones
-* Successfully scraped/parsed data (PROJECTED :: ~ 02/19/2020)
+* Successfully scraped/parsed data\t\t(PROJECTED :: ~ 02/19/2020)
+* * Has tables populated with the class/major data that will be needed for the project.
 * Created UI (Tkinter) (PROJECTED :: ~ 02/24/2020)
+* *
 * Working Prototype 1 (PROJECTED :: ~ 02/28/2020)
 * Completed basic backend functionality (PROJECTED :: ~ 03/04/2020)
 * Debugged all major error test cases (PROJECTED :: ~ 03/08/2020)
