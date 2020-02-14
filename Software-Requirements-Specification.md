@@ -30,7 +30,7 @@ The target user for r3gT0Ols is CIS students at the University of Oregon, althou
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration 
 * * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major.
 * * The student has to be able to get a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.   
-* Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features
+* Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program. 
 
 ### Modes of Operation
 The student use mode will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. The testing mode will be used solely by Developers and Administrators for testing new features and bug checking during development.  
