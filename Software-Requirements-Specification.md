@@ -14,6 +14,7 @@
 |02/13/2020|om/jg|created first version of the Concept of Operations|
 |02/13/2020|jg|added more operational scenarios|
 | 2/14/2020 | rg | moving changes over from gd |
+| 2/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
 
 ## The Concept of Operations
 
@@ -21,22 +22,30 @@
 To register for classes at the University of Oregon, CIS students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes.
 
 ### Justification for a New System
-In order to determine which classes to select for the next term a CIS student must thoroughly review the CIS departments _Degree Overview_ which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take up to two weeks. Furthermore, class registration typically takes place during a time where students are stressed out from working on final projects and preparing for finals.
+In order to determine which classes to select for the next term a student must thoroughly review the respective departments _Degree Overview_ which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take up to two weeks. Class registration also typically takes place during a time where students are stressed out from working on their final projects and preparing for finals.
+
+Furthermore, many freshmen and sophomore students have yet to declare their major making it more difficult to select which classes to take. Students end up taking classes, which can cost up to $3000 each, only to find out later in their academic career that the class had no value for their degree. The result of this is that students are forced to spend more money on classes and ultimately have their graduation delayed.  
 
 ### Operational Features of the Proposed System
-The system, r3gT0Ols (regtools), is being created with the intent of providing CIS students with quick and reliable assistance during registration periods. The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening.
+The system, r3gT0Ols (regtools), is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods. 
+
+* The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. 
+* Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
+  * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
+* The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening. 
+* The system will determine the potential scheduling of a specific class by analyzing which terms the class was offered in previous years
 
 ### User Classes
 The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
-* * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major.
-* * The student must be capable of obtaining a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.
+  * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major
+  * The student must be capable of obtaining a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program.
 
 
 ### Modes of Operation
-The student use mode will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. The testing mode will be used solely by Developers and Administrators for testing new features and bug checking during development.
- 
+In this system, regTools, there are two main modes of operation: the student use mode and test mode. The student use mode will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to import their transcript to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. The testing mode will be used solely by Developers and Administrators for testing new features and bug checking during development.
+
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
 #### Case A: First launch
@@ -61,7 +70,7 @@ The student use mode will be the primary mode of operation, providing the studen
 4. The user exits the 'add courses' interface.
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
- 
+
 #### Case C: Importing a new transcript
 
 **Preconditions:** The student has finished new courses since first importing their unofficial transcript and has manually downloaded it in HTML format from Duckweb.
@@ -102,7 +111,21 @@ The student use mode will be the primary mode of operation, providing the studen
 ## Specific Requirements
 Work in progress
 ### External Interfaces (Inputs and Outputs)
-Work in progress
+#### Input
+
+* Transcript Import - When a student wishes to first use the system or update their academic information, they must provide their unofficial transcript. 
+* Majors Shortlist - An undeclared student may select the majors they are considering. They made so through standard input, selecting from a drop down menu, or file input. 
+
+#### Output
+
+* Suggested Class List - When a student selects a term, a list of suggested classes will be provided for that specific term.
+  * Student can choose to have the suggested classes written to a file 
+* 
+
+
+
+
+
 ### Functions
 Work in progress
 ### Usability Requirements
