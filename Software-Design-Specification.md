@@ -19,6 +19,7 @@
 | 2/13/2020 | sl     | SDS Rough Draft      |
 | 2/14/2020 | jg | Updated formatting, Migrated software module descriptions to the appropriate section, added basic acknowledgements, added brief rough draft of software architecture section |
 | 2/14/2020 | rg | moving changes over from gd |
+| 2/18/2020 | jg | Added to overall design rationale section |
 
 ## 2. System Overview
 
@@ -27,9 +28,11 @@ This project is designed to be a class registration and planning assistant for C
 ## 3. Software Architecture
 ### Components and Functionality
 ![Figure 3.1.1 Software Architecture Diagram](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/SoftwareArchitecture-v1.png)
+
 **Figure 3.1.1** Software Architecture Diagram
 
 Below is the set of components as well as a brief description of their function:
+
 _**Information Accumulation Modules**_
 * **Transcript Ingestion Interface:** Parses and interprets transcript files to create a history of courses taken by the user
 * **Class Web Scraper:** Accesses classes.uoregon.edu to scrape course info
@@ -46,7 +49,12 @@ _**Student Interaction Center (UI):**_
 The **Interface Accumulation Modules** will periodically gather and send data to the **Class and Status Data Store**. The **Class and Status Data Store** will be constantly updated and alert the **Background Notification System** as appropriate. The **Student Interaction Center** will take information from the **Class and Status Data Store** for assessment and display to the user.
 
 ### Design Rationale
-Work in progress
+
+_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **Student Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **UI** components ideally would not require significant changes to already existing functions of the **Data Store**.
+
+Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **UI** components require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** components, if an issue in one of the components cause a failure to provide up-to-date information, other components can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
+
+**_WORK IN PROGRESS_**
 
 ## 4. Software Modules
 
