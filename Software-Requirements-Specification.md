@@ -15,6 +15,7 @@
 |02/13/2020|jg|added more operational scenarios|
 | 2/14/2020 | rg | moving changes over from gd |
 | 2/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
+| 2/18/2020 | jg | elaborated on input requirements according to SRS template |
 
 ## The Concept of Operations
 
@@ -111,10 +112,21 @@ In this system, regTools, there are two main modes of operation: the student use
 ## Specific Requirements
 Work in progress
 ### External Interfaces (Inputs and Outputs)
-#### Input
+#### Inputs
 
-* Transcript Import - When a student wishes to first use the system or update their academic information, they must provide their unofficial transcript. 
-* Majors Shortlist - An undeclared student may select the majors they are considering. They made so through standard input, selecting from a drop down menu, or file input. 
+* **Transcript Import**
+  * **Description:** The user may import their unofficial academic transcript to inform the system of the student's course history for use with degree requirements checking and long term planning functionality.
+  * **Source of input:** The user shall download their unofficial transcript from Duckweb and import it via a GUI interface of the system.
+  * **Valid range of input:** The user shall not make any modifications to the formatting of the downloaded transcript.
+  * **Units of measure:** N/A
+  * **Data formats:** HTML
+
+* **Majors Shortlist**
+  * **Description:** The user may select the major(s) they are considering.
+  * **Source of input:** The user shall enter their majors through standard input or by selecting from a GUI drop down menu.
+  * **Valid range of input:** The user shall enter no more than two majors at the same time without resetting existing inputs.
+  * **Units of measure:** N/A
+  * **Data formats:** Text format specified by design for standard input or manual GUI selection
 
 #### Output
 
