@@ -43,14 +43,14 @@ The system, r3gT0Ols (regtools), is being created with the intent of providing s
 The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
   * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major
-  * The student must be capable of obtaining a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.
+  * The student must be capable of obtaining a current copy of their degree audit in order for the software to accurately create a possible schedule for them.
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program.
 
 
 ### Modes of Operation
 In this system, regTools, there are two main modes of operation: the _**student use mode**_ and _**test mode**_. 
 
-* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to import their transcript to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
+* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to import their degree audit to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
 
 * **Test mode** will be used solely by Developers and Administrators for testing new features and bug checking during development.
 
@@ -58,11 +58,11 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case A: First launch
 
-**Preconditions:** A CIS student at the University of Oregon has logged in to DuckWeb and have downloaded their unofficial transcript in HTML format. 
+**Preconditions:** A CIS student at the University of Oregon has logged in to DuckWeb and have downloaded their degree audit in HTML format. 
 
 1. The user launches r3gT0Ols for the first time.
 2. The system performs initial information scraping to build a database of courses.
-3. The system prompts the user to import their transcript file and the user does so.
+3. The system prompts the user to import their degree audit file and the user does so.
 3. The system processes the file, generating a user profile that stores their course history and major/degree progress.
 4. The user is now ready to use all functionality of the system.
 
@@ -79,11 +79,11 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
 
-#### Case C: Importing a new transcript
+#### Case C: Importing a new degree audit
 
-**Preconditions:** The student has finished new courses since first importing their unofficial transcript and has manually downloaded it in HTML format from Duckweb.
+**Preconditions:** The student has finished new courses since first importing their degree audit and has manually downloaded it in HTML format from Duckweb.
 
-1. The user launches r3gT0Ols, clicks on the 'import transcript' button, and chooses the file.
+1. The user launches r3gT0Ols, clicks on the 'import degree audit' button, and chooses the file.
 2. The system reads the file and updates the user profile as appropriate (e.g. adding to their course history, checking off major requirements, etc.)
 3. The user may now use the program with up-to-date information for degree roadmaps and course recommendations.
 
@@ -106,7 +106,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
-**Preconditions:** The student has imported an up-to-date transcript to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
+**Preconditions:** The student has imported an up-to-date degree audit to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
 
 1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
 2. The system initially displays a list of CIS degree requirements that have been met and are yet to be met by the user.
@@ -121,10 +121,10 @@ Work in progress
 ### External Interfaces (Inputs and Outputs)
 #### Inputs
 
-* **Transcript Import**
-  * **Description:** The user may import their unofficial academic transcript to inform the system of the student's course history for use with degree requirements checking and long term planning functionality.
-  * **Source of input:** The user shall download their unofficial transcript from Duckweb and import it via a GUI interface of the system.
-  * **Valid range of input:** The user shall not make any modifications to the formatting of the downloaded transcript.
+* **Degree Audit Import**
+  * **Description:** The user may import their degree audit to inform the system of the student's course history for use with degree requirements checking and long term planning functionality.
+  * **Source of input:** The user shall download their degree audit from Duckweb and import it via a GUI interface of the system.
+  * **Valid range of input:** The user shall not make any modifications to the formatting of the downloaded degree audit.
   * **Units of measure:** N/A
   * **Data formats:** HTML
 
@@ -154,7 +154,7 @@ Work in progress
 
 ### Software System Attributes
 
-Overall, this system must be very user friendly and reliable so that any student, regardless of their technical background, can use it easily and intuitively to check what classes to sign up for. The product must not only be easy to use for the students, but it also has to be easily maintainable by any administrative staff that might not have a strong background in programming as well. Because reliability is something that’s so important for ease of use, we don’t want to have a situation come up where a student runs into an error due to a scenario that we hadn’t thought of. This requires extensive troubleshooting on our end, and we plan on rigorously testing this through the following cases: The student is undeclared, the student doesn’t want to take summer quarters, and the desired classes are full for that particular quarter, and the system can update classes for all quarters. If for whatever reason a user does encounter an error with our system, we want to make it very clear as to why the error had occurred, and prompt them to redo and continue any requirement they might have forgotten to fill out. Our software is intended to continue to run regardless of any errors a user might encounter such as an invalid transcript, or an invalid/ unrecognized major/ schedule conflict. Our files will display mappings and timelines of the future courses in app that can be exported as a text file for our users to reflect on when registering for classes. Security is a very important factor as well. We don’t want someone being able to access the database to release the student’s transcript information (GPA, Name, Age, etc.). We plan on using a variety of encrypting techniques and secure storage techniques in order to ensure that the student’s information is safe, and that unauthorized personnel can’t change the class information with incorrect information. Because this information is always going to be updated by school administrators, we need it to be easily updatable. This is going to be implemented by having the administrative users being able to change the class information on the main website then having our software have monthly scans that scrape all of the class data for any changes and updates. If there is any change in the way the “UO classes” data is organized, it can easily be changed by an administrator to change how we parse the selected information. This should allow an easy to maintain system that students can reliably use to gain knowledge into what classes they still need to take.
+Overall, this system must be very user friendly and reliable so that any student, regardless of their technical background, can use it easily and intuitively to check what classes to sign up for. The product must not only be easy to use for the students, but it also has to be easily maintainable by any administrative staff that might not have a strong background in programming as well. Because reliability is something that’s so important for ease of use, we don’t want to have a situation come up where a student runs into an error due to a scenario that we hadn’t thought of. This requires extensive troubleshooting on our end, and we plan on rigorously testing this through the following cases: The student is undeclared, the student doesn’t want to take summer quarters, and the desired classes are full for that particular quarter, and the system can update classes for all quarters. If for whatever reason a user does encounter an error with our system, we want to make it very clear as to why the error had occurred, and prompt them to redo and continue any requirement they might have forgotten to fill out. Our software is intended to continue to run regardless of any errors a user might encounter such as an invalid degree audit, or an invalid/ unrecognized major/ schedule conflict. Our files will display mappings and timelines of the future courses in app that can be exported as a text file for our users to reflect on when registering for classes. Security is a very important factor as well. We don’t want someone being able to access the database to release the student’s degree audit information (GPA, Name, Age, etc.). We plan on using a variety of encrypting techniques and secure storage techniques in order to ensure that the student’s information is safe, and that unauthorized personnel can’t change the class information with incorrect information. Because this information is always going to be updated by school administrators, we need it to be easily updatable. This is going to be implemented by having the administrative users being able to change the class information on the main website then having our software have monthly scans that scrape all of the class data for any changes and updates. If there is any change in the way the “UO classes” data is organized, it can easily be changed by an administrator to change how we parse the selected information. This should allow an easy to maintain system that students can reliably use to gain knowledge into what classes they still need to take.
 
 ##  References
 Krüger, Nico. “How to Write a Software Requirements Specification (SRS Document).” Perforce Software, www.perforce.com/blog/alm/how-write-software-requirements-specification-srs-document.
