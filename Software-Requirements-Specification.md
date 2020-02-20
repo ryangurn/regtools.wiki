@@ -20,28 +20,29 @@
 | 02/19/2020 | rg | adding to conOps, and changing 'transcript' to 'degree audit' |
 | 02/19/2020 | om | updated conOps and external interfaces |
 | 02/20/2020 | jg | updated ConOps with discussion of major/minor planning and _Degree Guide_'s limitations |
+| 02/20/2020 | rg | Proof-reading... |
 
 
 ## The Concept of Operations
 
 ### Current System or Situation
 
-It is currently time consuming and inconvenient for a student at the University of Oregon considering different sets of majors and minors to map out a plan for each possibility. For each major and minor, the student must visit and navigate each department's (unique) website and verse oneself in the requirements of the major/minor they are seeking. Next, the student must determine which courses must or may be taken in which order, determine which requirements have already been fulfilled and which have not, determine the amount of credits they will have to take each term, etc. Of course, academic advisers are available to students, but students must schedule and commit block of time whenever they would like to consult one. On top of that, since academic advisers cannot be familiar with all of the requirements or sequences of courses for each major, advisers will often have to go through the exact same steps outlined above.
+It is currently time consuming and inconvenient for a student at the University of Oregon considering different sets of majors and minors to map out a plan for each possibility. For each major and minor, the student must visit and navigate each department's (unique) website and verse oneself in the requirements of the major/minor they are seeking. Next, the student must determine which courses must or may be taken in which order, determine which requirements have already been fulfilled and which have not, determine the amount of credits they will have to take each term, etc. Academic advisers are available to students, but students must schedule and commit block of time whenever they would like to consult one. On top of that, since academic advisers cannot be familiar with all of the requirements or sequences of courses for each major, advisers will often have to go through the exact same steps outlined above.
 
 It should be acknowledged that _Degree Guide_, a tool to assess a student's completion of major/minor and general degree requirements and their completion, is already available to students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to base a long-term plan on. Also missing is the ability to group overlapping requirements across majors and minors, making it difficult to assess the theoretical minimum and maximum credits and courseload needed anything more than a single major.
 
-In addition, it is currently difficult to access information on courses that the student may want to take in the future. If the student is already aware of which classes they would like to take and whether they are available, existing tools may be sufficient for the student's successful registration. To register for classes at the University of Oregon, students must do so through the University's website, _DuckWeb_. Students may also use _Schedule Builder_, which allows them to select classes and view their prospective classes in an easy and simple way. However, _Schedule Builder_ only shows course information on terms for which registration is open or about to open. _Schedule Builder_ does not attempt to provide any information past immediately upcoming terms and does not attempt to provide assistance with overall planning of courses based on major or minor selection. Once the student sees a schedule that they like, they can send the selected schedule to _DuckWeb_. Once the schedule is loaded into _DuckWeb_ and the student is eligible for registration, the student can register for classes. The student must manually check for the date and times they become eligible for registration and also manually check whether a course has had a change in availability.
+In addition, it is currently difficult to access information on courses that the student may want to take in the future. If the student is already aware of which classes they would like to take and whether they are available, existing tools may be sufficient for the student's successful registration. To register for classes at the University of Oregon, students must do so through the University's website, _DuckWeb_. Students may also use _Schedule Builder_, which allows them to select classes and view their prospective classes in an easy and simple way. However, _Schedule Builder_ only shows course information on terms for which registration is open or about to open. _Schedule Builder_ does not attempt to provide any information outside the scope of immediately upcoming terms and does not attempt to provide assistance with overall planning of courses based on major or minor selection. Once the student sees a schedule that they like, they can send the selected schedule to _DuckWeb_. Once the schedule is loaded into _DuckWeb_ and the student is eligible for registration, the student can register for classes. The student must manually check for the date and times they become eligible for registration and also manually check whether a course has had a change in availability.
 
 ### Justification for a New System
 
-As stated in the previous section, determining which majors and/or minors a student may take is difficult and time consuming and can be overwhelming. If the student desires assistance, they can schedule a meeting with an academic adviser which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Even an adviser may need to take the same steps as a student would. Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. Students also frequently add or switch between majors for various reasons and have little way to conveniently determine which completed courses apply for credits within a new major.
+As stated in the previous section, determining which majors and/or minors a student may take is difficult and time consuming and can be overwhelming. If the student desires assistance, they can schedule a meeting with an academic adviser which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Even an adviser may need to take the same steps as a student would and attempt to find the needed information with the currently avaliable systems, most of the time leading to guessing or errors. Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. Students also frequently add or switch between majors for various reasons and have little way to conveniently determine which completed courses apply for credits within a new major.
 
-Once class registration begins, it is a race against the clock for students to get into the classes that they require. If students do not know what classes to take early on and their adviser appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. It is a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value to their degree. As a result, students are forced to spend more money on classes they don’t need, and ultimately have their graduation delayed.
+Once class registration begins, it is a race against the clock for students to get into the classes that they require. If students do not know what classes to take early on and their adviser appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. It is a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value to their degree. As a result, students are forced to spend more money on classes they don’t need or want, and ultimately have their graduation delayed.
 
 Therefore, while existing systems necessarily need not be replaced in their entirety, it is imperative that students be provided with a software system that alleviates these problems. First, students must be able to have a unified and convenient way of browsing and navigating major/minor requirements. Second, students must be provided a way of easily approximating a potential long term course plan for any combination of majors and minors based on their current course history. Third, students must be provided assistance during periods of registration such that it is easy for a student to monitor their registration eligibility and the availability of certain courses.
 
 ### Operational Features of the Proposed System
-The system, r3gT0Ols (regtools), is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods. 
+The system, regTools, is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. 
 * Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
@@ -50,19 +51,20 @@ The system, r3gT0Ols (regtools), is being created with the intent of providing s
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
 ### User Classes
-The target user for r3gT0Ols is students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
-* r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
+The target user for regTools is students at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
+* regTools is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
   * The student has to be a current student at the UO with a minimum of 1 quarter left in the major
   * The student must be capable of obtaining a current copy of their degree audit in order for the software to accurately create a possible schedule for them.
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program.
+  * **Note:** This user class would include a susbstancially larger feature requirement if this system is developed to be a web-based application. If its determined to be web-based then the *Developers* and *Administrators* user class would be intended to aid in maintenance and future expansion to the system.
 
 
 ### Modes of Operation
 In this system, regTools, there are two main modes of operation: the _**student use mode**_ and _**test mode**_. 
 
-* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to import their degree audit to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
+* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
 
-* **Test mode** will be used solely by Developers and Administrators for testing new features and bug checking during development.
+* **Test mode** will be used solely by *Developers* and *Administrators* for testing new features and bug checking during development.
 
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
@@ -70,7 +72,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 **Preconditions:** A student at the University of Oregon has logged in to DuckWeb and reviews their degree audit, keeping in mind which classes they have taken. 
 
-1. The user launches r3gT0Ols for the first time.
+1. The user launches regTools for the first time.
 2. The system performs initial information scraping to build a database of courses.
 3. The system prompts the user to enter their major and the system saves this data
    * If the user is undeclared, they may the various majors they are considering.
@@ -85,7 +87,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 **Preconditions:** The student has completed ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 
-1. The user launches r3gT0Ols and is brought to the homescreen 
+1. The user launches regTools and is brought to the homescreen 
 2. The user selects the option to view the classes they must take
 3. The system displays a list of courses for students required by the user's major(s).
 4. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
@@ -98,7 +100,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 **Preconditions:** The student has finished new courses since first competing ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 
-1. The user launches r3gT0Ols and is brought to the homescreen
+1. The user launches regTools and is brought to the homescreen
 2. The user selects the option to update their degree audit
 3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
 4. The user goes through each subject and marks the classes which they have completed
@@ -111,22 +113,22 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 **Preconditions:** The student has added courses to the waitlist for monitoring.
 
-1. The user launches r3gT0Ols and leaves it open.
-   * [optional requirement] The user may also enable an option to have r3gT0Ols always be running in the background.
-2. r3gT0Ols periodically checks classes.uoregon.edu, updating its course database with the latest availability information.
+1. The user launches regTools and leaves it open.
+   * [optional requirement] The user may also enable an option to have regTools always be running in the background.
+2. regTools periodically checks classes.uoregon.edu, updating its course database with the latest availability information.
 3. When a class that is on the watchlist meets the following conditions, the system will alert the user with a notification on their device/via email.
   * A course has become full and no longer has any seats open for registration
   * The number of open seats in a course has fallen to a specified threshold
   * A course has become available again when it was previously full (due to added seats or students dropping)
 4. The student may open Duckweb to act on the alert (or know that one of their options have been eliminated).
 
-**Postconditions:** r3gT0Ols continuously monitors for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
+**Postconditions:** regTools continuously monitors for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
 **Preconditions:** The student has maintained an up-to-date degree audit for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
 
-1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
+1. The user launches regTools and clicks on the 'degree roadmap' button.
 2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
 3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, cost per class, etc.
 4. The system generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. 
@@ -146,15 +148,15 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
   * **Units of Measure:** N/A
   * **Import Data Format:** HTML
-  * **Export Data Format:** .txt file
+  * **Export Data Format:** .json file
 * **Major Requirements**
   * **Description:** This is a website that has all the data pertaining to the requirements of a specific major
-  * **Source of input:**  https://cs.uoregon.edu/undergraduate/cis-major
+  * **Source of input:**  http://catalog.uoregon.edu/majors/
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
   * **Units of Measure:** N/A
   * **Import Data Format:** HTML
-  * **Export Data Format:** .txt file
+  * **Export Data Format:** .json file
 * **General Requirements** 
   * **Description:** This is the website that has the general requirements a student must have in order to be eligible for graduation
   * **Source of input:** https://registrar.uoregon.edu/current-students/bachelors-degree
@@ -162,7 +164,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
   * **Units of Measure:** N/A
   * **Import Data Format:** HTML
-  * **Export Data Format:** .txt file
+  * **Export Data Format:** .json file
 
 ####  Output
 
