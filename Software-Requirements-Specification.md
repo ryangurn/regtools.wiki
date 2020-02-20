@@ -197,7 +197,18 @@ _Response to abnormal situations_: If for whatever reason there’s an error wri
 
 
 ### Usability Requirements
-Work in progress
+
+* The student will be able top open the application and have the system, with all of its functionality loaded within 3 seconds. 
+
+* The student will be able to get a generated class schedule path visually drawn out within 5 seconds, and written to a text file within 3 seconds.
+
+* At any point the student can close the application and it will not effects the application’s data in any way upon re-initialization. 
+
+* The system will periodically scrape data from the course requirements page, as well as UO class data that’s publicly available. This information is stored to a local backup upon every data scrape in the event that there is no connection.
+
+* After each path that has been generated, the student will have the option to start over again with a new set of majors that restarts the entire application at its initial state. 
+
+* The system will save student will be able to interact with their visual path, making it so that they can click the classes on their path to mark as completed. The student will then have option to save the state of that graduation path to load in the future. 
 
 ### Performance Requirements
 
