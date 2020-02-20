@@ -150,8 +150,6 @@ Work in progress
 
 ### Performance Requirements
 
-(From the SRS provided by Anthony Hornof, 2020)
-
 Upon startup, we want to have a GUI that appears that has buttons and text boxed that the student’s can click on. Instead of having to use a terminal window to type in commands, we want to map those commands to buttons. The system needs to be able to startup within 2 seconds after clicking the application icon, and display the essential buttons and labels upon startup. The system will always try to give the best output, even if the system can’t connect to the database network, it will have a local copy of the data stored that it can use for offline/connection related issues. If for some reason the tree display doesn’t show up, then the program will always write a “.txt” copy of the student’s path for the student to use as reference. It will do this regardless. At system startup, the program will scan and parse the UO classes database in order to get relevant information on classes (requisites, when the classes are offered, empty/full). If for whatever reason the connection can’t happen, the system will rely on a local backup of the information, that will be updated with a recent class database upon every successful connection to the UO classes database.
 
 ### Software System Attributes
