@@ -18,6 +18,8 @@
 | 2/18/2020 | jg | elaborated on input requirements according to SRS template |
 | 2/19/2020 | ms | editing SRS document for language and consistency |
 | 2/19/2020 | rg | adding to conOps, and changing 'transcript' to 'degree audit' |
+| 2/19/2020 | om | updated conOps and external interfaces |
+
 
 ## The Concept of Operations
 
@@ -58,34 +60,42 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case A: First launch
 
-**Preconditions:** A student at the University of Oregon has logged in to DuckWeb and have downloaded their degree audit in HTML format. 
+**Preconditions:** A student at the University of Oregon has logged in to DuckWeb and reviews their degree audit, keeping in mind which classes they have taken. 
 
 1. The user launches r3gT0Ols for the first time.
 2. The system performs initial information scraping to build a database of courses.
-3. The system prompts the user to import their degree audit file and the user does so.
-3. The system processes the file, generating a user profile that stores their course history and major/degree progress.
-4. The user is now ready to use all functionality of the system.
+3. The system prompts the user to enter their major and the system saves this data
+   * If the user is undeclared, they may the various majors they are considering.
+4. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
+5. The user goes through each subject and marks the classes which they have completed
+6. The system saves which classes the student has already taken
+7. The user is now ready to use all functionality of the system.
 
-**Postconditions:** The student's data is loaded into the system and readily available upon the next use
+**Postconditions:** The user's data is saved by the system in a discrete location and readily available upon the next use
 
 #### Case B: Adding courses to the watchlist
 
-**Preconditions:** The student knows which courses they wish to monitor for future registration.
+**Preconditions:** The student has completed ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 
-1. The user launches r3gT0Ols and clicks on the 'add courses' button.
-2. The system displays a list of courses for students to add to the watchlist.
-3. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
-4. The user exits the 'add courses' interface.
+1. The user launches r3gT0Ols and is brought to the homescreen 
+2. The user selects the option to view the classes they must take
+3. The system displays a list of courses for students required by the user's major(s).
+4. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
+5. Once the class has been added, the system saves the data so that it may be accessed in the future
+6. The user may exit from the system or return to the main menu.
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
 
 #### Case C: Importing a new degree audit
 
-**Preconditions:** The student has finished new courses since first importing their degree audit and has manually downloaded it in HTML format from Duckweb.
+**Preconditions:** The student has finished new courses since first competing ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 
-1. The user launches r3gT0Ols, clicks on the 'import degree audit' button, and chooses the file.
-2. The system reads the file and updates the user profile as appropriate (e.g. adding to their course history, checking off major requirements, etc.)
-3. The user may now use the program with up-to-date information for degree roadmaps and course recommendations.
+1. The user launches r3gT0Ols and is brought to the homescreen
+2. The user selects the option to update their degree audit
+3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
+4. The user goes through each subject and marks the classes which they have completed
+5. The system appends this new data to the same file created in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
+6. The user is now ready to use all functionality of the system with updated information 
 
 **Postconditions:** The student's data is updated and ready for future use with all system functions.
 
@@ -102,47 +112,75 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * A course has become available again when it was previously full (due to added seats or students dropping)
 4. The student may open Duckweb to act on the alert (or know that one of their options have been eliminated).
 
-**Postconditions:** r3gT0Ols continues to monitor for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
+**Postconditions:** r3gT0Ols continuously monitors for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
-**Preconditions:** The student has imported an up-to-date degree audit to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-degree-audit)).
+**Preconditions:** The student has maintained an up-to-date degree audit for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
 
 1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
 2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
-3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, etc.
-4. The system, using the conditions that were input and existing profile data, generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
+3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, cost per class, etc.
+4. The system generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. 
+   * (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
 5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
 
 **Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
 
 ## Specific Requirements
-Work in progress
 ### External Interfaces (Inputs and Outputs)
 #### Inputs
 
-* **Degree Audit Import**
-  * **Description:** The user may import their degree audit to inform the system of the student's course history for use with degree requirements checking and long term planning functionality.
-  * **Source of input:** The user shall download their degree audit from Duckweb and import it via a GUI interface of the system.
-  * **Valid range of input:** The user shall not make any modifications to the formatting of the downloaded degree audit.
-  * **Units of measure:** N/A
-  * **Data formats:** HTML
+* **Classes Offered**
+  * **Description: ** This is a website that has all the data pertaining to the class schedule of a term that the system will be scraping data from
+  * **Source of input:**  https://classes.uoregon.edu
+  * **Destination of Output:** A discrete location in the user's Documents directory 
+  * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
+  * **Units of Measure:** N/A
+  * **Import Data Format:** HTML
+  * **Export Data Format:** .txt file
+* **Major Requirements**
+  * **Description: ** This is a website that has all the data pertaining to the requirements of a specific major
+  * **Source of input:**  https://cs.uoregon.edu/undergraduate/cis-major
+  * **Destination of Output:** A discrete location in the user's Documents directory 
+  * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
+  * **Units of Measure:** N/A
+  * **Import Data Format:** HTML
+  * **Export Data Format:** .txt file
+* **General Requirements** 
+  * **Description: ** This is the website that has the general requirements a student must have in order to be eligible for graduation
+  * **Source of input:** https://registrar.uoregon.edu/current-students/bachelors-degree
+  * **Destination of Output:** A discrete location in the user's Documents directory 
+  * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
+  * **Units of Measure:** N/A
+  * **Import Data Format:** HTML
+  * **Export Data Format:** .txt file
 
-* **Majors Shortlist**
-  * **Description:** The user may select the major(s) they are considering.
-  * **Source of input:** The user shall enter their majors through standard input or by selecting from a GUI drop down menu.
-  * **Valid range of input:** The user shall enter no more than two majors at the same time without resetting existing inputs.
-  * **Units of measure:** N/A
-  * **Data formats:** Text format specified by design for standard input or manual GUI selection
+####  Output
 
-#### Output
+* **Student Major Shortlist**
+  
+  * **Description: ** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch))
+  * **Source of input:**  User input
+  * **Valid Range of Input:** The major must be recognized as an official major by the system
+  * **Destination of Output:** A discrete location in the user's Documents directory 
+  * **Units of Measure:** N/A
+  * **Data Format:** .txt file
+* **Completed Class List **
 
-* Suggested Class List - When a student selects a term, a list of suggested classes will be provided for that specific term.
-  * Student can choose to have the suggested classes written to a file 
-* 
-
-
-
+  * **Description: ** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
+  * **Source of input:**  User input
+  * **Valid Range of Input:** The classes must be recognized as an official class by the system
+  * **Destination of Output:** A discrete location in the user's Documents directory 
+  * **Units of Measure:** N/A
+  * **Data Format:** .txt file
+* **Roadmaps **
+  * **Description: ** This is the file that stores the user's selected roadmaps so that they may be viewed at a later time
+  * **Source of input:**  User input
+  * **Valid Range of Input:** N/A
+  * **Destination of Output:** A discrete location in the user's Documents directory 
+  * **Units of Measure:** N/A
+  * **Data Format:** .txt file
 ### Functions
 Work in progress
 ### Usability Requirements
