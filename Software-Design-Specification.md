@@ -20,10 +20,11 @@
 | 2/14/2020 | jg | Updated formatting, Migrated software module descriptions to the appropriate section, added basic acknowledgements, added brief rough draft of software architecture section |
 | 2/14/2020 | rg | moving changes over from gd |
 | 2/18/2020 | jg | Added to overall design rationale section |
+| 2/19/2020 | rg | Adding to operational scenarios |
 
 ## 2. System Overview
 
-This project is designed to be a class registration and planning assistant for CIS students. It provides useful information to the student about what classes are available and how often they are offered. Students will also be able to structure a course road map for their college career based on their current status within the major. The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
+This project is designed to be a class registration and planning assistant for University of Oregon students. It provides useful information to the student about what classes are available and how often they are offered. Students will also be able to structure a course road map for their college career based on their current status within the major. The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
 
 ## 3. Software Architecture
 ### Components and Functionality
@@ -118,7 +119,30 @@ computer science classes over four years of education.
 **Rationale:** Work in progress
 
 ## 5. Operational Scenarios (Use Cases)
-Work in progress
+#### **Case A First Launch**
+
+**Preconditions:** A University of Oregon student has logged into DuckWeb and has downloaded their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
+
+1. The student will launch regtools for the first time and be greeted by a welcome display. 
+2. The user will be asked the first time to perform the initial information processing and scraping from classes.uoregon.edu to collect a database.
+   1. If a database is already present with the installation then the user will be able to optionally choose the prior one. (This is to prevent the need for an internet connection to run the application)
+3. The system will then ask for the student to input some information regarding their degree audit, this will aid in providing accurate information based on the students goals and completed course load.
+4. Regtools then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
+5. The student will be able to continue utilizing the functionality of the application moving forward. 
+
+**Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this stage has completed.
+
+#### Case B: Adding courses to the watchlist
+
+**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
+
+1. The student clicks on the menu bar and selects the 'watchlist' menu option.
+2. The student then is shown a list of courses that are on the watch list and is able to see/select the 'add courses button'.
+3. The student can manually provide the course code or the CRN to add it in.
+4. The student clicks the 'Save Watchlist Entry' button on the interface and it will be saved and monitored. 
+
+**Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
+
 ## 6. References
 Work in progress
 ## 7. Acknowledgements
