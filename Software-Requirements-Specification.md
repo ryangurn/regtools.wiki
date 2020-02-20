@@ -40,9 +40,9 @@ The system, r3gT0Ols (regtools), is being created with the intent of providing s
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
 ### User Classes
-The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
+The target user for r3gT0Ols is students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
-  * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major
+  * The student has to be a current student at the UO with a minimum of 1 quarter left in the major
   * The student must be capable of obtaining a current copy of their unofficial transcript in order for the software to accurately create a possible schedule for them.
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program.
 
@@ -58,7 +58,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case A: First launch
 
-**Preconditions:** A CIS student at the University of Oregon has logged in to DuckWeb and have downloaded their unofficial transcript in HTML format. 
+**Preconditions:** A student at the University of Oregon has logged in to DuckWeb and have downloaded their unofficial transcript in HTML format. 
 
 1. The user launches r3gT0Ols for the first time.
 2. The system performs initial information scraping to build a database of courses.
@@ -109,7 +109,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 **Preconditions:** The student has imported an up-to-date transcript to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
 
 1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
-2. The system initially displays a list of CIS degree requirements that have been met and are yet to be met by the user.
+2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
 3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, etc.
 4. The system, using the conditions that were input and existing profile data, generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
 5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
