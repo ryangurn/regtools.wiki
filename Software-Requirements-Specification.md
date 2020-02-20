@@ -17,12 +17,12 @@
 | 2/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
 | 2/18/2020 | jg | elaborated on input requirements according to SRS template |
 | 2/19/2020 | ms | editing SRS document for language and consistency |
-| 2/19/2020 | rg | adding to conOps |
+| 2/19/2020 | rg | adding to conOps, and changing 'transcript' to 'degree audit' |
 
 ## The Concept of Operations
 
 ### Current System or Situation
-To register for classes at the University of Oregon, CIS students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Schedule builder does show course information for just the recent terms and does not attempt to provide any assistance with overall planning of courses based on major or minor selection. Schedule builder will strictly help a student develop their upcoming terms schedule. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes.
+To register for classes at the University of Oregon, students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Schedule builder does show course information for just the recent terms and does not attempt to provide any assistance with overall planning of courses based on major or minor selection. Schedule builder will strictly help a student develop their upcoming terms schedule. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes.
 
 ### Justification for a New System
 In order to determine which classes to select for the next term a student must thoroughly review the respective departments Degree Overview which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Once class registration begins, it’s a race against the clock for students to get into the classes that they require. If student’s don’t know what classes to take, and their advisor appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. 
@@ -40,9 +40,9 @@ The system, r3gT0Ols (regtools), is being created with the intent of providing s
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
 ### User Classes
-The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
+The target user for r3gT0Ols is students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
 * r3gT0Ols is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
-  * The student has to be a current CIS student at the UO with a minimum of 1 quarter left in the major
+  * The student has to be a current student at the UO with a minimum of 1 quarter left in the major
   * The student must be capable of obtaining a current copy of their degree audit in order for the software to accurately create a possible schedule for them.
 * Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program.
 
@@ -58,7 +58,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case A: First launch
 
-**Preconditions:** A CIS student at the University of Oregon has logged in to DuckWeb and have downloaded their degree audit in HTML format. 
+**Preconditions:** A student at the University of Oregon has logged in to DuckWeb and have downloaded their degree audit in HTML format. 
 
 1. The user launches r3gT0Ols for the first time.
 2. The system performs initial information scraping to build a database of courses.
@@ -106,10 +106,10 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
-**Preconditions:** The student has imported an up-to-date degree audit to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
+**Preconditions:** The student has imported an up-to-date degree audit to the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-degree-audit)).
 
 1. The user launches r3gT0Ols and clicks on the 'degree roadmap' button.
-2. The system initially displays a list of CIS degree requirements that have been met and are yet to be met by the user.
+2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
 3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, etc.
 4. The system, using the conditions that were input and existing profile data, generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
 5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
@@ -143,18 +143,21 @@ Work in progress
 
 
 
-
-
 ### Functions
 Work in progress
 ### Usability Requirements
 Work in progress
+
 ### Performance Requirements
-Work in progress
+
+(From the SRS provided by Anthony Hornof, 2020)
+
+Upon startup, we want to have a GUI that appears that has buttons and text boxed that the student’s can click on. Instead of having to use a terminal window to type in commands, we want to map those commands to buttons. The system needs to be able to startup within 2 seconds after clicking the application icon, and display the essential buttons and labels upon startup. The system will always try to give the best output, even if the system can’t connect to the database network, it will have a local copy of the data stored that it can use for offline/connection related issues. If for some reason the tree display doesn’t show up, then the program will always write a “.txt” copy of the student’s path for the student to use as reference. It will do this regardless. At system startup, the program will scan and parse the UO classes database in order to get relevant information on classes (requisites, when the classes are offered, empty/full). If for whatever reason the connection can’t happen, the system will rely on a local backup of the information, that will be updated with a recent class database upon every successful connection to the UO classes database.
 
 ### Software System Attributes
 
 Overall, this system must be very user friendly and reliable so that any student, regardless of their technical background, can use it easily and intuitively to check what classes to sign up for. The product must not only be easy to use for the students, but it also has to be easily maintainable by any administrative staff that might not have a strong background in programming as well. Because reliability is something that’s so important for ease of use, we don’t want to have a situation come up where a student runs into an error due to a scenario that we hadn’t thought of. This requires extensive troubleshooting on our end, and we plan on rigorously testing this through the following cases: The student is undeclared, the student doesn’t want to take summer quarters, and the desired classes are full for that particular quarter, and the system can update classes for all quarters. If for whatever reason a user does encounter an error with our system, we want to make it very clear as to why the error had occurred, and prompt them to redo and continue any requirement they might have forgotten to fill out. Our software is intended to continue to run regardless of any errors a user might encounter such as an invalid degree audit, or an invalid/ unrecognized major/ schedule conflict. Our files will display mappings and timelines of the future courses in app that can be exported as a text file for our users to reflect on when registering for classes. Security is a very important factor as well. We don’t want someone being able to access the database to release the student’s degree audit information (GPA, Name, Age, etc.). We plan on using a variety of encrypting techniques and secure storage techniques in order to ensure that the student’s information is safe, and that unauthorized personnel can’t change the class information with incorrect information. Because this information is always going to be updated by school administrators, we need it to be easily updatable. This is going to be implemented by having the administrative users being able to change the class information on the main website then having our software have monthly scans that scrape all of the class data for any changes and updates. If there is any change in the way the “UO classes” data is organized, it can easily be changed by an administrator to change how we parse the selected information. This should allow an easy to maintain system that students can reliably use to gain knowledge into what classes they still need to take.
+
 
 ##  References
 Krüger, Nico. “How to Write a Software Requirements Specification (SRS Document).” Perforce Software, www.perforce.com/blog/alm/how-write-software-requirements-specification-srs-document.
