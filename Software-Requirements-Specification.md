@@ -51,7 +51,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 * **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to import their transcript to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
 
-* **The test mode** will be used solely by Developers and Administrators for testing new features and bug checking during development.
+* **Test mode** will be used solely by Developers and Administrators for testing new features and bug checking during development.
 
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
