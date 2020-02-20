@@ -166,7 +166,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Units of Measure:** N/A
   * **Data Format:** .txt file
-* **Completed Class List **
+* **Completed Class List**
 
   * **Description:** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
   * **Source of input:**  User input
@@ -174,7 +174,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Units of Measure:** N/A
   * **Data Format:** .txt file
-* **Roadmaps **
+* **Roadmaps**
   * **Description:** This is the file that stores the user's selected roadmaps so that they may be viewed at a later time
   * **Source of input:**  User input
   * **Valid Range of Input:** N/A
