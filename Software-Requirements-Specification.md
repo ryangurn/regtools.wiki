@@ -189,12 +189,12 @@ In this system, regTools, there are two main modes of operation: the _**student 
 * _Response to abnormal situations_: If for some reason a prerequisite class isn’t offered in the class database, or a database isn’t updated, the system will use the last instance of a successfully generated database that will be stored locally with every secure connection. 
 
 
-2. Save Path - Saves the class hierarchy list that was generated from the _Generate Graduation Path_ function with any class complete/incomplete states that the user added/removed. This function is stored in a database for whenever a path wants to be loaded again.
+2. **Save Path** - Saves the class hierarchy list that was generated from the _Generate Graduation Path_ function with any class complete/incomplete states that the user added/removed. This function is stored in a database for whenever a path wants to be loaded again.
 
 * _Response to abnormal situations_: There might be a corrupt save, which would in return export the printable ".txt" file for the user instead to use for loading whenever they want to view their graduation path again. 
 
 
-3. Load Path - Loads the class hierarchy list that was saved upon previous use of the system in the database. This function prompts the user to select the previous list from all entries in the saved database, and then returns the list in the same format for the computer to read again to generate the visual path for the user. This will keep in mind the classes the user had previously declared as "finished" as well as unlocks new classes that the user is eligible to take. Resumes the current state that the system was in upon previous use.
+3. **Load Path** - Loads the class hierarchy list that was saved upon previous use of the system in the database. This function prompts the user to select the previous list from all entries in the saved database, and then returns the list in the same format for the computer to read again to generate the visual path for the user. This will keep in mind the classes the user had previously declared as "finished" as well as unlocks new classes that the user is eligible to take. Resumes the current state that the system was in upon previous use.
 
 * _Response to abnormal situations_: In the event that the system is unable to load from the program itself, the user can import the generated ".txt" file for the system to parse.
 
