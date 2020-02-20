@@ -160,6 +160,7 @@ Overall, this system must be very user friendly and reliable so that any student
 
 * We don’t want to have a situation come up where a student runs into an error due to a scenario that we hadn’t thought of. 
 
+
 This requires extensive troubleshooting on our end, and we plan on rigorously testing this through the following cases: 
 
 * The student is undeclared
