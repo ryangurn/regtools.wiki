@@ -11,9 +11,10 @@
 | Date | Author | Description |
 | -- | -- | -- |
 | 2/13/2020 | rg | initial document creation, team organization, design making considerations |
-| 2/13/2020 | ms | adding milestones | 
+| 2/13/2020 | ms | adding milestones |
 | 2/14/2020 | jg | Updated overall formatting |
 | 2/14/2020 | rg | moving changes over from gd |
+| 2/20/2020 | rg | adding development tools section |
 
 ## Team Organization
 Our team has decided that we will work together for the majority of the work. No single person will do all of the work. We have decided that for smaller tasks we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
@@ -87,21 +88,32 @@ In summary, Discord will act as real time conversation that takes place asynchro
 |---|---|---|---|---|
 |First Group Meeting|2/12/20|2/13/20|4 Hours| All Staff|
 |Initial Documents|2/13/20|2/14/20|20+ staff hours| All Staff|
-|SRS|2/13/20|N/A|10+ staff hours| N/A|
-|SDS|2/13/20|N/A|10+ staff hours| N/A|
-|Project Plan|2/13/20|N/A|4 hours| N/A|
+|SRS|2/13/20|2/20/20|10+ staff hours| om, ms |
+|SDS|2/13/20|2/20/20|10+ staff hours| rg, om, ms |
+|Project Plan|2/13/20|N/A|4 hours| rg |
 |Web Scraping|2/14/20|N/A|10 staff hours| N/A|
-|More will be added below as the development and design processes more.|
+|More will be added below as the development and design processes more.|||||
 
 ## Rationale
 We have agreed as a group that attempting to use Incremental Development to build this application, which will include building a variety of prototypes that we will end up molding into the final codebase. We are attempting to build an application that the University of Oregon could decide to implement for all students, however for this project we are restricting ourselves to computer science majors. We plan to have various components of this application that are going to be developed in tandem, which adds some extra complexity. We are aiming to ensure that we reduce complexity as much as possible to allow each module to handle their specific task and not much else. This means that when it comes to decisions about coding we will be working to produce weak coupling with other modules and strong cohesion within modules. We want to ensure that this application is as modular as possible and would be compatible with a server environment if desired. 
 
 With this specific project our two main goals that are moving us forward would be our desire to make this application something that the University of Oregon could introduce to all of the students enrolled. Secondly, we are attempting to build this application in such a way that it can be expanded/extended with ease to aid in the largest part of the application development cycle, maintenance. 
 
-
 ## Risk Strategies
+
 We have agreed as a group that attempting to use Incremental Development to build this application, which will include building a variety of prototypes that we will end up molding into the final codebase. We are attempting to build an application that the University of Oregon could decide to implement for all students, however for this project we are restricting ourselves to computer science majors. We plan to have various components of this application that are going to be developed in tandem, which adds some extra complexity. We are aiming to ensure that we reduce complexity as much as possible to allow each module to handle their specific task and not much else. This means that when it comes to decisions about coding we will be working to produce weak coupling with other modules and strong cohesion within modules. We want to ensure that this application is as modular as possible and would be compatible with a server environment if desired. 
 
 With this specific project our two main goals that are moving us forward would be our desire to make this application something that the University of Oregon could introduce to all of the students enrolled. Secondly, we are attempting to build this application in such a way that it can be expanded/extended with ease to aid in the largest part of the application development cycle, maintenance. 
+
+## Tool Utilization
+
+Our team will work with a standardized set of tools to aid us in the development of this application. We will attempt to judge any new tools we use to determine if it overlaps with any set of functionality that is already provided by a tool that is already being used. Below is the list of tools to date that we are using:
+
+* Discord
+* Google Drive
+* Google Colab
+* Github
+* Typora
+* PyCharm Community
 
 
