@@ -16,6 +16,7 @@
 | 2/14/2020 | rg | moving changes over from gd |
 | 2/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
 | 2/18/2020 | jg | elaborated on input requirements according to SRS template |
+| 2/19/2020 | ms | editing SRS document for language and consistency |
 
 ## The Concept of Operations
 
