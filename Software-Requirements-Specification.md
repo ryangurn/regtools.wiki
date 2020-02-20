@@ -17,16 +17,17 @@
 | 2/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
 | 2/18/2020 | jg | elaborated on input requirements according to SRS template |
 | 2/19/2020 | ms | editing SRS document for language and consistency |
+| 2/19/2020 | rg | adding to conOps |
 
 ## The Concept of Operations
 
 ### Current System or Situation
-To register for classes at the University of Oregon, CIS students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes.
+To register for classes at the University of Oregon, CIS students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Schedule builder does show course information for just the recent terms and does not attempt to provide any assistance with overall planning of courses based on major or minor selection. Schedule builder will strictly help a student develop their upcoming terms schedule. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes.
 
 ### Justification for a New System
-In order to determine which classes to select for the next term a student must thoroughly review the respective departments Degree Overview which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take up to two weeks. Once class registration begins, it’s a race against the clock for students to get into the classes that they require. If student’s don’t know what classes to take, and their advisor appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. 
+In order to determine which classes to select for the next term a student must thoroughly review the respective departments Degree Overview which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Once class registration begins, it’s a race against the clock for students to get into the classes that they require. If student’s don’t know what classes to take, and their advisor appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. 
 
-Furthermore, many freshmen and sophomore students have yet to declare their major, making it more difficult to select which classes to take. It’s a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value for their degree. As a result, students are forced to spend more money on classes they don’t need, and ultimately have their graduation delayed. 
+Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. It’s a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value for their degree. Students also frequently switch between majors based on interests and have very little way to know in advance which completed courses apply for credits within a new major. As a result, students are forced to spend more money on classes they don’t need, and ultimately have their graduation delayed. 
 
 
 ### Operational Features of the Proposed System
@@ -36,7 +37,7 @@ The system, r3gT0Ols (regtools), is being created with the intent of providing s
 * Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
   * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
 * The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening. 
-* The system will determine the potential scheduling of a specific class by analyzing which terms the class was offered in previous years
+* The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
 ### User Classes
 The target user for r3gT0Ols is CIS students at the University of Oregon, although it has the potential to be expanded to other majors as well as educational institutions. 
