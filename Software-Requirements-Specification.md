@@ -195,6 +195,7 @@ _Response to abnormal situations_: If for some reason a prerequisite class isn�
 
 _Response to abnormal situations_: If for whatever reason there’s an error writing the file, then the system will display an on screen version of what would have been printed, and will give instructions on how to copy and paste the data into a savable document. We don’t expect that to ever be the case, but it’s a nice feature to have if that ever ends up happening. 
 
+
 ### Usability Requirements
 Work in progress
 
