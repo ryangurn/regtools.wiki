@@ -132,7 +132,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 #### Inputs
 
 * **Classes Offered**
-  * **Description: ** This is a website that has all the data pertaining to the class schedule of a term that the system will be scraping data from
+  * **Description:** This is a website that has all the data pertaining to the class schedule of a term that the system will be scraping data from
   * **Source of input:**  https://classes.uoregon.edu
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
@@ -140,7 +140,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Import Data Format:** HTML
   * **Export Data Format:** .txt file
 * **Major Requirements**
-  * **Description: ** This is a website that has all the data pertaining to the requirements of a specific major
+  * **Description:** This is a website that has all the data pertaining to the requirements of a specific major
   * **Source of input:**  https://cs.uoregon.edu/undergraduate/cis-major
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
@@ -148,7 +148,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Import Data Format:** HTML
   * **Export Data Format:** .txt file
 * **General Requirements** 
-  * **Description: ** This is the website that has the general requirements a student must have in order to be eligible for graduation
+  * **Description:** This is the website that has the general requirements a student must have in order to be eligible for graduation
   * **Source of input:** https://registrar.uoregon.edu/current-students/bachelors-degree
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
@@ -160,7 +160,7 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 * **Student Major Shortlist**
   
-  * **Description: ** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch))
+  * **Description:** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch))
   * **Source of input:**  User input
   * **Valid Range of Input:** The major must be recognized as an official major by the system
   * **Destination of Output:** A discrete location in the user's Documents directory 
@@ -168,14 +168,14 @@ In this system, regTools, there are two main modes of operation: the _**student 
   * **Data Format:** .txt file
 * **Completed Class List **
 
-  * **Description: ** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
+  * **Description:** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
   * **Source of input:**  User input
   * **Valid Range of Input:** The classes must be recognized as an official class by the system
   * **Destination of Output:** A discrete location in the user's Documents directory 
   * **Units of Measure:** N/A
   * **Data Format:** .txt file
 * **Roadmaps **
-  * **Description: ** This is the file that stores the user's selected roadmaps so that they may be viewed at a later time
+  * **Description:** This is the file that stores the user's selected roadmaps so that they may be viewed at a later time
   * **Source of input:**  User input
   * **Valid Range of Input:** N/A
   * **Destination of Output:** A discrete location in the user's Documents directory 
