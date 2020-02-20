@@ -10,27 +10,33 @@
 ## SRS Revision History
 |Date|Author|Description|
 |---|---|---|
-|02/13/2020|om|created initial document|
-|02/13/2020|om/jg|created first version of the Concept of Operations|
-|02/13/2020|jg|added more operational scenarios|
-| 2/14/2020 | rg | moving changes over from gd |
-| 2/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
-| 2/18/2020 | jg | elaborated on input requirements according to SRS template |
-| 2/19/2020 | ms | editing SRS document for language and consistency |
-| 2/19/2020 | rg | adding to conOps, and changing 'transcript' to 'degree audit' |
-| 2/19/2020 | om | updated conOps and external interfaces |
+| 02/13/2020 | om | created initial document |
+| 02/13/2020 | om/jg |created first version of the Concept of Operations |
+| 02/13/2020 | jg |added more operational scenarios |
+| 02/14/2020 | rg | moving changes over from gd |
+| 02/15/2020 | om | modified Concept of Operations, began working on Specific Requirements |
+| 02/18/2020 | jg | elaborated on input requirements according to SRS template |
+| 02/19/2020 | ms | editing SRS document for language and consistency |
+| 02/19/2020 | rg | adding to conOps, and changing 'transcript' to 'degree audit' |
+| 02/19/2020 | om | updated conOps and external interfaces |
+| 02/20/2020 | jg | updated ConOps' current system and justification sections |
 
 
 ## The Concept of Operations
 
 ### Current System or Situation
-To register for classes at the University of Oregon, students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. Schedule builder does show course information for just the recent terms and does not attempt to provide any assistance with overall planning of courses based on major or minor selection. Schedule builder will strictly help a student develop their upcoming terms schedule. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes.
+
+It is currently time consuming and inconvenient for a student at the University of Oregon considering different sets of majors and minors to map out a plan for each possibility. For each major and minor, the student must visit and navigate each department's (unique) website and verse oneself in the requirements of the major/minor they are seeking. Next, the student must determine which courses must or may be taken in which order, determine which requirements have already been fulfilled and which have not, determine the amount of credits they will have to take each term, etc. Of course, academic advisers are available to students, but students must schedule and commit block of time whenever they would like to consult one. On top of that, since academic advisers cannot be familiar with all of the requirements or sequences of courses for each major, advisers will often have to go through the exact same steps outlined above.
+
+In addition, it is currently difficult to access information on courses that the student may want to take in the future. If the student is already aware of which classes they would like to take and whether they are available, existing tools may be sufficient for the student's successful registration. To register for classes at the University of Oregon, students must do so through the University's website, DuckWeb. Students may also use Schedule Builder, which allows them to select classes and view their prospective classes in an easy and simple way. However, Schedule Builder only shows course information on terms for which registration is open or about to open. Schedule Builder does not attempt to provide any information past immediately upcoming terms and does not attempt to provide assistance with overall planning of courses based on major or minor selection. Once the student sees a schedule that they like, they can send the selected schedule to DuckWeb. Once the schedule is loaded into DuckWeb and the student is eligible for registration, the student can register for classes. The student must manually check for the date and times they become eligible for registration and also manually check whether a course has had a change in availability.
 
 ### Justification for a New System
-In order to determine which classes to select for the next term a student must thoroughly review the respective departments Degree Overview which can be time consuming and overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Once class registration begins, it’s a race against the clock for students to get into the classes that they require. If student’s don’t know what classes to take, and their advisor appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. 
 
-Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. It’s a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value for their degree. Students also frequently switch between majors based on interests and have very little way to know in advance which completed courses apply for credits within a new major. As a result, students are forced to spend more money on classes they don’t need, and ultimately have their graduation delayed. 
+As stated in the previous section, determining which majors and/or minors a student may take is difficult and time consuming and can be overwhelming. If the student desires assistance, they can schedule a meeting with an academic adviser which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Even an adviser may need to take the same steps as a student would. Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. Students also frequently add or switch between majors for various reasons and have little way to conveniently determine which completed courses apply for credits within a new major.
 
+Once class registration begins, it is a race against the clock for students to get into the classes that they require. If students do not know what classes to take early on and their adviser appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. It is a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value to their degree. As a result, students are forced to spend more money on classes they don’t need, and ultimately have their graduation delayed.
+
+Therefore, while existing systems necessarily need not be replaced in their entirety, it is imperative that students be provided with a software system that alleviates these problems. First, students must be able to have a unified and convenient way of browsing and navigating major/minor requirements. Second, students must be provided a way of easily approximating a potential long term course plan for any combination of majors and minors. Third, students must be provided assistance during periods of registration such that it is easy for a student to monitor their registration eligibility and the availability of certain courses.
 
 ### Operational Features of the Proposed System
 The system, r3gT0Ols (regtools), is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods. 
