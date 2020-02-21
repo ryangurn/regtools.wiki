@@ -120,7 +120,7 @@ computer science classes over four years of education.
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
 
-**Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
+* **Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
 
 1. The student will launch regtools for the first time and be greeted by a welcome display. 
 2. The user will be asked the first time to perform the initial information processing and scraping from classes.uoregon.edu to collect a database.
@@ -129,22 +129,22 @@ computer science classes over four years of education.
 4. Regtools then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
 5. The student will be able to continue utilizing the functionality of the application moving forward. 
 
-**Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
+* **Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
 
 #### Case B: Adding courses to the watchlist
 
-**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
+* **Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
 
 1. The student clicks on the menu bar and will see an option for viewing the watchlist.
 2. The student then is shown a list of courses that are on the watch list and the student will see a button to give the ability to add a class to the watchlist.
 3. The student can manually provide the course code or the CRN to add it in.
 4. The student will see a button that has the ability to save the information into regTools.
 
-**Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
+* **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
 
 **Case C**: Importing new degree information.
 
-**Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
+* **Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
 1. The student will launch RegTools for the first time and be greeted by a welcome display.
 2. The user selects the option to update their degree information by choosing a degree path to load into the system either via .txt file or via one of the saved database entries. 
 3. The system displays a list of classes relevant to the user's loaded major(s) that will be visually displayed, and grouped by the class subject. Each class is going to be generated into a class hierarchy (where prerequisites and core classes rank as more important in the earlier stages). 
@@ -152,12 +152,12 @@ computer science classes over four years of education.
 5. The system updates the course completion flags on each of the courses and re-calls the algorithm to check which classes are eligible to take. 
 6. The system is now able to continue to use and update the information originally generated from (Case A), as well as load and override any previous saves with the current session. 
 
-**Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
+* **Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
 
 
 **Case D**: Class availability notifications
 
-**Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
+* **Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
  
 * The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
 
@@ -172,7 +172,7 @@ The number of open seats in a course has fallen to a specified threshold
 
 The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
 
-**Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
+* **Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
 
 
 ## 6. References
