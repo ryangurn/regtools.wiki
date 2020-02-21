@@ -130,16 +130,16 @@ computer science classes over four years of education.
 4. Regtools then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
 5. The student will be able to continue utilizing the functionality of the application moving forward. 
 
-**Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this stage has completed.
+**Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
 
 #### Case B: Adding courses to the watchlist
 
 **Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
 
-1. The student clicks on the menu bar and selects the 'watchlist' menu option.
-2. The student then is shown a list of courses that are on the watch list and is able to see/select the 'add courses button'.
+1. The student clicks on the menu bar and will see an option for viewing the watchlist.
+2. The student then is shown a list of courses that are on the watch list and the student will see a button to give the ability to add a class to the watchlist.
 3. The student can manually provide the course code or the CRN to add it in.
-4. The student clicks the 'Save Watchlist Entry' button on the interface and it will be saved and monitored. 
+4. The student will see a button that has the ability to save the information into regTools.
 
 **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
 
