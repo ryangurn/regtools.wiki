@@ -21,6 +21,8 @@
 | 02/19/2020 | om | updated conOps and external interfaces |
 | 02/20/2020 | jg | updated ConOps with discussion of major/minor planning and _Degree Guide_'s limitations |
 | 02/20/2020 | rg | Proof-reading... |
+| 02/20/2020 | jg | Revamped performance requirements section and made general formatting improvements |
+| 02/20/2020 | jg | Added brief descriptions and actors to use cases |
 
 
 ## The Concept of Operations
@@ -45,92 +47,143 @@ Therefore, while existing systems necessarily need not be replaced in their enti
 The system, regTools, is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. 
+
 * Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
-  * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
+  
+  The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
+
 * The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening. 
+
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
 ### User Classes
 The target user for regTools is students at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
-* regTools is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
-  * The student has to be a current student at the UO with a minimum of 1 quarter left in the major
-  * The student must be capable of obtaining a current copy of their degree audit in order for the software to accurately create a possible schedule for them.
+
+The student must be a current student at the UO with a minimum of 1 quarter left in the completion of their major(s).
+
+The student must be capable of obtaining a current copy of their degree audit through _Degree Guide_ in order for the software to accurately create a possible schedule for them.
 
 
 ### Modes of Operation
 In this system, regTools the _**student use mode**_ is the primary mode of operation. 
 
-* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
-
+* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode, the student will be able to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
 
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
 #### Case A: First launch
 
+**Brief description:** This use case describes the first-time launch and setup process of the system by a student.
+
+**Actors:** A student.
+
 **Preconditions:** A student at the University of Oregon has logged in to DuckWeb and reviews their degree audit, keeping in mind which classes they have taken. 
 
 1. The user launches regTools for the first time.
+
 2. The system performs initial information scraping to build a database of courses.
+
 3. The system prompts the user to enter their major and the system saves this data
-   * If the user is undeclared, they may the various majors they are considering.
+   
+   If the user is undeclared, they may the various majors they are considering.
+
 4. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
+
 5. The user goes through each subject and marks the classes which they have completed
+
 6. The system saves which classes the student has already taken
+
 7. The user is now ready to use all functionality of the system.
 
 **Postconditions:** The user's data is saved by the system in a discrete location and readily available upon the next use
 
 #### Case B: Adding courses to the watchlist
 
+**Brief description:** This use case describes a student adding courses to the program watchlist for the system to monitor.
+
+**Actors:** A student.
+
 **Preconditions:** The student has completed ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 
-1. The user launches regTools and is brought to the homescreen 
-2. The user selects the option to view the classes they must take
+1. The user launches regTools and is brought to the homescreen.
+
+2. The user selects the option to view the classes they must take.
+
 3. The system displays a list of courses for students required by the user's major(s).
+
 4. The user selects courses from the displayed list to add them to the watchlist.
+
 5. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
+
 6. Once the class has been added, the system saves the data so that it may be accessed in the future
+
 7. The user may exit from the system or return to the main menu.
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
 
 #### Case C: Importing new degree information
 
-**Preconditions:** The student has finished new courses since first completing ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
+**Brief description:** This use case describes a student updating their course history data in the system database so that they may be able to generate an up-to-date degree roadmap.
 
-1. The user launches regTools and is brought to the homescreen
+**Actors:** A student.
+
+**Preconditions:** The student has finished new courses since first completing [Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch). 
+
+1. The user launches regTools and is brought to the homescreen.
+
 2. The user selects the option to update their degree information.
-3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
-4. The user goes through each subject and marks the classes which they have completed
-5. The system appends this new data to the same data created in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
-6. The user is now ready to use all functionality of the system with updated information 
+
+3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.).
+
+4. The user goes through each subject and marks the classes which they have completed.
+
+5. The system appends this new data to the same data created in [Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch). 
+
+6. The user is now ready to use all functionality of the system with updated information. 
 
 **Postconditions:** The student's data is updated and ready for future use with all system functions.
 
 #### Case D: Class availability notifications
 
+**Brief description:** This use case describes a student launching the system to monitor their watchlist and be notified of any changes.
+
+**Actors:** A student.
+
 **Preconditions:** The student has added courses to the waitlist for monitoring.
 
 1. The user launches regTools and leaves it open.
-   * [optional requirement] The user may also enable an option to have regTools always be running in the background.
+   * _[optional requirement]_ The user may also enable an option to have regTools always be running in the background.
+
 2. regTools periodically checks classes.uoregon.edu, updating its course database with the latest availability information.
+
 3. When a class that is on the watchlist meets the following conditions, the system will alert the user with a notification on their device/via email.
-  * A course has become full and no longer has any seats open for registration
-  * The number of open seats in a course has fallen to a specified threshold
-  * A course has become available again when it was previously full (due to added seats or students dropping)
+   
+   * A course has become full and no longer has any seats open for registration
+   * The number of open seats in a course has fallen to a specified threshold
+   * A course has become available again when it was previously full (due to added seats or students dropping)
+
 4. The student may open Duckweb to act on the alert (or know that one of their options have been eliminated).
 
 **Postconditions:** regTools continuously monitors for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
-**Preconditions:** The student has maintained an up-to-date course history for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
+**Brief description:** This use case describes a student using the system to generate and browse potential degree roadmaps for a combination of majors or minors that they have already entered into the program.
+
+**Actors:** A student.
+
+**Preconditions:** The student has maintained an up-to-date course history for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))).
 
 1. The user launches regTools and selects the 'degree roadmap' option.
+
 2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
+
 3. The user selects the 'create roadmap' option and the system asks the user to input conditions and constraints such as term to graduate by, maximum and minimum number of major courses per term, and maximum and minimum credits per term.
+
 4. The system generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. 
-   * (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
+   
+   (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
+
 5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
 
 **Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
@@ -139,56 +192,58 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
 ### External Interfaces (Inputs and Outputs)
 #### Inputs
 
-* **Classes Offered**
-  * **Description:** This is a website that has all the data pertaining to the class schedule of a term that the system will be scraping data from
-  * **Source of input:**  https://classes.uoregon.edu
-  * **Destination of Output:** A discrete location in the user's Documents directory 
-  * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
-  * **Units of Measure:** N/A
-  * **Import Data Format:** HTML
-  * **Export Data Format:** .json file
-* **Major Requirements**
-  * **Description:** This is a website that has all the data pertaining to the requirements of a specific major
-  * **Source of input:**  http://catalog.uoregon.edu/majors/
-  * **Destination of Output:** A discrete location in the user's Documents directory 
-  * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
-  * **Units of Measure:** N/A
-  * **Import Data Format:** HTML
-  * **Export Data Format:** .json file
-* **General Requirements** 
-  * **Description:** This is the website that has the general requirements a student must have in order to be eligible for graduation
-  * **Source of input:** https://registrar.uoregon.edu/current-students/bachelors-degree
-  * **Destination of Output:** A discrete location in the user's Documents directory 
-  * **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
-  * **Units of Measure:** N/A
-  * **Import Data Format:** HTML
-  * **Export Data Format:** .json file
+**Classes Offered**
+* **Description:** This is a website that has all the data pertaining to the class schedule of a term that the system will be scraping data from
+* **Source of input:**  https://classes.uoregon.edu
+* **Destination of Output:** A discrete location in the user's Documents directory 
+* **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
+* **Units of Measure:** N/A
+* **Import Data Format:** HTML
+* **Export Data Format:** .json file
 
-####  Output
+**Major Requirements**
+* **Description:** This is a website that has all the data pertaining to the requirements of a specific major
+* **Source of input:**  http://catalog.uoregon.edu/majors/
+* **Destination of Output:** A discrete location in the user's Documents directory 
+* **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
+* **Units of Measure:** N/A
+* **Import Data Format:** HTML
+* **Export Data Format:** .json file
 
-* **Student Major Shortlist**
-  
-  * **Description:** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch))
-  * **Source of input:**  User input
-  * **Valid Range of Input:** The major must be recognized as an official major by the system
-  * **Destination of Output:** A discrete location in the user's Documents directory 
-  * **Units of Measure:** N/A
-  * **Data Format:** .txt file
-* **Completed Class List**
+**General Requirements** 
+* **Description:** This is the website that has the general requirements a student must have in order to be eligible for graduation
+* **Source of input:** https://registrar.uoregon.edu/current-students/bachelors-degree
+* **Destination of Output:** A discrete location in the user's Documents directory 
+* **Valid Range of Input:** Once the parsing module has been implemented, the website may not undergo HTML structural changes
+* **Units of Measure:** N/A
+* **Import Data Format:** HTML
+* **Export Data Format:** .json file
 
-  * **Description:** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
-  * **Source of input:**  User input
-  * **Valid Range of Input:** The classes must be recognized as an official class by the system
-  * **Destination of Output:** A discrete location in the user's Documents directory 
-  * **Units of Measure:** N/A
-  * **Data Format:** .txt file
-* **Roadmaps**
-  * **Description:** This is the file that stores the user's selected roadmaps so that they may be viewed at a later time
-  * **Source of input:**  User input
-  * **Valid Range of Input:** N/A
-  * **Destination of Output:** A discrete location in the user's Documents directory 
-  * **Units of Measure:** N/A
-  * **Data Format:** .txt file
+#### Outputs
+
+**Student Major Shortlist**  
+* **Description:** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch))
+* **Source of input:**  User input
+* **Valid Range of Input:** The major must be recognized as an official major by the system
+* **Destination of Output:** A discrete location in the user's Documents directory 
+* **Units of Measure:** N/A
+* **Data Format:** .txt file
+
+**Completed Class List**
+* **Description:** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
+* **Source of input:**  User input
+* **Valid Range of Input:** The classes must be recognized as an official class by the system
+* **Destination of Output:** A discrete location in the user's Documents directory 
+* **Units of Measure:** N/A
+* **Data Format:** .txt file
+
+**Roadmaps**
+* **Description:** This is the file that stores the user's selected roadmaps so that they may be viewed at a later time
+* **Source of input:**  User input
+* **Valid Range of Input:** N/A
+* **Destination of Output:** A discrete location in the user's Documents directory 
+* **Units of Measure:** N/A
+* **Data Format:** .txt file
 
 ### Functions
 
@@ -199,17 +254,17 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
 
 2. **Save Path** - Saves the class hierarchy list that was generated from the _Generate Graduation Path_ function with any class complete/incomplete states that the user added/removed. This function is stored in a database for whenever a path wants to be loaded again.
 
-* _Response to abnormal situations_: There might be a corrupt save, which would in return export the printable ".txt" file for the user instead to use for loading whenever they want to view their graduation path again. 
+   _Response to abnormal situations_: There might be a corrupt save, which would in return export the printable ".txt" file for the user instead to use for loading whenever they want to view their graduation path again. 
 
 
 3. **Load Path** - Loads the class hierarchy list that was saved upon previous use of the system in the database. This function prompts the user to select the previous list from all entries in the saved database, and then returns the list in the same format for the computer to read again to generate the visual path for the user. This will keep in mind the classes the user had previously declared as "finished" as well as unlocks new classes that the user is eligible to take. Resumes the current state that the system was in upon previous use.
 
-* _Response to abnormal situations_: In the event that the system is unable to load from the program itself, the user can import the generated ".txt" file for the system to parse.
+   _Response to abnormal situations_: In the event that the system is unable to load from the program itself, the user can import the generated ".txt" file for the system to parse.
 
 
 4. **Export Plan** - The function takes the current state of the system (Assuming the graduation path has been generated), and initially checks to make sure that a path has been generated. The button will be unaccessible until a graduation path has been generated. The software will take the list of classes that were used to create the on screen visual output (generated by the generate graduation path function), and write it to an easy to read “.txt” file for the student to be able to reference. The system will do this to via the use of python’s standard file I/O functions from the python standard library.
 
-* _Response to abnormal situations_: If for whatever reason there’s an error writing the file, then the system will display an on screen version of what would have been printed, and will give instructions on how to copy and paste the data into a savable document. We don’t expect that to ever be the case, but it’s a nice feature to have if that ever ends up happening. 
+   _Response to abnormal situations_: If for whatever reason there’s an error writing the file, then the system will display an on screen version of what would have been printed, and will give instructions on how to copy and paste the data into a savable document. We don’t expect that to ever be the case, but it’s a nice feature to have if that ever ends up happening. 
 
 
 ### Usability Requirements
@@ -228,7 +283,15 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
 
 ### Performance Requirements
 
-Upon startup, we want to have a GUI that appears that has buttons and text boxed that the student’s can click on. Instead of having to use a terminal window to type in commands, we want to map those commands to buttons. The system needs to be able to startup within 2 seconds after clicking the application icon, and display the essential buttons and labels upon startup. The system will always try to give the best output, even if the system can’t connect to the database network, it will have a local copy of the data stored that it can use for offline/connection related issues. If for some reason the tree display doesn’t show up, then the program will always write a “.txt” copy of the student’s path for the student to use as reference. It will do this regardless. At system startup, the program will scan and parse the UO classes database in order to get relevant information on classes (requisites, when the classes are offered, empty/full). If for whatever reason the connection can’t happen, the system will rely on a local backup of the information, that will be updated with a recent class database upon every successful connection to the UO classes database.
+All functionality of the program must be completely usable through a GUI from startup. At no point should an intended user that is not a developer need to access a terminal or console interface to use the system.
+
+The system must startup within 2 seconds of clicking the application icon and display the essential elements of the GUI such as buttons and labels upon startup.
+
+The system must always attempt to achieve its primary functions using the most recent data it can gather. Even if the system fails to gather data automatically or the user does not keep their information up-to-date, the system shall still make use of (potentially outdated) locally stored data whenever possible to provide its functionality.
+
+The system must produce text based outputs of its generated information in tandem with its graphical representations.
+ 
+The system shall automatically attempt to gather the most recent course information at startup and require no manual user input for maintaining an up-to-date database other than the student's course history.
 
 ### Software System Attributes
 
@@ -258,5 +321,6 @@ Because this information is always going to be updated by school administrators,
 Krüger, Nico. “How to Write a Software Requirements Specification (SRS Document).” Perforce Software, www.perforce.com/blog/alm/how-write-software-requirements-specification-srs-document.
 
 Vasalli, Kevin. “Collaborative ENotebook Research Testbed Software Requirements Specification.” Team Green Apple, 2005, www.se.rit.edu/~greenapple/docs/example%20SRS.doc.
+
 ##  Acknowledgements
 This document is built directly upon a template provided by Anthony Hornof, produced by him in 2019. That template itself was built slightly on another document produced by Stuart Faulk in 2017 as well as other publications.
