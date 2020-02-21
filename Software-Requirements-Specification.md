@@ -90,9 +90,10 @@ In this system, regTools, there are two main modes of operation: the _**student 
 1. The user launches regTools and is brought to the homescreen 
 2. The user selects the option to view the classes they must take
 3. The system displays a list of courses for students required by the user's major(s).
-4. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
-5. Once the class has been added, the system saves the data so that it may be accessed in the future
-6. The user may exit from the system or return to the main menu.
+4. The user selects courses from the displayed list to add them to the watchlist.
+5. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
+6. Once the class has been added, the system saves the data so that it may be accessed in the future
+7. The user may exit from the system or return to the main menu.
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
 
