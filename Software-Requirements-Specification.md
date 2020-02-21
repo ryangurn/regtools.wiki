@@ -24,35 +24,34 @@
 | 02/20/2020 | jg | Revamped performance requirements section and made general formatting improvements |
 | 02/20/2020 | jg | Added brief descriptions and actors to use cases |
 | 02/20/2020 | jg | Re-categorized/Re-wrote performance and usability requirements as appropriate |
+| 02/20/2020 | sl | Grammar check and clarity revision |
 
 
 ## The Concept of Operations
 
 ### Current System or Situation
 
-It is currently time consuming and inconvenient for a student at the University of Oregon considering different sets of majors and minors to map out a plan for each possibility. For each major and minor, the student must visit and navigate each department's (unique) website and verse oneself in the requirements of the major/minor they are seeking. Next, the student must determine which courses must or may be taken in which order, determine which requirements have already been fulfilled and which have not, determine the amount of credits they will have to take each term, etc. Academic advisers are available to students, but students must schedule and commit block of time whenever they would like to consult one. On top of that, since academic advisers cannot be familiar with all of the requirements or sequences of courses for each major, advisers will often have to go through the exact same steps outlined above.
+It is currently time consuming and inconvenient for a student at the University of Oregon considering different sets of majors and minors to map out a plan for each combination. For each major and minor, the student must visit and navigate each department's (unique) website and verse oneself in the requirements of the major/minor they are seeking. Next, the student must determine which courses must or may be taken in which order, determine which requirements have already been fulfilled and which have not, determine the amount of credits they will have to take each term, etc. Academic advisors are available to students, but students must schedule and commit a block of time whenever they would like to consult one. On top of that, since academic advisors cannot be familiar with all of the requirements or sequences of courses for each major, advisors will often have to go through the exact same steps outlined above.
 
-It should be acknowledged that _Degree Guide_, a tool to assess a student's completion of major/minor and general degree requirements and their completion, is already available to students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to base a long-term plan on. Also missing is the ability to group overlapping requirements across majors and minors, making it difficult to assess the theoretical minimum and maximum credits and courseload needed anything more than a single major.
+It should be acknowledged that _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Also missing, is the ability to group overlapping requirements across majors and minors. This makes it difficult to assess the theoretical minimum and maximum credits and courseload needed for anything more than a single major.
 
-In addition, it is currently difficult to access information on courses that the student may want to take in the future. If the student is already aware of which classes they would like to take and whether they are available, existing tools may be sufficient for the student's successful registration. To register for classes at the University of Oregon, students must do so through the University's website, _DuckWeb_. Students may also use _Schedule Builder_, which allows them to select classes and view their prospective classes in an easy and simple way. However, _Schedule Builder_ only shows course information on terms for which registration is open or about to open. _Schedule Builder_ does not attempt to provide any information outside the scope of immediately upcoming terms and does not attempt to provide assistance with overall planning of courses based on major or minor selection. Once the student sees a schedule that they like, they can send the selected schedule to _DuckWeb_. Once the schedule is loaded into _DuckWeb_ and the student is eligible for registration, the student can register for classes. The student must manually check for the date and times they become eligible for registration and also manually check whether a course has had a change in availability.
+In addition, it is currently difficult to access information on courses that the student may want to take in the future. If the student is already aware of which classes they would like to take and whether they are available, existing tools may be sufficient for the student's successful registration. To register for classes at the University of Oregon, students must do so through the University's website, _DuckWeb_. Students may also use _Schedule Builder_, which allows them to select classes and view their prospective class schedule in an easy and simple way. However, _Schedule Builder_ only shows course information on terms for which registration is open or about to open. _Schedule Builder_ does not attempt to provide any information outside the scope of immediately upcoming terms and does not attempt to provide assistance with overall planning of courses based on major or minor selection. Once the student sees a schedule that they like, they can send the selected schedule to _DuckWeb_. Once the schedule is loaded into _DuckWeb_ and the student is eligible for registration, the student can register for classes. The student must manually check for the date and times they become eligible for registration and also manually check whether a course has had a change in availability.
 
 ### Justification for a New System
 
-As stated in the previous section, determining which majors and/or minors a student may take is difficult and time consuming and can be overwhelming. If the student desires assistance, they can schedule a meeting with an academic adviser which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Even an adviser may need to take the same steps as a student would and attempt to find the needed information with the currently avaliable systems, most of the time leading to guessing or errors. Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. Students also frequently add or switch between majors for various reasons and have little way to conveniently determine which completed courses apply for credits within a new major.
+As stated in the previous section, determining which majors and/or minors a student may take is difficult and time consuming and can be overwhelming. If the student desires assistance, they can schedule a meeting with an academic advisor which, in some instances, can take more than two weeks (especially with changes to advising causing it to be moved to Tykeson Hall). Even an advisor may need to take the same steps as a student would while attempting to find the needed information with the currently avaliable systems. Most of the time, this leads to guessing or errors. Additionally, many undeclared students have yet to decide on their major, making it more difficult to select which classes to take. Students also frequently add or switch between majors for various reasons and have little way to conveniently determine which completed courses apply for credits within a new major.
 
-Once class registration begins, it is a race against the clock for students to get into the classes that they require. If students do not know what classes to take early on and their adviser appointment is scheduled several days after their registration time, then the odds of the classes they do need being full dramatically increases, potentially delaying a student’s graduation time. It is a very common problem for students to end up taking classes, which can cost up to $3000 each, only to find out later that they had no value to their degree. As a result, students are forced to spend more money on classes they don’t need or want, and ultimately have their graduation delayed.
+Once class registration begins, it is a race against the clock for students to get into the classes that they are required to take. Students sometimes don't know what classes they should take when their registration opens up and wait to register. In some cases, they might be waiting for their advising appointment to make any decisions. While waiting to figure out what classes they need to take, the classes they need could potentially fill up and the student may lose the chance to register. In some cases, required classes are only offered during certain terms and missing out on them can delay a students graduation time. Students know that this is the case and it places a lot of pressure on them to register quickly. This pressure to register as soon as possible can lead students to make rash decisions. It is very common for students to end up taking classes, which can cost up to $3000 each, only to find out later that they did not count towards their degree. As a result, students are forced to spend more money on classes they don’t need, and could ultimately have their graduation delayed.
 
-Therefore, while existing systems necessarily need not be replaced in their entirety, it is imperative that students be provided with a software system that alleviates these problems. First, students must be able to have a unified and convenient way of browsing and navigating major/minor requirements. Second, students must be provided a way of easily approximating a potential long term course plan for any combination of majors and minors based on their current course history. Third, students must be provided assistance during periods of registration such that it is easy for a student to monitor their registration eligibility and the availability of certain courses.
+While existing systems necessarily need not be replaced in their entirety, it is imperative that students be provided with a software system that alleviates these problems. First, students must be able to have a unified and convenient way of browsing and navigating major/minor requirements. Second, students must be provided a way of easily approximating a potential long term course plan for any combination of majors and minors based on their current course history. Third, students must be provided assistance during periods of registration such that it is easy for a student to monitor their registration eligibility and the availability of certain courses. This will provide a less stressful registration experience and a more useful system that will boost the satisfaction and efficiency of the course selection process.
 
 ### Operational Features of the Proposed System
 The proposed system, regTools, is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. 
 
-* Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
+* Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
   
-  The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
-
 * The system also comes with functionality such as notifying the student when they are eligible for registration and when a previously full class now has an opening. 
 
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
@@ -60,15 +59,15 @@ The proposed system, regTools, is being created with the intent of providing stu
 ### User Classes
 The target user for regTools is students at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
 
-The student must be a current student at the UO with a minimum of 1 quarter left in the completion of their major(s).
+The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
 
 The student must be capable of obtaining a current copy of their degree audit through _Degree Guide_ in order for the software to accurately create a possible schedule for them.
 
 
 ### Modes of Operation
-In this system, regTools the _**student use mode**_ is the primary mode of operation. 
+In this system, the _**student use mode**_ is the primary mode of operation. 
 
-* **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode, the student will be able to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
+* **Student use mode** provides the student with relevant information pertaining to the suggested classes they should take based on their current majors/minors combination. In this mode, the student will be able to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on classes they are interested in. 
 
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
@@ -84,19 +83,17 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
 
 2. The system performs initial information scraping to build a database of courses.
 
-3. The system prompts the user to enter their major and the system saves this data
+3. The system prompts the user to enter their major and the system saves this data. If the user is undeclared, they may input the various majors they are considering.
    
-   If the user is undeclared, they may the various majors they are considering.
-
 4. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
 
-5. The user goes through each subject and marks the classes which they have completed
+5. The user goes through each subject and marks the classes which they have completed.
 
-6. The system saves which classes the student has already taken
+6. The system saves which classes the student has already taken.
 
 7. The user is now ready to use all functionality of the system.
 
-**Postconditions:** The user's data is saved by the system in a discrete location and readily available upon the next use
+**Postconditions:** The user's data is saved by the system in a discrete location and readily available upon the next use.
 
 #### Case B: Adding courses to the watchlist
 
@@ -116,7 +113,7 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
 
 5. The user may also manually type in a course code (e.g. CIS-422) or CRN (e.g. 21815) to add it.
 
-6. Once the class has been added, the system saves the data so that it may be accessed in the future
+6. Once the class has been added, the system saves the data so that it may be accessed in the future.
 
 7. The user may exit from the system or return to the main menu.
 
@@ -248,7 +245,7 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
 
 ### Functions
 
-1. **Generate Graduation Path** - This function will take a given major at the University of Oregon, and check that it’s a valid major. If it isn’t, the system will prompt the user to re-enter a valid major. This function will check the UO web degree requirements of the major(s) and will generate a class hierarchy to determine importance of each class. Once generated for each major/minor, the function will link common classes that share the same importance, and group them based on prerequisite information and quarters offered. The function then displays a visual representation of the classes (color coded) needed each quarter in order to graduate. The student has the option to interact with each class generated in the path, as well as the option to save the current state of their path to load later on.
+1. **Generate Graduation Path** - This function will take a given major from user input and check if it is a valid major at the University of Oregon. If it isn’t, the system will prompt the user to re-enter a valid major. This function will then check the UO web degree requirements of the major(s) and will generate a class hierarchy to determine importance of each class. Once generated for each major/minor, the function will link common classes that share the same importance, and group them based on prerequisite information and quarters offered. The function then displays a visual representation of the classes (color coded) needed each quarter in order to graduate. The student has the option to interact with each class generated in the path, as well as the option to save the current state of their path to load later on.
 
 * _Response to abnormal situations_: If for some reason a prerequisite class isn’t offered in the class database, or a database isn’t updated, the system will use the last instance of a successfully generated database that will be stored locally with every secure connection. 
 
@@ -289,7 +286,7 @@ The system must startup within approximately 3 seconds of clicking the applicati
 The system must always attempt to achieve its primary functions using the most recent data it can gather. Even if the system fails to gather data automatically or the user does not keep their information up-to-date, the system shall still make use of (potentially outdated) locally stored data whenever possible to provide its functionality.
 
 The student must be able to get a generated class schedule path visually drawn out within 5 seconds, and written to a text file within 3 seconds.
- 
+
 The system shall automatically attempt to gather the most recent course information at startup and require no manual user input for maintaining an up-to-date database other than the student's course history.
 
 ### Software System Attributes
