@@ -163,7 +163,7 @@ computer science classes over four years of education.
 
 * regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
 
-When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
+* When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
 	
 The following conditions will be checked periodically on a timer and will check for the following conditions pertaining to any classes on the class watch list: 
 * A course has become full and no longer has any seats open for registration
