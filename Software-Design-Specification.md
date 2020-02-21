@@ -144,6 +144,18 @@ computer science classes over four years of education.
 
 **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
 
+Case C: Importing new degree information
+Preconditions: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
+
+1. The student will launch RegTools for the first time and be greeted by a welcome display.
+2. The user selects the option to update their degree information by choosing a degree path to load into the system either via .txt file or via one of the saved database entries. 
+3. The system displays a list of classes relevant to the user's loaded major(s) that will be visually displayed, and grouped by the class subject. Each class is going to be generated into a class hierarchy (where prerequisites and core classes rank as more important in the earlier stages). 
+4. The user goes through each subject and marks the classes which they have completed by clicking on the buttons that are greyed out in order to select what they have completed. 
+5. The system updates the course completion flags on each of the courses and re-calls the algorithm to check which classes are eligible to take. 
+6. The system is now able to continue to use and update the information originally generated from (Case A), as well as load and override any previous saves with the current session. 
+
+Postconditions: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
+
 ## 6. References
 Work in progress
 ## 7. Acknowledgements
