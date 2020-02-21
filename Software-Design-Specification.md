@@ -22,6 +22,7 @@
 | 2/18/2020 | jg | Added to overall design rationale section |
 | 2/19/2020 | rg | Adding to operational scenarios |
 | 2/20/2020 | om | Adding design rationale to software modules |
+| 2/20/2020 | ms | Adding operation use cases |
 
 ## 2. System Overview
 
