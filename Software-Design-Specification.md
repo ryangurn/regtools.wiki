@@ -133,7 +133,7 @@ computer science classes over four years of education.
 
 #### Case B: Adding courses to the watchlist
 
-**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
+**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
 
 1. The student clicks on the menu bar and will see an option for viewing the watchlist.
 2. The student then is shown a list of courses that are on the watch list and the student will see a button to give the ability to add a class to the watchlist.
