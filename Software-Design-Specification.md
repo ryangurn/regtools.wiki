@@ -163,17 +163,17 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 * **Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
 
-* The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
+1. The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
 
-* regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
+2. regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
 
-* When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
+3. When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
 	
 
 The following conditions will be checked periodically on a timer and will check for the following conditions pertaining to any classes on the class watch list: 
-* A course has become full and no longer has any seats open for registration
+1. A course has become full and no longer has any seats open for registration
 The number of open seats in a course has fallen to a specified threshold
-* A course has become available again when it was previously full (due to added seats or students dropping)
+2. A course has become available again when it was previously full (due to added seats or students dropping)
 
 The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
 
