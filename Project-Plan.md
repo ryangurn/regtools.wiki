@@ -13,7 +13,7 @@
 | 2/13/2020 | rg | Initial document creation, team organization, design making considerations |
 | 2/13/2020 | ms | Adding milestones |
 | 2/14/2020 | jg | Updated overall formatting |
-| 2/14/2020 | rg | Moving changes over from gd |
+| 2/14/2020 | rg | Moving changes over from google drive |
 | 2/20/2020 | rg | Adding development tools section |
 | 2/20/2020 | sl | Grammar check and clarity revision |
 
