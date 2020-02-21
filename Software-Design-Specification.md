@@ -21,10 +21,11 @@
 | 2/14/2020 | rg | moving changes over from gd |
 | 2/18/2020 | jg | Added to overall design rationale section |
 | 2/19/2020 | rg | Adding to operational scenarios |
+| 2/20/2020 | om | Adding design rationale to software modules |
 
 ## 2. System Overview
 
-This project is designed to be a class registration and planning assistant for University of Oregon students. It provides useful information to the student about what classes are available and how often they are offered. Students will also be able to structure a course road map for their college career based on their current status within the major. The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
+This project is designed to be a class registration and planning assistant for University of Oregon students. It provides useful information to the student about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. Students will also be able to structure a course road map for their college career based on their current status within the major. The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
 
 ## 3. Software Architecture
 ### Components and Functionality
@@ -61,21 +62,21 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ### Information Accumulation Modules
 
-#### Transcript Ingestion Interface
-
-**Purpose:** The purpose of this module is to parse through the student’s transcript to determine which classes the student has taken and which classes the student still needs to take. It plays a vital role in filtering the data that is ultimately passed into the Class & Status Store.
-
-**Interactions:** This module is triggered into execution by the Data Processing Scheduler.
-
-**Rationale:** Work in progress
-
 #### Class Web Scraper
 
-**Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This will capture information such as lecture/lab times and course information. Collection of this information is crucial to the rest of the system functioning with accuracy.
+**Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This will capture information such as lecture/lab times and course information.
 
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
 
-**Rationale:** Work in progress
+**Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide the student with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. 
+
+#### Majors Requirements Scraper
+
+**Purpose:** The purpose of this module is to allow the system to collect information in regards to each majors requirements from catalog.uoregon.edu/majors. It will enable the system to determine which classes it should suggest to the student based on their major(s)
+
+**Interactions:** The module will interact directly with the class and status data store to save the information either to disk or to a location. The Majors Requirements Scraper will also be triggered by the data processing schedule at runtime. 
+
+**Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. Furthermore, since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. 
 
 #### Data Processing Scheduler
 
@@ -83,7 +84,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** The data processing scheduler will be the code that triggers the class web scraper and the transcript ingestion interface. 
 
-**Rationale:** Work in progress
+**Rationale:** This module is designed to trigger the **Class Web Scraper** and the **Majors Requirements Scraper** at a specified time interval. It ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. 
 
 #### Class & Status Data Store
 
@@ -91,7 +92,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** This module consistently receives fresh data from Information Accumulation modules. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the Student Interaction Center modules. 
 
-**Rationale:** Work in progress
+**Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This allows the data to be stored in a uniform format in secure location and to be quickly queried.
 
 #### Background Notification System
 **Purpose:** This module is here to provide the user with some notification of change of information from classes.uoregon.edu. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user. In most cases this system will just be a daemon that listens in the background as the user is going about their normal life.
