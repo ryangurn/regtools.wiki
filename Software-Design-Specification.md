@@ -179,6 +179,22 @@ The student may click on the notification alert (prompting them to add or check 
 
 * **Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
 
+**Case E**: Viewing major/degree progress and potential roadmaps
+
+* **Preconditions**: The student has an intended major with a regenerated degree path that’s been newly created or loaded into the system.
+
+* The user launches regTools and clicks on the 'degree roadmap' button.
+
+* Upon loading the degree requirements, the system displays the conditions and prerequisites that the student has taken, as well as the conditions that are still required to be eligible for the remaining classes.
+
+* The user clicks on the 'create roadmap' button, and the system asks the user for a list of given constraints such as: term to graduate by, maximum number of major courses per term, cost per class, summer quarter inclusion. 
+
+* The system uses algorithms to generate multiple graduation paths (roadmaps) for the student and displays them in the form of tables of classes that the user can interact with to check off. This is done in the form of buttons labeled with the class names that the class.
+
+* The student can choose and tailor their graduation path and add selected classes to the “wait list” so that the user can be notified later on. 
+
+* **Postconditions**: The generated roadmaps are saved by the system in the form of a .JSON format into a SQLite database that can be loaded into the next session by the user. This information stays consistent until class information is updated or the user puts in different constraints to the road map. 
+
 
 ## 6. References
 Work in progress
