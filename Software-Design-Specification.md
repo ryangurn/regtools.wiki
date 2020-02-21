@@ -30,6 +30,7 @@ This project is designed to be a class registration and planning assistant for U
 
 ## 3. Software Architecture
 ### Components and Functionality
+
 ![Figure 3.1.1 Software Architecture Diagram](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/SoftwareArchitecture-v1.png)
 
 **Figure 3.1.1** Software Architecture Diagram
@@ -125,9 +126,15 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
 
-* **Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
+![Use Case A](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case A-Dynamic.png)
 
-1. The student will launch regtools for the first time and be greeted by a welcome display. 
+**Actor:** *Student*
+
+**Brief Description:** A university of oregon student has downloaded the regTools application to their computer and launches it for the first time. 
+
+**Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
+
+1. The student will launch regTools for the first time and be greeted by a welcome display. 
 2. The user will be asked the first time to perform the initial information processing and scraping from classes.uoregon.edu to collect a database.
    1. If a database is already present with the installation then the user will be able to optionally choose the prior one. (This is to prevent the need for an internet connection to run the application)
 3. The system will then ask for the student to input some information regarding their degree audit, this will aid in providing accurate information based on the students goals and completed course load.
@@ -138,7 +145,13 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 #### Case B: Adding courses to the watchlist
 
-* **Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
+![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case B-Dynamic.png)
+
+**Actor:** *Student*
+
+**Brief Description: ** The student is wanting get notified about various different course status updates.
+
+**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
 
 1. The student clicks on the menu bar and will see an option for viewing the class list.
 2. The student is then shown a list of courses and the student will see a button to give the ability to add a class to the watchlist.
@@ -147,7 +160,14 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 * **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
 
-**Case C**: Importing new degree information.
+### **Case C**: Importing new degree information.
+
+![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case C-Dynamic.png)
+
+
+**Actor:** *Student*
+
+**Brief Description:** This use case is intended for when the student has completed new courses to update the system, or inputting degree data the first time the system launches as well.
 
 * **Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
 1. The student will launch RegTools for the first time and be greeted by a welcome display.
@@ -159,10 +179,18 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 * **Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
 
+### **Case D**: Class availability notifications
 
-**Case D**: Class availability notifications
+![Use Case D](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20D-Dynamic.png)
 
-* **Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
+**Actor:** *Student*
+
+**Brief Description: **This use case outlines how class avaliability notifications will work for students utilizing regTools.
+
+* **Preconditions**: A student has courses in their watchlist that are constantly being monitored and the application is open and running. 
+
+* The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
+
 
 1. The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
 
@@ -180,7 +208,13 @@ The student may click on the notification alert (prompting them to add or check 
 
 * **Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
 
-**Case E**: Viewing major/degree progress and potential roadmaps
+### **Case E**: Viewing major/degree progress and potential roadmaps
+
+![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case E-Dynamic.png)
+
+**Actor:** *Student*
+
+**Brief Description:** This use case is meant to describe the process of viewing major/degree progress.
 
 * **Preconditions**: The student has an intended major with a regenerated degree path that’s been newly created or loaded into the system.
 

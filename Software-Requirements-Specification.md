@@ -55,16 +55,13 @@ The target user for regTools is students at the University of Oregon, although i
 * regTools is to be designed under the assumption that the students want the system to be fast, easy to use, and reliable so that there are no issues pertaining to the student's registration
   * The student has to be a current student at the UO with a minimum of 1 quarter left in the major
   * The student must be capable of obtaining a current copy of their degree audit in order for the software to accurately create a possible schedule for them.
-* Developers and Administrators will have access to a _Test Mode_ where they can check for bugs and test out new features. This developer mode would be a configuration that system administrators and developers could use to change any aspect of the program.
-  * **Note:** This user class would include a susbstancially larger feature requirement if this system is developed to be a web-based application. If its determined to be web-based then the *Developers* and *Administrators* user class would be intended to aid in maintenance and future expansion to the system.
 
 
 ### Modes of Operation
-In this system, regTools, there are two main modes of operation: the _**student use mode**_ and _**test mode**_. 
+In this system, regTools the _**student use mode**_ is the primary mode of operation. 
 
 * **Student use mode** will be the primary mode of operation, providing the student with relevant information pertaining to the suggested classes. In this mode the student will be able to load/update their academic information saved by the system, generate suggested classes for a selected term, and opt in for notifications on selected classes. 
 
-* **Test mode** will be used solely by *Developers* and *Administrators* for testing new features and bug checking during development.
 
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
