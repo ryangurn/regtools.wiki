@@ -23,6 +23,7 @@
 | 2/19/2020 | rg | Adding to operational scenarios |
 | 2/20/2020 | om | Adding design rationale to software modules |
 | 2/20/2020 | ms | Adding operation use cases |
+| 2/20/2020 | sl | Updated software architecture section |
 
 ## 2. System Overview
 
@@ -43,16 +44,21 @@ _**Information Accumulation Modules**_
 * **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
   * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves major requirements information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
 * **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
-  * **Interaction:** 
-  * **Rationale:** 
+  * **Interaction:** The Data Processing Scheduler is used to trigger the Class Web Scraper and Major Requirements Scraper to retrieve all necessary information for the program. This newly collected information is then passed to the Class and Status Data Store.
 
 **Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
+* **Interaction:** This module consistently receives fresh data from the Class Web Scraper and Major Requirements Scraper. This allows it to provide data to the Background Notification System in the event a previously full class now has an available spot. Furthermore, it provides data to the Student Interaction Center modules. 
+
 **Background Notification System:** This module will handle receiving updates from the data store and sends user notifications where appropriate. It will handle notifying the user of any sort of notification that might be needed.
+
+* **Interaction:** The Background Notification System relies on the data within the Class and Status Data store module. It uses this data to send useful notifications to the user.
 
 _**Student Interaction Center (UI):**_
 * **Class Management:** Graphical user interface for listing courses and adding them to a watchlist
+  * **Interaction:** This module will interact with the class and status data store, mainly to gather class information and allow the student user to monitor courses that are of interest.  
 * **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
+  * **Interaction:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
 
 The **Interface Accumulation Modules** will periodically gather and send data to the **Class and Status Data Store**. The **Class and Status Data Store** will be constantly updated and alert the **Background Notification System** as appropriate. The **Student Interaction Center** will take information from the **Class and Status Data Store** for assessment and display to the user.
 
@@ -86,7 +92,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Purpose:** The purpose of this module is to trigger other modules within the information and accumulation component to perform data retrieval which will be used to update the class & status data store. This allows updates to any data to be done in a clean and concise manner. It operates as a clock to ensure that the correct data is collected at the proper time and stored to the correct location.
 
-**Interactions:** The data processing scheduler has functions that trigger the execution of the Majors Requirements Scraper and the Class Web Scraper modules. The newly collected data is than passed onto the Class & Status Data Store module. 
+**Interactions:** The data processing scheduler has functions that trigger the execution of the Majors Requirements Scraper and the Class Web Scraper modules. The newly collected data is then passed onto the Class & Status Data Store module. 
 
 **Rationale:** The Data Processing Scheduler module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. It performs completely independent from the rest of the modules in the Information Accumulation Modules, so changes to the scheduling will not effect the other modules. 
 
