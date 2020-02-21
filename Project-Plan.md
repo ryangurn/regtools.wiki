@@ -91,8 +91,8 @@ In summary, Discord will act as a tool for our group to keep track of conversati
 |---|---|---|---|---|
 |First Group Meeting|2/12/20|2/13/20|4 Hours| All Staff|
 |Initial Documents|2/13/20|2/14/20|20+ staff hours| All Staff|
-|SRS|2/13/20|2/20/20|10+ staff hours| om, ms |
-|SDS|2/13/20|2/20/20|10+ staff hours| rg, om, ms |
+|SRS|2/13/20|2/20/20|10+ staff hours| om, ms, jg |
+|SDS|2/13/20|2/20/20|10+ staff hours| rg, om, ms, sl |
 |Project Plan|2/13/20|2/20/20|4 hours| rg, sl |
 |Web Scraping|2/14/20|N/A|10 staff hours| N/A|
 |More will be added below as the development and design processes more.|||||
