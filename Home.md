@@ -5,7 +5,7 @@
 | -- | -- | -- |
 | 2/13/20 | rg | Setting up initial document | 
 
-## Table of content
+## Table of contents
 
 * [Project Plan](https://github.com/ryangurn/cis422-project2/wiki/Project-Plan)
 * [SRS](https://github.com/ryangurn/cis422-project2/wiki/Software-Requirements-Specification)
