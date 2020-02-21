@@ -15,7 +15,7 @@
 | 2/14/2020 | jg | Updated overall formatting |
 | 2/14/2020 | rg | Moving changes over from gd |
 | 2/20/2020 | rg | Adding development tools section |
-| 2/20/2020 | Sl | Grammar check and clarity revision |
+| 2/20/2020 | sl | Grammar check and clarity revision |
 
 ## Team Organization
 Our team will work together to complete each section of the project, as opposed to assigning any section of the project to one person. This means that no single person will be solely responsible for any particular part of the project. For smaller tasks, we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks, we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
