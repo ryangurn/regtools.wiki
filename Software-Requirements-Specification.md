@@ -23,6 +23,7 @@
 | 02/20/2020 | rg | Proof-reading... |
 | 02/20/2020 | jg | Revamped performance requirements section and made general formatting improvements |
 | 02/20/2020 | jg | Added brief descriptions and actors to use cases |
+| 02/20/2020 | jg | Re-categorized/Re-wrote performance and usability requirements as appropriate |
 
 
 ## The Concept of Operations
@@ -44,7 +45,7 @@ Once class registration begins, it is a race against the clock for students to g
 Therefore, while existing systems necessarily need not be replaced in their entirety, it is imperative that students be provided with a software system that alleviates these problems. First, students must be able to have a unified and convenient way of browsing and navigating major/minor requirements. Second, students must be provided a way of easily approximating a potential long term course plan for any combination of majors and minors based on their current course history. Third, students must be provided assistance during periods of registration such that it is easy for a student to monitor their registration eligibility and the availability of certain courses.
 
 ### Operational Features of the Proposed System
-The system, regTools, is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
+The proposed system, regTools, is being created with the intent of providing students at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system determines which requirements the student has not completed such as remaining core classes, upper division electives, or other required courses. 
 
@@ -267,29 +268,27 @@ In this system, regTools the _**student use mode**_ is the primary mode of opera
    _Response to abnormal situations_: If for whatever reason there’s an error writing the file, then the system will display an on screen version of what would have been printed, and will give instructions on how to copy and paste the data into a savable document. We don’t expect that to ever be the case, but it’s a nice feature to have if that ever ends up happening. 
 
 
-### Usability Requirements
-
-* The student will be able top open the application and have the system, with all of its functionality loaded within 3 seconds. 
-
-* The student will be able to get a generated class schedule path visually drawn out within 5 seconds, and written to a text file within 3 seconds.
-
-* At any point the student can close the application and it will not effects the application’s data in any way upon re-initialization. 
-
-* The system will periodically scrape data from the course requirements page, as well as UO class data that’s publicly available. This information is stored to a local backup upon every data scrape in the event that there is no connection.
-
-* After each path that has been generated, the student will have the option to start over again with a new set of majors that restarts the entire application at its initial state. 
-
-* The system will save student will be able to interact with their visual path, making it so that they can click the classes on their path to mark as completed. The student will then have option to save the state of that graduation path to load in the future. 
-
-### Performance Requirements
+### Usability Requirements 
 
 All functionality of the program must be completely usable through a GUI from startup. At no point should an intended user that is not a developer need to access a terminal or console interface to use the system.
 
-The system must startup within 2 seconds of clicking the application icon and display the essential elements of the GUI such as buttons and labels upon startup.
+The system must produce text based outputs of its generated information in tandem with its graphical representations.
+
+At any point the student may abort the application without corrupting the application’s existing data such that it cannot be restored upon re-initialization. 
+
+The system will periodically scrape data from the course requirements page, as well as UO class data that’s publicly available. This information is stored to a local backup upon every data scrape in the event that there is no connection.
+
+After generating a set of roadmaps, the student will have the option to generate a new set of roadmaps using a different combination of majors and minors and different constraints, all without restarting the system.
+
+The system will allow the student to directly interact with their visually displayed roadmaps. For example, students may be able to click on the classes on their path to add those courses to their watchlist. 
+
+### Performance Requirements
+
+The system must startup within approximately 3 seconds of clicking the application icon and display the essential elements of the GUI such as buttons and labels upon startup.
 
 The system must always attempt to achieve its primary functions using the most recent data it can gather. Even if the system fails to gather data automatically or the user does not keep their information up-to-date, the system shall still make use of (potentially outdated) locally stored data whenever possible to provide its functionality.
 
-The system must produce text based outputs of its generated information in tandem with its graphical representations.
+The student must be able to get a generated class schedule path visually drawn out within 5 seconds, and written to a text file within 3 seconds.
  
 The system shall automatically attempt to gather the most recent course information at startup and require no manual user input for maintaining an up-to-date database other than the student's course history.
 
