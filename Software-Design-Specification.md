@@ -154,6 +154,27 @@ computer science classes over four years of education.
 
 **Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
 
+
+**Case D**: Class availability notifications
+
+**Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
+ 
+* The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
+
+* regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
+
+When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
+	
+The following conditions will be checked periodically on a timer and will check for the following conditions pertaining to any classes on the class watch list: 
+* A course has become full and no longer has any seats open for registration
+The number of open seats in a course has fallen to a specified threshold
+* A course has become available again when it was previously full (due to added seats or students dropping)
+
+The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
+
+**Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
+
+
 ## 6. References
 Work in progress
 ## 7. Acknowledgements
