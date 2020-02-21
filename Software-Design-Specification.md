@@ -129,7 +129,7 @@ computer science classes over four years of education.
 4. Regtools then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
 5. The student will be able to continue utilizing the functionality of the application moving forward. 
 
-**Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
+* **Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
 
 #### Case B: Adding courses to the watchlist
 
@@ -140,7 +140,7 @@ computer science classes over four years of education.
 3. The student can manually provide the course code or the CRN to add it in.
 4. The student will see a button that has the ability to save the information into regTools.
 
-**Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
+* **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
 
 **Case C**: Importing new degree information.
 
@@ -152,7 +152,7 @@ computer science classes over four years of education.
 5. The system updates the course completion flags on each of the courses and re-calls the algorithm to check which classes are eligible to take. 
 6. The system is now able to continue to use and update the information originally generated from (Case A), as well as load and override any previous saves with the current session. 
 
-**Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
+* **Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
 
 
 **Case D**: Class availability notifications
@@ -172,7 +172,7 @@ The number of open seats in a course has fallen to a specified threshold
 
 The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
 
-**Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
+* **Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
 
 
 ## 6. References
