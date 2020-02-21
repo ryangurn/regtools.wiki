@@ -127,11 +127,11 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
-**Preconditions:** The student has maintained an up-to-date degree audit for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
+**Preconditions:** The student has maintained an up-to-date course history for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript)).
 
-1. The user launches regTools and clicks on the 'degree roadmap' button.
+1. The user launches regTools and selects the 'degree roadmap' option.
 2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
-3. The user clicks on the 'create roadmap' button, and the system asks the user to input conditions and constraints such as term to graduate by, maximum number of major courses per term, cost per class, etc.
+3. The user selects the 'create roadmap' option and the system asks the user to input conditions and constraints such as term to graduate by, maximum and minimum number of major courses per term, and maximum and minimum credits per term.
 4. The system generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. 
    * (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
 5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
