@@ -121,7 +121,7 @@ computer science classes over four years of education.
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
 
-**Preconditions:** A University of Oregon student has logged into DuckWeb and has downloaded their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
+**Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
 
 1. The student will launch regtools for the first time and be greeted by a welcome display. 
 2. The user will be asked the first time to perform the initial information processing and scraping from classes.uoregon.edu to collect a database.
