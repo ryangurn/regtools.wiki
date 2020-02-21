@@ -62,7 +62,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 #### Class Web Scraper
 
-**Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This will capture information such as lecture/lab times and course information.
+**Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This information includes data such as lecture/lab times, the lecturer, the cost of the course, and a course summary.
 
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
 
@@ -70,11 +70,11 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 #### Majors Requirements Scraper
 
-**Purpose:** The purpose of this module is to allow the system to collect information in regards to each majors requirements from catalog.uoregon.edu/majors. It will enable the system to determine which classes it should suggest to the student based on their major(s)
+**Purpose:** The purpose of this module is to allow the system to collect information about each majors requirements from catalog.uoregon.edu/majors.
 
 **Interactions:** The module will interact directly with the class and status data store to save the information either to disk or to a location. The Majors Requirements Scraper will also be triggered by the data processing schedule at runtime. 
 
-**Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. Furthermore, since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. 
+**Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. This information will enable the system to determine which classes it should suggest to the student based on their major(s). Furthermore since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. 
 
 #### Data Processing Scheduler
 
@@ -82,7 +82,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** The data processing scheduler will be the code that triggers the class web scraper and the transcript ingestion interface. 
 
-**Rationale:** This module is designed to trigger the **Class Web Scraper** and the **Majors Requirements Scraper** at a specified time interval. It ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. 
+**Rationale:** This module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information.
 
 #### Class & Status Data Store
 
@@ -90,32 +90,36 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** This module consistently receives fresh data from Information Accumulation modules. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the Student Interaction Center modules. 
 
-**Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This allows the data to be stored in a uniform format in secure location and to be quickly queried.
+**Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This allows the data to be stored in a uniform format in a secure location and to be reliably accessed by the other modules.
 
 #### Background Notification System
-**Purpose:** This module is here to provide the user with some notification of change of information from classes.uoregon.edu. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user. In most cases this system will just be a daemon that listens in the background as the user is going about their normal life.
+**Purpose:** This module is here to provide the user with a notification of change when there is a change in a class's information. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user.
 
 **Interactions:** Background notification system relies on the class and status data store to operate properly however it also relies on the data provided by the class web scraper and the transcript ingestion interface. 
 
-**Rationale:** Work in progress
+**Rationale:** In most cases this system will just be a daemon that listens in the background as the user is going about their normal life. The result of this module is that the system is capable of providing the user with crucial notifications pertaining to updates in a class's information. 
 
 ### Student Interaction Center (UI)
 
 #### Long Term Planning
 
-**Purpose:** The long term planning module is designed to provide an effective user interface to the student for planning out their long term goals throughout their college career. It will provide information to the student about what terms to take certain classes and how to evenly spread out their 
-computer science classes over four years of education.
+**Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student about what terms to take certain classes and how to evenly spread out their classes over four years of education.
 
 **Interactions:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
 
-**Rationale:** Work in progress
+**Rationale:** This module provides the system with the functionality of long term planning. Since the University of Oregon  only releases the schedule for one term in advance, this module will predict the schedule of classes by analyzing which terms classes are offered in historically. This will allow the user to easily visualize their progress towards graduation. 
 
 #### Class Management
-**Purpose:** The class management system is to aid the student user in determining how many open spots there are in a class, seeing various different options for course scheduling, and gaining and understanding of the information associated with courses.  
+**Purpose:** The class management module is designed to present the user with class information in a simple and insightful way. The user will be able to select which classes they have already taken and flag classes they are interested in taking. The system will indicate which classes will help progress the user towards graduating. For each class, the information that will be displayed is: 
+
+* The number of remaining spots
+* The time, days, and location
+* The lecturer
+* The course summary
 
 **Interactions:** This module will interact with the class and status data store, mainly to gather class information and allow the student user to monitor courses that are of interest. 
 
-**Rationale:** Work in progress
+**Rationale:**  The Class Management module enables the system to collect user information through user input. It displays classes, grouped by their subject, in an organized manner and the user has the option to add a class to their watchlist. This data is then saved on the user's system so that it may be accessed on a later use.
 
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
@@ -135,8 +139,8 @@ computer science classes over four years of education.
 
 * **Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
 
-1. The student clicks on the menu bar and will see an option for viewing the watchlist.
-2. The student then is shown a list of courses that are on the watch list and the student will see a button to give the ability to add a class to the watchlist.
+1. The student clicks on the menu bar and will see an option for viewing the class list.
+2. The student is then shown a list of courses and the student will see a button to give the ability to add a class to the watchlist.
 3. The student can manually provide the course code or the CRN to add it in.
 4. The student will see a button that has the ability to save the information into regTools.
 
@@ -158,13 +162,14 @@ computer science classes over four years of education.
 **Case D**: Class availability notifications
 
 * **Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
- 
+
 * The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
 
 * regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
 
 * When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
 	
+
 The following conditions will be checked periodically on a timer and will check for the following conditions pertaining to any classes on the class watch list: 
 * A course has become full and no longer has any seats open for registration
 The number of open seats in a course has fallen to a specified threshold
