@@ -126,7 +126,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
 
-![Use Case A](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case A-Dynamic.png)
+![Use Case A](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20A-Dynamic.png)
 
 **Actor:** *Student*
 
@@ -145,7 +145,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 #### Case B: Adding courses to the watchlist
 
-![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case B-Dynamic.png)
+![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20B-Dynamic.png)
 
 **Actor:** *Student*
 
@@ -162,7 +162,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ### **Case C**: Importing new degree information.
 
-![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case C-Dynamic.png)
+![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20C-Dynamic.png)
 
 
 **Actor:** *Student*
@@ -210,7 +210,7 @@ The student may click on the notification alert (prompting them to add or check 
 
 ### **Case E**: Viewing major/degree progress and potential roadmaps
 
-![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case E-Dynamic.png)
+![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20E-Dynamic.png)
 
 **Actor:** *Student*
 
