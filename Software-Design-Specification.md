@@ -123,6 +123,16 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:**  The Class Management module enables the system to collect user information through user input. It displays classes, grouped by their subject, in an organized manner and the user has the option to add a class to their watchlist. This data is then saved on the user's system so that it may be accessed on a later use.
 
+![Use Case A](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20A-Modules.png)
+
+![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20B-Modules.png)
+
+![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20C-Modules.png)
+
+![Use Case D](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20D-Modules.png)
+
+![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20E-Modules.png)
+
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
 
@@ -160,7 +170,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 * **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
 
-### **Case C**: Importing new degree information.
+#### **Case C**: Importing new degree information.
 
 ![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20C-Dynamic.png)
 
@@ -179,7 +189,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 * **Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
 
-### **Case D**: Class availability notifications
+#### **Case D**: Class availability notifications
 
 ![Use Case D](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20D-Dynamic.png)
 
@@ -208,7 +218,7 @@ The student may click on the notification alert (prompting them to add or check 
 
 * **Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
 
-### **Case E**: Viewing major/degree progress and potential roadmaps
+#### **Case E**: Viewing major/degree progress and potential roadmaps
 
 ![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20E-Dynamic.png)
 
@@ -230,10 +240,7 @@ The student may click on the notification alert (prompting them to add or check 
 
 * **Postconditions**: The generated roadmaps are saved by the system in the form of a .JSON format into a SQLite database that can be loaded into the next session by the user. This information stays consistent until class information is updated or the user puts in different constraints to the road map. 
 
-
-## 6. References
-Work in progress
-## 7. Acknowledgements
+## 6. Acknowledgements
 
 This document is built directly upon a template provided by Anthony Hornof, produced by him in 2019. That template itself was built slightly on another document produced by Stuart Faulk in 2017 as well as other publications.
 
