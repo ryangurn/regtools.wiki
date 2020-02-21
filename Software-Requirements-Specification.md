@@ -61,9 +61,6 @@ The target user for regTools is students at the University of Oregon, although i
 
 The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
 
-The student must be capable of obtaining a current copy of their degree audit through _Degree Guide_ in order for the software to accurately create a possible schedule for them.
-
-
 ### Modes of Operation
 In this system, the _**student use mode**_ is the primary mode of operation. 
 
