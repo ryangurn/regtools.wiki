@@ -120,7 +120,7 @@ computer science classes over four years of education.
 ## 5. Operational Scenarios (Use Cases)
 #### **Case A First Launch**
 
-**Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
+* **Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
 
 1. The student will launch regtools for the first time and be greeted by a welcome display. 
 2. The user will be asked the first time to perform the initial information processing and scraping from classes.uoregon.edu to collect a database.
@@ -133,7 +133,7 @@ computer science classes over four years of education.
 
 #### Case B: Adding courses to the watchlist
 
-**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
+* **Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
 
 1. The student clicks on the menu bar and will see an option for viewing the watchlist.
 2. The student then is shown a list of courses that are on the watch list and the student will see a button to give the ability to add a class to the watchlist.
@@ -144,7 +144,7 @@ computer science classes over four years of education.
 
 **Case C**: Importing new degree information.
 
-**Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
+* **Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
 1. The student will launch RegTools for the first time and be greeted by a welcome display.
 2. The user selects the option to update their degree information by choosing a degree path to load into the system either via .txt file or via one of the saved database entries. 
 3. The system displays a list of classes relevant to the user's loaded major(s) that will be visually displayed, and grouped by the class subject. Each class is going to be generated into a class hierarchy (where prerequisites and core classes rank as more important in the earlier stages). 
@@ -157,7 +157,7 @@ computer science classes over four years of education.
 
 **Case D**: Class availability notifications
 
-**Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
+* **Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
  
 * The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
 
