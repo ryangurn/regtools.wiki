@@ -161,7 +161,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 4. Regtools then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
 5. The student will be able to continue utilizing the functionality of the application moving forward. 
 
-* **Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
+**Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
 
 #### Case B: Adding courses to the watchlist
 
@@ -169,7 +169,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Actor:** *Student*
 
-**Brief Description: ** The student is wanting get notified about various different course status updates.
+**Brief Description:** The student is wanting get notified about various different course status updates.
 
 **Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
 
@@ -178,7 +178,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 3. The student can manually provide the course code or the CRN to add it in.
 4. The student will see a button that has the ability to save the information into regTools.
 
-* **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
+**Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the course. 
 
 #### **Case C**: Importing new degree information.
 
@@ -189,7 +189,8 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Brief Description:** This use case is intended for when the student has completed new courses to update the system, or inputting degree data the first time the system launches as well.
 
-* **Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
+**Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
+
 1. The student will launch RegTools for the first time and be greeted by a welcome display.
 2. The user selects the option to update their degree information by choosing a degree path to load into the system either via .txt file or via one of the saved database entries. 
 3. The system displays a list of classes relevant to the user's loaded major(s) that will be visually displayed, and grouped by the class subject. Each class is going to be generated into a class hierarchy (where prerequisites and core classes rank as more important in the earlier stages). 
@@ -197,7 +198,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 5. The system updates the course completion flags on each of the courses and re-calls the algorithm to check which classes are eligible to take. 
 6. The system is now able to continue to use and update the information originally generated from (Case A), as well as load and override any previous saves with the current session. 
 
-* **Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
+**Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
 
 #### **Case D**: Class availability notifications
 
@@ -207,7 +208,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Brief Description: **This use case outlines how class avaliability notifications will work for students utilizing regTools.
 
-* **Preconditions**: A student has courses in their watchlist that are constantly being monitored and the application is open and running. 
+**Preconditions**: A student has courses in their watchlist that are constantly being monitored and the application is open and running. 
 
 * The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
 
@@ -226,7 +227,7 @@ The number of open seats in a course has fallen to a specified threshold
 
 The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
 
-* **Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
+**Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the watchlist).  
 
 #### **Case E**: Viewing major/degree progress and potential roadmaps
 
@@ -236,7 +237,7 @@ The student may click on the notification alert (prompting them to add or check 
 
 **Brief Description:** This use case is meant to describe the process of viewing major/degree progress.
 
-* **Preconditions**: The student has an intended major with a regenerated degree path that’s been newly created or loaded into the system.
+**Preconditions**: The student has an intended major with a regenerated degree path that’s been newly created or loaded into the system.
 
 1.  The user launches regTools and clicks on the 'degree roadmap' button.
 
@@ -246,11 +247,15 @@ The student may click on the notification alert (prompting them to add or check 
 
 4. The system uses algorithms to generate multiple graduation paths (roadmaps) for the student and displays them in the form of tables of classes that the user can interact with to check off. This is done in the form of buttons labeled with the class names that the class.
 
-5. The student can choose and tailor their graduation path and add selected classes to the “wait list” so that the user can be notified later on. 
+5. The student can choose and tailor their graduation path and add selected classes to the “watch list” so that the user can be notified later on. 
 
-* **Postconditions**: The generated roadmaps are saved by the system in the form of a .JSON format into a SQLite database that can be loaded into the next session by the user. This information stays consistent until class information is updated or the user puts in different constraints to the road map. 
+**Postconditions**: The generated roadmaps are saved by the system in the form of a .JSON format into a SQLite database that can be loaded into the next session by the user. This information stays consistent until class information is updated or the user puts in different constraints to the road map. 
 
-## 6. Acknowledgements
+## 6. References
+
+Ryangurn. “Ryangurn/group1.” GitHub, github.com/ryangurn/group1.
+
+## 7. Acknowledgements
 
 This document is built directly upon a template provided by Anthony Hornof, produced by him in 2019. That template itself was built slightly on another document produced by Stuart Faulk in 2017 as well as other publications.
 

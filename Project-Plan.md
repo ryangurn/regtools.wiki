@@ -16,6 +16,7 @@
 | 2/14/2020 | rg | Moving changes over from google drive |
 | 2/20/2020 | rg | Adding development tools section |
 | 2/20/2020 | sl | Grammar check and clarity revision |
+| 2/20/2020 | rg | Final revisions before initial documents due |
 
 ## Team Organization
 Our team will work together to complete each section of the project, as opposed to assigning any section of the project to one person. This means that no single person will be solely responsible for any particular part of the project. For smaller tasks, we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks, we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
@@ -48,7 +49,7 @@ Technical Decisions:
 * Will the standalone prototype produce significant benefits to the user?
 * What change to functionality will be mandated by the decision?
 * What are the risks and rewards to the user?
-* What is the impact to future maintenance or development?
+* What is the impact on future maintenance or development?
 * Does this impact how components are linked together or interact?
 * Where in the software will this functionality be added and how will that impact that component and it's linked elements?
 
@@ -65,7 +66,7 @@ We as a team have consolidated our communication process to the following:
 * All formal decisions will be noted via Github and Discord to ensure consistency among team members and to divide work in an equitable way.
 3. Team members will be assigned to specific task(s) if necessary and will record official progress on the task tracker within Github wiki.
 * The Github task tracker page will change states and have tags denoting what state it is currently in.
-* Things like work in progress, testing, waiting, etc;
+* Things like work in progress, testing, waiting, completed.
 4. When completed and integrated as intended the task will be marked as closed in github.
 
 In summary, Discord will act as a tool for our group to keep track of conversations that takes place asynchronously. Discord will act as an extension of in person interactions allowing them to take place from great distances by providing text and voice communication. Then the information that gets refined from those conversations via discord and in person interactions is formalized in the Github task tracker page and progress is tracked from there.
