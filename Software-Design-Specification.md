@@ -40,13 +40,13 @@ Below is the set of components as well as a brief description of their function:
 _**Information Accumulation Modules**_
 * **Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
   * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves class information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
-    * **Rationale:** It provides necessary information to the Class and Status Data Store. We decided to implement this module to handle class information only. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes. 
+  * **Rationale:** It provides necessary information to the Class and Status Data Store. We decided to implement this module to handle class information only. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes. 
 * **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
   * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves major requirements information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
-    * **Rationale:** It provides necessary information to the Class and Status Data Store. We decided to implement this module to handle major requirements information only. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
+  * **Rationale:** It provides necessary information to the Class and Status Data Store. We decided to implement this module to handle major requirements information only. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
 * **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
   * **Interaction:** 
-    * **Rationale:** 
+  * **Rationale:** 
 
 **Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
