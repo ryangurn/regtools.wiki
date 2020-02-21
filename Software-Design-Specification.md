@@ -35,13 +35,13 @@ This project is designed to be a class registration and planning assistant for U
 Below is the set of components as well as a brief description of their function:
 
 _**Information Accumulation Modules**_
-* **Transcript Ingestion Interface:** Parses and interprets transcript files to create a history of courses taken by the user
-* **Class Web Scraper:** Accesses classes.uoregon.edu to scrape course info
-* **Data Processing Scheduler:** Schedules and triggers the other info accumulation modules
+* **Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
+* **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
+* **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
 
-**Class and Status Data Store:** Database of courses and their statuses, as well as the user’s course history
+**Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
-**Background Notification System:** Upon receiving updates from the data store, sends user notifications where appropriate
+**Background Notification System:** This module will handle receiving updates from the data store and sends user notifications where appropriate. It will handle notifying the user of any sort of notification that might be needed.
 
 _**Student Interaction Center (UI):**_
 * **Class Management:** Graphical user interface for listing courses and adding them to a watchlist
@@ -51,11 +51,9 @@ The **Interface Accumulation Modules** will periodically gather and send data to
 
 ### Design Rationale
 
-_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **Student Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **UI** components ideally would not require significant changes to already existing functions of the **Data Store**.
+_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **Student Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **Student Interaction Center** module do not require significant changes to already existing functions of the **Class and Status Data Store** or **Information Accumulation** modules.
 
-Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **UI** components require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** components, if an issue in one of the components cause a failure to provide up-to-date information, other components can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
-
-**_WORK IN PROGRESS_**
+Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **Student Interaction Center** module require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** module, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
 
 ## 4. Software Modules
 
