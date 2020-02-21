@@ -36,13 +36,13 @@ This project is designed to be a class registration and planning assistant for U
 Below is the set of components as well as a brief description of their function:
 
 _**Information Accumulation Modules**_
-* **Transcript Ingestion Interface:** Parses and interprets transcript files to create a history of courses taken by the user
-* **Class Web Scraper:** Accesses classes.uoregon.edu to scrape course info
-* **Data Processing Scheduler:** Schedules and triggers the other info accumulation modules
+* **Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
+* **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
+* **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
 
-**Class and Status Data Store:** Database of courses and their statuses, as well as the user’s course history
+**Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
-**Background Notification System:** Upon receiving updates from the data store, sends user notifications where appropriate
+**Background Notification System:** This module will handle receiving updates from the data store and sends user notifications where appropriate. It will handle notifying the user of any sort of notification that might be needed.
 
 _**Student Interaction Center (UI):**_
 * **Class Management:** Graphical user interface for listing courses and adding them to a watchlist
@@ -52,11 +52,9 @@ The **Interface Accumulation Modules** will periodically gather and send data to
 
 ### Design Rationale
 
-_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **Student Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **UI** components ideally would not require significant changes to already existing functions of the **Data Store**.
+_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **Student Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **Student Interaction Center** module do not require significant changes to already existing functions of the **Class and Status Data Store** or **Information Accumulation** modules.
 
-Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **UI** components require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** components, if an issue in one of the components cause a failure to provide up-to-date information, other components can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
-
-**_WORK IN PROGRESS_**
+Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **Student Interaction Center** module require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** module, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
 
 ## 4. Software Modules
 
@@ -135,7 +133,7 @@ computer science classes over four years of education.
 
 #### Case B: Adding courses to the watchlist
 
-**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
+**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in (Case A).
 
 1. The student clicks on the menu bar and will see an option for viewing the watchlist.
 2. The student then is shown a list of courses that are on the watch list and the student will see a button to give the ability to add a class to the watchlist.
@@ -143,6 +141,39 @@ computer science classes over four years of education.
 4. The student will see a button that has the ability to save the information into regTools.
 
 **Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the couse. 
+
+**Case C**: Importing new degree information.
+
+**Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
+1. The student will launch RegTools for the first time and be greeted by a welcome display.
+2. The user selects the option to update their degree information by choosing a degree path to load into the system either via .txt file or via one of the saved database entries. 
+3. The system displays a list of classes relevant to the user's loaded major(s) that will be visually displayed, and grouped by the class subject. Each class is going to be generated into a class hierarchy (where prerequisites and core classes rank as more important in the earlier stages). 
+4. The user goes through each subject and marks the classes which they have completed by clicking on the buttons that are greyed out in order to select what they have completed. 
+5. The system updates the course completion flags on each of the courses and re-calls the algorithm to check which classes are eligible to take. 
+6. The system is now able to continue to use and update the information originally generated from (Case A), as well as load and override any previous saves with the current session. 
+
+**Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
+
+
+**Case D**: Class availability notifications
+
+**Preconditions**: A student has courses in their waitlist list that are constantly being monitored and the application is open and running. 
+ 
+* The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
+
+* regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
+
+* When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
+	
+The following conditions will be checked periodically on a timer and will check for the following conditions pertaining to any classes on the class watch list: 
+* A course has become full and no longer has any seats open for registration
+The number of open seats in a course has fallen to a specified threshold
+* A course has become available again when it was previously full (due to added seats or students dropping)
+
+The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
+
+**Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the wait list).  
+
 
 ## 6. References
 Work in progress
