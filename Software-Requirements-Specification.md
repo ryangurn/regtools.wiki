@@ -96,15 +96,15 @@ In this system, regTools, there are two main modes of operation: the _**student 
 
 **Postconditions:** The system is now constantly monitoring courses on the watchlist for changes in availability.
 
-#### Case C: Importing a new degree audit
+#### Case C: Importing new degree information
 
-**Preconditions:** The student has finished new courses since first competing ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
+**Preconditions:** The student has finished new courses since first completing ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 
 1. The user launches regTools and is brought to the homescreen
-2. The user selects the option to update their degree audit
+2. The user selects the option to update their degree information.
 3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.)
 4. The user goes through each subject and marks the classes which they have completed
-5. The system appends this new data to the same file created in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
+5. The system appends this new data to the same data created in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)) 
 6. The user is now ready to use all functionality of the system with updated information 
 
 **Postconditions:** The student's data is updated and ready for future use with all system functions.
