@@ -96,6 +96,13 @@ In summary, Discord will act as a tool for our group to keep track of conversati
 |SDS|2/13/20|2/20/20|10+ staff hours| rg, om, ms, sl |
 |Project Plan|2/13/20|2/20/20|4 hours| rg, sl |
 |Web Scraping|2/14/20|N/A|10 staff hours| N/A|
+|Interviews|2/20/20|N/A|N/A| N/A |
+|**Graphics Models**|2/20/20|N/A|N/A| N/A |
+|TBA|N/A|N/A|N/A| N/A |
+|Revisions of Technical Documents (SRS/SDS/Project Plan)|2/24/20|N/A|N/A| N/A |
+|**Data Processing**|2/25/20|||  |
+|Store raw data to the data store|2/25/20|N/A|N/A| N/A |
+|Process raw data into usable information|2/25/20|N/A|N/A| N/A |
 |More will be added below as the development and design processes more.|||||
 
 ## Rationale
