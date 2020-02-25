@@ -17,6 +17,7 @@
 | 2/20/2020 | rg | Adding development tools section |
 | 2/20/2020 | sl | Grammar check and clarity revision |
 | 2/20/2020 | rg | Final revisions before initial documents due |
+| 2/24/2020 | rg | Updating Build Plan |
 
 ## Team Organization
 Our team will work together to complete each section of the project, as opposed to assigning any section of the project to one person. This means that no single person will be solely responsible for any particular part of the project. For smaller tasks, we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks, we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
@@ -98,11 +99,15 @@ In summary, Discord will act as a tool for our group to keep track of conversati
 |Web Scraping|2/14/20|N/A|10 staff hours| N/A|
 |Interviews|2/20/20|N/A|N/A| N/A |
 |**Graphics Models**|2/20/20|N/A|N/A| N/A |
-|TBA|N/A|N/A|N/A| N/A |
+|- Long Term Planning|N/A|N/A|N/A| N/A |
+|- Class Management|N/A|N/A|N/A| N/A |
+|-Notifications (Interface)|N/A|N/A|N/A| N/A |
 |Revisions of Technical Documents (SRS/SDS/Project Plan)|2/24/20|N/A|N/A| N/A |
 |**Data Processing**|2/25/20|||  |
-|Store raw data to the data store|2/25/20|N/A|N/A| N/A |
-|Process raw data into usable information|2/25/20|N/A|N/A| N/A |
+|- Store raw data to the data store|2/25/20|N/A|N/A| N/A |
+|- Process raw data into usable information|2/25/20|N/A|N/A| N/A |
+|- Finalize Unified Model|N/A|N/A|N/A| N/A |
+|- Notifications Events|N/A|N/A|N/A| N/A |
 |More will be added below as the development and design processes more.|||||
 
 ## Rationale
