@@ -1,9 +1,10 @@
-# r3gT0Ols
+# regTools
 
 ## Revision History
 | Date | Author | Description | 
 | -- | -- | -- |
 | 2/13/20 | rg | Setting up initial document | 
+| 2/24/20 | rg | Changing title |
 
 ## Table of contents
 
