@@ -4,7 +4,7 @@
 | Date | Author | Description | 
 | -- | -- | -- |
 | 2/13/20 | rg | Setting up initial document | 
-| 2/24/20 | rg | Changing title |
+| 2/24/20 | rg | Changing title & adding to TOC |
 
 ## Table of contents
 
