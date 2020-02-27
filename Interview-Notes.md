@@ -21,11 +21,14 @@
 
 
 **Q.) What are the most common questions that students ask?**
-* What classes should I sign up for? How can I drop this class?
-
+* What classes should I sign up for? 
+* How can I drop this class?
+* I'm failing this class, what should I do?
 
 **Q.) What's tough about students with different majors coming to you?**
-* Too many tabs open. Degree guide is awkward to read, have to have 2 monitors to display information.
+* Too many tabs open. 
+* Degree guide is awkward to read.
+* They have to have 2 monitors to display all of the information.
 
 
 **Q.) What do you want from a software?**
