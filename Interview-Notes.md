@@ -13,7 +13,7 @@
 | -- | -- | -- |
 | 2/27/20 | rg | Setting up initial document | 
 
-# NOTES: Denise Penn (February 27th, 2020)
+# NOTES: Denise Penn (February 26th, 2020)
 
 
 **Q.) How many kids do you get per day?**
@@ -33,3 +33,6 @@
 
 **Q.) What do you want from a software?**
 * Want it to be easier to read. Want to have a lot of information displayed on one screen. Built in major checklist.
+
+
+# NOTES: Elizabeth Milner (February 27th, 2020)
