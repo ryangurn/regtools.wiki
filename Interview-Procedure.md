@@ -65,5 +65,5 @@ First, can you tell me your year in school and major/minor combination? (Also ne
 6. “How often do you try to map out a long term plan for your major(s) or graduation?”
 7. “What types of considerations, including but not limited to course load, expected term of graduation, or financial strategies, do you consider when creating a long term plan?”
 
-## References
+# References
 “Home.” Bridging the Gap, www.bridging-the-gap.com/what-questions-do-i-ask-during-requirements-elicitation/.
