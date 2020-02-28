@@ -24,10 +24,11 @@
 | 2/20/2020 | om | Adding design rationale to software modules |
 | 2/20/2020 | ms | Adding operation use cases |
 | 2/20/2020 | sl | Updated software architecture section |
+| 2/27/2020 | jg | Updating document based on new focus for advisors as users and related feature/design choices |
 
 ## 2. System Overview
 
-This project is designed to be a class registration and planning assistant for University of Oregon students. It provides useful information to the student about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. Students will also be able to structure a course road map for their college career based on their current status within the major. The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
+This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisors. It provides useful information to the advisor and students being advised about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. Advisors will also be able to easily structure multiple course road maps for students' college careers based on their current status within a major (or set of majors). The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
 
 ## 3. Software Architecture
 ### Components and Functionality
@@ -35,6 +36,8 @@ This project is designed to be a class registration and planning assistant for U
 ![Figure 3.1.1 Software Architecture Diagram](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/SoftwareArchitecture-v1.png)
 
 **Figure 3.1.1** Software Architecture Diagram
+
+**TODO: Change "Student Interaction Center" to "User Interaction Center" in diagram.**
 
 Below is the set of components as well as a brief description of their function:
 
@@ -48,25 +51,25 @@ _**Information Accumulation Modules**_
 
 **Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
-* **Interaction:** This module consistently receives fresh data from the Class Web Scraper and Major Requirements Scraper. This allows it to provide data to the Background Notification System in the event a previously full class now has an available spot. Furthermore, it provides data to the Student Interaction Center modules. 
+* **Interaction:** This module consistently receives fresh data from the Class Web Scraper and Major Requirements Scraper. This allows it to provide data to the Background Notification System in the event a previously full class now has an available spot. Furthermore, it provides data to the User Interaction Center modules. 
 
 **Background Notification System:** This module will handle receiving updates from the data store and sends user notifications where appropriate. It will handle notifying the user of any sort of notification that might be needed.
 
 * **Interaction:** The Background Notification System relies on the data within the Class and Status Data store module. It uses this data to send useful notifications to the user.
 
-_**Student Interaction Center (UI):**_
+_**User Interaction Center (UI):**_
 * **Class Management:** Graphical user interface for listing courses and adding them to a watchlist
-  * **Interaction:** This module will interact with the class and status data store, mainly to gather class information and allow the student user to monitor courses that are of interest.  
+  * **Interaction:** This module will interact with the class and status data store, mainly to gather class information and allow the user to monitor courses that are of interest.  
 * **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
   * **Interaction:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
 
-The **Interface Accumulation Modules** will periodically gather and send data to the **Class and Status Data Store**. The **Class and Status Data Store** will be constantly updated and alert the **Background Notification System** as appropriate. The **Student Interaction Center** will take information from the **Class and Status Data Store** for assessment and display to the user.
+The **Interface Accumulation Modules** will periodically gather and send data to the **Class and Status Data Store**. The **Class and Status Data Store** will be constantly updated and alert the **Background Notification System** as appropriate. The **User Interaction Center** will take information from the **Class and Status Data Store** for assessment and display to the user.
 
 ### Design Rationale
 
-_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **Student Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **Student Interaction Center** module do not require significant changes to already existing functions of the **Class and Status Data Store** or **Information Accumulation** modules.
+_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **User Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **User Interaction Center** module do not require significant changes to already existing functions of the **Class and Status Data Store** or **Information Accumulation** modules.
 
-Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **Student Interaction Center** module require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** module, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
+Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **User Interaction Center** module require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** module, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
 
 ## 4. Software Modules
 
@@ -78,7 +81,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
 
-**Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide the student with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
+**Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or advisor with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
 
 #### Majors Requirements Scraper
 
@@ -86,7 +89,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** The module will interact directly with the class and status data store to save the information either to disk or to a location. The Majors Requirements Scraper will also be triggered by the data processing schedule at runtime. 
 
-**Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. This information will enable the system to determine which classes it should suggest to the student based on their major(s). Furthermore since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
+**Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. This information will enable the system to determine which classes it should suggest to the student being advised based on their major(s). Furthermore since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
 
 #### Data Processing Scheduler
 
@@ -98,9 +101,9 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 #### Class & Status Data Store
 
-**Purpose:** The purpose of the Class & Status Data store is to store the relevant data pertaining to the classes the student must or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
+**Purpose:** The purpose of the **Class & Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
 
-**Interactions:** This module consistently receives fresh data from Information Accumulation modules. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the Student Interaction Center modules. 
+**Interactions:** This module consistently receives fresh data from **Information Accumulation Modules**. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the **User Interaction Center** modules. 
 
 **Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
 
@@ -109,13 +112,13 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** Background notification system relies on the class and status data store to operate properly however it also relies on the data provided by the class web scraper and the transcript ingestion interface. 
 
-**Rationale:** This module will just be a daemon that listens in the background while the user is not using the system. The  module interacts solely with the **Student Interaction Center** to provide the user with crucial notifications pertaining to updates in a class's information. Due to this design, the Background Notification System module may undergo maintenance without interfering with the performance of the other modules. 
+**Rationale:** This module will just be a daemon that listens in the background while the user is not using the system. The  module interacts solely with the **User Interaction Center** to provide the user with crucial notifications pertaining to updates in a class's information. Due to this design, the Background Notification System module may undergo maintenance without interfering with the performance of the other modules. 
 
-### Student Interaction Center (UI)
+### User Interaction Center (UI)
 
 #### Long Term Planning
 
-**Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student about what terms to take certain classes and how to evenly spread out their classes over four years of education.
+**Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student being advised about what terms to take certain classes and how to evenly spread out their classes over four years of education.
 
 **Interactions:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
 
@@ -129,7 +132,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 * The lecturer
 * The course summary
 
-**Interactions:** This module will interact with the class and status data store, mainly to gather class information and allow the student user to monitor courses that are of interest. 
+**Interactions:** This module will interact with the class and status data store, mainly to gather class information and allow monitoring of a student's courses of interest. 
 
 **Rationale:**  The Class Management module enables the system to collect user information via user input. It displays classes, grouped by their subject, in an organized manner. This system saves the data of completed classes and flagged classes to a discrete location in the user's system so that it may be accessed on a later use. The result of this design is that the Class Management module may undergo maintenance without effecting the performance of the Long Term Planning module. 
 
@@ -150,7 +153,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Actor:** *Student*
 
-**Brief Description:** A university of oregon student has downloaded the regTools application to their computer and launches it for the first time. 
+**Brief Description:** A University of Oregon advisor or student has downloaded the regTools application to their computer and launches it for the first time. 
 
 **Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
 
