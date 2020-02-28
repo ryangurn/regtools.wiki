@@ -9,5 +9,5 @@
 | Week 1-2 | SDS (initial document) | completed | sl, rg | 2/13/20 | 10-15 | 2/21/20 | 2/20/20 | sl | 10 hrs | rg | 2/21/20 | the software design specification that provides insight into our implementation of the SRS. |
 | Week 1-2 | Initial Prototype of data scraper | in progress | rg, sl | 2/13/20 | 5-8 | 2/20/20 | N/A | N/A | N/A | N/A | N/A | an initial prototype of the scraping process, this should be very basic and provided via a google colab. |
 | Week 2-3 | SRS (update w/ new target user focus) | in progress | om | 2/23/20 |  | 2/29/20 | N/A | N/A |  |  |  | |
-| Week 2-3 | SDS (update w/ new target user focus) | in progress | jg | 2/23/20 |  | 2/29/20 | N/A | N/A | 1 | N/A | N/A | Updates should include: updating existing descriptions and use cases, making modifications to use cases, and editing all diagrams accordingly |
+| Week 2-3 | SDS (update w/ new target user focus) | in progress | jg | 2/23/20 | 5 | 2/29/20 | N/A | N/A | 1 | N/A | N/A | Updates should include: updating existing descriptions and use cases, making modifications to use cases, and editing all diagrams accordingly |
 
