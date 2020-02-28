@@ -18,6 +18,7 @@
 | 2/20/2020 | sl | Grammar check and clarity revision |
 | 2/20/2020 | rg | Final revisions before initial documents due |
 | 2/24/2020 | rg | Updating Build Plan |
+| 2/27/2020 | rg | Adding additional tools |
 
 ## Team Organization
 Our team will work together to complete each section of the project, as opposed to assigning any section of the project to one person. This means that no single person will be solely responsible for any particular part of the project. For smaller tasks, we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks, we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
@@ -129,7 +130,7 @@ Our team will work with a standardized set of tools to aid us in the development
 * Google Drive
 * Google Colab
 * Github
-* Typora
-* PyCharm Community
-
+* [Typora](https://typora.io/)
+* [Pycharm](https://www.jetbrains.com/pycharm/)
+* [TablePlus](https://tableplus.com/)
 
