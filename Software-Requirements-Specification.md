@@ -7,7 +7,7 @@
 |Mason Sayyadi|ms|
 |Owen McEvoy|om|
 
-## SRS Revision History
+## 1. SRS Revision History
 |Date|Author|Description|
 |---|---|---|
 | 02/13/2020 | om | created initial document |
@@ -30,22 +30,22 @@
 | 02/28/2020 | jg | Updated Cases C and E and marked B and D as 'to be deprecated' |
 
 
-## The Concept of Operations
+## 2. The Concept of Operations
 
-### Current System or Situation
+### 2.1 Current System or Situation
 
 It is currently time consuming and difficult for advisers at the University of Oregon to provide solutions to students who are seeking assistance with their registration. advisers can see up to ten students a day, each with their own unique interests and needs. For each student, an adviser must diligently read through that student's transcript as well as that student's major requirements, if they have declared a major. To successfully evaluate the students current situation, the adviser must then determine which of the requirements the student has or hasn't satisfied. If the student seeking assistance is undeclared, the adviser must suggest courses that overlap between the various majors the student is considering. 
 It should be acknowledged that the _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to both advisers and students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Also missing, is the ability to group overlapping requirements across majors and minors. This makes it difficult to assess the theoretical minimum and maximum credits and course load needed for anything more than a single major.
 
 In addition, it is currently difficult to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisers can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the adviser, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisers opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
 
-### Justification for a New System
+### 2.2 Justification for a New System
 
 As stated in the previous section, advisers at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisers can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but also cost them thousands of dollars. 
 
 Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. RegTools will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
 
-### Operational Features of the Proposed System
+### 2.3 Operational Features of the Proposed System
 The proposed system, regTools, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system allows advisers to easily enter a students academic information 
@@ -53,12 +53,12 @@ The proposed system, regTools, is being created with the intent of providing adv
   * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
-### User Classes
+### 2.4 User Classes
 The target user for regTools is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
 
 The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
 
-### Modes of Operation
+### 2.5 Modes of Operation
 In this system, the _**adviser use mode**_ is the primary mode of operation. 
 
 * **adviser use mode** provides the adviser with relevant information pertaining to the suggested classes they should present to the student based on the students current majors/minors combination. In this mode, the adviser will be able to input the students academic information which will be saved by the system and generate a long term plan for the student using the predicted scheduling of classes. 
@@ -158,8 +158,8 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
 
-## Specific Requirements
-### External Interfaces (Inputs and Outputs)
+## 3. Specific Requirements
+### 3.1 External Interfaces (Inputs and Outputs)
 #### Inputs
 
 **Classes Offered**
@@ -215,7 +215,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 * **Units of Measure:** N/A
 * **Data Format:** .txt file
 
-### Functions
+### 3.2 Functions
 
 1. **Generate Graduation Path** - This function will take a given major from user input and check if it is a valid major at the University of Oregon. If it isn’t, the system will prompt the user to re-enter a valid major. This function will then check the UO web degree requirements of the major(s) and will generate a class hierarchy to determine importance of each class. Once generated for each major/minor, the function will link common classes that share the same importance, and group them based on prerequisite information and quarters offered. The function then displays a visual representation of the classes (color coded) needed each quarter in order to graduate. The student has the option to interact with each class generated in the path, as well as the option to save the current state of their path to load later on.
 
@@ -237,7 +237,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
    _Response to abnormal situations_: If for whatever reason there’s an error writing the file, then the system will display an on screen version of what would have been printed, and will give instructions on how to copy and paste the data into a savable document. We don’t expect that to ever be the case, but it’s a nice feature to have if that ever ends up happening. 
 
 
-### Usability Requirements 
+### 3.3 Usability Requirements 
 
 All functionality of the program must be completely usable through a GUI from startup. At no point should an intended user that is not a developer need to access a terminal or console interface to use the system.
 
@@ -251,7 +251,7 @@ After generating a set of roadmaps, the student will have the option to generate
 
 The system will allow the student to directly interact with their visually displayed roadmaps. For example, students may be able to click on the classes on their path to add those courses to their watchlist. 
 
-### Performance Requirements
+### 3.4 Performance Requirements
 
 The system must startup within approximately 3 seconds of clicking the application icon and display the essential elements of the GUI such as buttons and labels upon startup.
 
@@ -261,7 +261,7 @@ The student must be able to get a generated class schedule path visually drawn o
 
 The system shall automatically attempt to gather the most recent course information at startup and require no manual user input for maintaining an up-to-date database other than the student's course history.
 
-### Software System Attributes
+### 3.5 Software System Attributes
 
 Overall, this system must be very user friendly and reliable so that any student, regardless of their technical background, can use it easily and intuitively to check what classes to sign up for. 
 
@@ -285,10 +285,10 @@ Security is a very important factor as well. We don’t want someone being able 
 Because this information is always going to be updated by school administrators, we need it to be easily updatable. This is going to be implemented by having the administrative users being able to change the class information on the main website then having our software have monthly scans that scrape all of the class data for any changes and updates. If there is any change in the way the “UO classes” data is organized, it can easily be changed by an administrator to change how we parse the selected information. This should allow an easy to maintain system that students can reliably use to gain knowledge into what classes they still need to take.
 
 
-##  References
+##  4. References
 Krüger, Nico. “How to Write a Software Requirements Specification (SRS Document).” Perforce Software, www.perforce.com/blog/alm/how-write-software-requirements-specification-srs-document.
 
 Vasalli, Kevin. “Collaborative ENotebook Research Testbed Software Requirements Specification.” Team Green Apple, 2005, www.se.rit.edu/~greenapple/docs/example%20SRS.doc.
 
-##  Acknowledgements
+##  5. Acknowledgements
 This document is built directly upon a template provided by Anthony Hornof, produced by him in 2019. That template itself was built slightly on another document produced by Stuart Faulk in 2017 as well as other publications.
