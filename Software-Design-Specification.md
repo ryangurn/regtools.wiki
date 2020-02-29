@@ -82,9 +82,9 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ## 4. Software Modules
 
-### Information Accumulation Modules
+### 4.1 Information Accumulation Modules
 
-#### Class Web Scraper
+#### 4.1.1 Class Web Scraper
 
 **Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This information includes data such as lecture/lab times, the lecturer, the cost of the course, and a course summary.
 
@@ -92,7 +92,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or adviser with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
 
-#### Majors Requirements Scraper
+#### 4.1.2 Majors Requirements Scraper
 
 **Purpose:** The purpose of this module is to allow the system to collect information about each majors requirements from catalog.uoregon.edu/majors.
 
@@ -100,15 +100,15 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. This information will enable the system to determine which classes it should suggest to the student being advised based on their major(s). Furthermore since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
 
-#### Data Processing Scheduler
+#### 4.1.3 Data Processing Scheduler
 
 **Purpose:** The purpose of this module is to trigger other modules within the information and accumulation component to perform data retrieval which will be used to update the class & status data store. This allows updates to any data to be done in a clean and concise manner. It operates as a clock to ensure that the correct data is collected at the proper time and stored to the correct location.
 
-**Interactions:** The data processing scheduler has functions that trigger the execution of the Majors Requirements Scraper and the Class Web Scraper modules. The newly collected data is then passed onto the Class & Status Data Store module. 
+**Interactions:** The data processing scheduler has functions that trigger the execution of the Majors Requirements Scraper and the Class Web Scraper modules. The newly collected data is then passed onto the Class & Status Data Store module.
 
 **Rationale:** The Data Processing Scheduler module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. It performs completely independent from the rest of the modules in the Information Accumulation Modules, so changes to the scheduling will not effect the other modules. 
 
-### Class & Status Data Store
+### 4.2 Class & Status Data Store
 
 **Purpose:** The purpose of the **Class & Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
 
@@ -116,16 +116,16 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
 
-### Background Notification System
+### Background Notification System **< _to be deprecated_**
 **Purpose:** This module is here to provide the user with a notification of change when there is a change in a class's information. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user.
 
 **Interactions:** Background notification system relies on the class and status data store to operate properly however it also relies on the data provided by the class web scraper and the transcript ingestion interface. 
 
 **Rationale:** This module will just be a daemon that listens in the background while the user is not using the system. The  module interacts solely with the **User Interaction Center** to provide the user with crucial notifications pertaining to updates in a class's information. Due to this design, the Background Notification System module may undergo maintenance without interfering with the performance of the other modules. 
 
-### User Interaction Center (UI)
+### 4.3 User Interaction Center (UI)
 
-#### Long Term Planning
+#### 4.3.1 Long Term Planning
 
 **Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student being advised about what terms to take certain classes and how to evenly spread out their classes over four years of education.
 
@@ -133,7 +133,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** This module provides the system with the functionality of long term planning. Since the University of Oregon  only releases the schedule for one term in advance, this module will predict the schedule of classes by analyzing which terms classes are historically offered in. This will allow the system to provide the user predicted schedules so that they may easily visualize their progress towards graduation. 
 
-#### Class Management
+#### 4.3.2 Class Management
 **Purpose:** The class management module is designed to present the user with class information in a simple and insightful way. The user will be able to select which classes they have already taken and flag classes they are interested in taking. The system will indicate which classes will help progress the user towards graduating. For each class, the information that will be displayed is: 
 
 * The number of remaining spots
