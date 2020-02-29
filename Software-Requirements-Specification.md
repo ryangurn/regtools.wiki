@@ -26,62 +26,63 @@
 | 02/20/2020 | jg | Re-categorized/Re-wrote performance and usability requirements as appropriate |
 | 02/20/2020 | sl | Grammar check and clarity revision |
 | 02/27/2020 | om | Modified ConOps and began creating new use cases |
+| 02/28/2020 | jg | Unified spelling of the word 'adviser' |
 
 
 ## The Concept of Operations
 
 ### Current System or Situation
 
-It is currently time consuming and difficult for advisors at the University of Oregon to provide solutions to students who are seeking assistance with their registration. Advisors can see up to ten students a day, each with their own unique interests and needs. For each student, an advisor must diligently read through that student's transcript as well as that student's major requirements, if they have declared a major. To successfully evaluate the students current situation, the advisor must then determine which of the requirements the student has or hasn't satisfied. If the student seeking assistance is undeclared, the advisor must suggest courses that overlap between the various majors the student is considering. 
-It should be acknowledged that the _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to both advisors and students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Also missing, is the ability to group overlapping requirements across majors and minors. This makes it difficult to assess the theoretical minimum and maximum credits and course load needed for anything more than a single major.
+It is currently time consuming and difficult for advisers at the University of Oregon to provide solutions to students who are seeking assistance with their registration. advisers can see up to ten students a day, each with their own unique interests and needs. For each student, an adviser must diligently read through that student's transcript as well as that student's major requirements, if they have declared a major. To successfully evaluate the students current situation, the adviser must then determine which of the requirements the student has or hasn't satisfied. If the student seeking assistance is undeclared, the adviser must suggest courses that overlap between the various majors the student is considering. 
+It should be acknowledged that the _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to both advisers and students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Also missing, is the ability to group overlapping requirements across majors and minors. This makes it difficult to assess the theoretical minimum and maximum credits and course load needed for anything more than a single major.
 
-In addition, it is currently difficult to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisors can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the advisor, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisors opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
+In addition, it is currently difficult to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisers can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the adviser, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisers opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
 
 ### Justification for a New System
 
-As stated in the previous section, advisors at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisors can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but also cost them thousands of dollars. 
+As stated in the previous section, advisers at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisers can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but also cost them thousands of dollars. 
 
-Part of the reason each advising session takes so long, is the repetetive and tedious work advisors do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. RegTools will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisors will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
+Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. RegTools will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
 
 ### Operational Features of the Proposed System
-The proposed system, regTools, is being created with the intent of providing advisors at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
+The proposed system, regTools, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
-* The system allows advisors to easily enter a students academic information 
+* The system allows advisers to easily enter a students academic information 
 * Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
   * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
 ### User Classes
-The target user for regTools is advisors at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
+The target user for regTools is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
 
 The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
 
 ### Modes of Operation
-In this system, the _**advisor use mode**_ is the primary mode of operation. 
+In this system, the _**adviser use mode**_ is the primary mode of operation. 
 
-* **Advisor use mode** provides the advisor with relevant information pertaining to the suggested classes they should present to the student based on the students current majors/minors combination. In this mode, the advisor will be able to input the students academic information which will be saved by the system and generate a long term plan for the student using the predicted scheduling of classes. 
+* **adviser use mode** provides the adviser with relevant information pertaining to the suggested classes they should present to the student based on the students current majors/minors combination. In this mode, the adviser will be able to input the students academic information which will be saved by the system and generate a long term plan for the student using the predicted scheduling of classes. 
 
 ###  Operational Scenarios (Also Known as “Use Cases”)
 
 #### Case A: First Meeting
 
-**Brief description:** This use case describes the first-time an advisor is meeting with a student.
+**Brief description:** This use case describes the first-time an adviser is meeting with a student.
 
-**Actors:** An advisor.
+**Actors:** An adviser.
 
-**Preconditions:** An advisor at the University of Oregon has a scheduled meeting with a student for the very first time. Before the student arrives, the advisor logs in to DuckWeb and opens the student's Degree Audit. 
+**Preconditions:** An adviser at the University of Oregon has a scheduled meeting with a student for the very first time. Before the student arrives, the adviser logs in to DuckWeb and opens the student's Degree Audit. 
 
-1. The advisor launches regTools and is brought to the main menu.
+1. The adviser launches regTools and is brought to the main menu.
 2. The system performs initial information scraping to build a database of courses.
-3. The advisor clicks the class management option.
-4. The advisor is then prompted to enter the students name and DuckID
+3. The adviser clicks the class management option.
+4. The adviser is then prompted to enter the students name and DuckID
 5. The system recognizes that the student is not in the database
-6. The system prompts the advisor to fill out the rest of the student's information
-7. The advisor hits submit and the student is added as a new entry to the database
+6. The system prompts the adviser to fill out the rest of the student's information
+7. The adviser hits submit and the student is added as a new entry to the database
 8. The system then displays a list of classes relevant to the student's major(s), grouped by the class subject (e.g CIS, MATH, ENG)
-9. The advisor goes through the students Degree Audit and checks off each class the student has completed
+9. The adviser goes through the students Degree Audit and checks off each class the student has completed
    1. The system saves which classes the student has already taken.
-10. The advisor may return to the main menu or exit the program
+10. The adviser may return to the main menu or exit the program
 
 **Postconditions:** The student's data is successfully saved by the system in and readily available upon the next use.
 
