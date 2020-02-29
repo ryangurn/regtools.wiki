@@ -63,9 +63,13 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 * **adviser use mode** provides the adviser with relevant information pertaining to the suggested classes they should present to the student based on the students current majors/minors combination. In this mode, the adviser will be able to input the students academic information which will be saved by the system and generate a long term plan for the student using the predicted scheduling of classes. 
 
-###  Operational Scenarios (Also Known as “Use Cases”)
+### 2.6 Operational Scenarios (Also Known as “Use Cases”)
 
 #### Case A: First Meeting
+
+![Figure 2.6.1 Dynamic diagram of Case A](img/CaseA.png)
+
+**Figure 2.6.1** Dynamic flowchart diagram of Case A
 
 **Brief description:** This use case describes the first-time an adviser is meeting with a student.
 
