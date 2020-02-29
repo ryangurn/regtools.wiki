@@ -31,22 +31,25 @@
 This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisors. It provides useful information to the advisor and students being advised about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. Advisors will also be able to easily structure multiple course road maps for students' college careers based on their current status within a major (or set of majors). The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
 
 ## 3. Software Architecture
-### Components and Functionality
+### 3.1 Components and Functionality
 
-![Figure 3.1.1 Software Architecture Diagram](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/SoftwareArchitecture-v1.png)
+![Figure 3.1.1 Software Architecture Diagram](img/SoftwareArchitecture.png)
 
 **Figure 3.1.1** Software Architecture Diagram
-
-**TODO: Change "Student Interaction Center" to "User Interaction Center" in diagram.**
 
 Below is the set of components as well as a brief description of their function:
 
 _**Information Accumulation Modules**_
 * **Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
+  
   * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves class information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
+
 * **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
+  
   * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves major requirements information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
+
 * **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
+  
   * **Interaction:** The Data Processing Scheduler is used to trigger the Class Web Scraper and Major Requirements Scraper to retrieve all necessary information for the program. This newly collected information is then passed to the Class and Status Data Store.
 
 **Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
@@ -57,15 +60,19 @@ _**Information Accumulation Modules**_
 
 * **Interaction:** The Background Notification System relies on the data within the Class and Status Data store module. It uses this data to send useful notifications to the user.
 
-_**User Interaction Center (UI):**_
+_**Adviser Interaction Center (UI):**_
+
 * **Class Management:** Graphical user interface for listing courses and adding them to a watchlist
+  
   * **Interaction:** This module will interact with the class and status data store, mainly to gather class information and allow the user to monitor courses that are of interest.  
+
 * **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
+  
   * **Interaction:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
 
 The **Interface Accumulation Modules** will periodically gather and send data to the **Class and Status Data Store**. The **Class and Status Data Store** will be constantly updated and alert the **Background Notification System** as appropriate. The **User Interaction Center** will take information from the **Class and Status Data Store** for assessment and display to the user.
 
-### Design Rationale
+### 3.2 Design Rationale
 
 _Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **User Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **User Interaction Center** module do not require significant changes to already existing functions of the **Class and Status Data Store** or **Information Accumulation** modules.
 
