@@ -24,11 +24,11 @@
 | 2/20/2020 | om | Adding design rationale to software modules |
 | 2/20/2020 | ms | Adding operation use cases |
 | 2/20/2020 | sl | Updated software architecture section |
-| 2/27/2020 | jg | Updating document based on new focus for advisors as users and related feature/design choices |
+| 2/27/2020 | jg | Updating document based on new focus for advisers as users and related feature/design choices |
 
 ## 2. System Overview
 
-This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisors. It provides useful information to the advisor and students being advised about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. Advisors will also be able to easily structure multiple course road maps for students' college careers based on their current status within a major (or set of majors). The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
+This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisers. It provides useful information to the adviser and students being advised about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. advisers will also be able to easily structure multiple course road maps for students' college careers based on their current status within a major (or set of majors). The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
 
 ## 3. Software Architecture
 ### 3.1 Components and Functionality
@@ -88,7 +88,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
 
-**Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or advisor with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
+**Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or adviser with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
 
 #### Majors Requirements Scraper
 
@@ -106,7 +106,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** The Data Processing Scheduler module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. It performs completely independent from the rest of the modules in the Information Accumulation Modules, so changes to the scheduling will not effect the other modules. 
 
-#### Class & Status Data Store
+### Class & Status Data Store
 
 **Purpose:** The purpose of the **Class & Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
 
@@ -114,7 +114,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
 
-#### Background Notification System
+### Background Notification System
 **Purpose:** This module is here to provide the user with a notification of change when there is a change in a class's information. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user.
 
 **Interactions:** Background notification system relies on the class and status data store to operate properly however it also relies on the data provided by the class web scraper and the transcript ingestion interface. 
@@ -143,8 +143,6 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:**  The Class Management module enables the system to collect user information via user input. It displays classes, grouped by their subject, in an organized manner. This system saves the data of completed classes and flagged classes to a discrete location in the user's system so that it may be accessed on a later use. The result of this design is that the Class Management module may undergo maintenance without effecting the performance of the Long Term Planning module. 
 
-![Use Case A](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20A-Modules.png)
-
 ![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20B-Modules.png)
 
 ![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20C-Modules.png)
@@ -154,13 +152,16 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 ![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20E-Modules.png)
 
 ## 5. Operational Scenarios (Use Cases)
-#### **Case A First Launch**
 
-![Use Case A](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20A-Dynamic.png)
+**TODO: Replace all regular use case diagrams to module-labeled ones**
+
+#### **Case A First Meeting**
+
+![Use Case A](img/CaseA-Modules.png)
 
 **Actor:** *Student*
 
-**Brief Description:** A University of Oregon advisor or student has downloaded the regTools application to their computer and launches it for the first time. 
+**Brief Description:** A University of Oregon adviser or student has downloaded the regTools application to their computer and launches it for the first time. 
 
 **Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
 
