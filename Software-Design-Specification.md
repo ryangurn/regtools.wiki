@@ -15,16 +15,18 @@
 
 | Date    | Author | Description          |
 | ------- | ------ | -------------------- |
-| 2/13/2020 | sl     | Initial SDS Template |
-| 2/13/2020 | sl     | SDS Rough Draft      |
-| 2/14/2020 | jg | Updated formatting, Migrated software module descriptions to the appropriate section, added basic acknowledgements, added brief rough draft of software architecture section |
-| 2/14/2020 | rg | moving changes over from gd |
-| 2/18/2020 | jg | Added to overall design rationale section |
-| 2/19/2020 | rg | Adding to operational scenarios |
-| 2/20/2020 | om | Adding design rationale to software modules |
-| 2/20/2020 | ms | Adding operation use cases |
-| 2/20/2020 | sl | Updated software architecture section |
-| 2/27/2020 | jg | Updating document based on new focus for advisers as users and related feature/design choices |
+| 02/13/2020 | sl     | Initial SDS Template |
+| 02/13/2020 | sl     | SDS Rough Draft      |
+| 02/14/2020 | jg | Updated formatting, Migrated software module descriptions to the appropriate section, added basic acknowledgements, added brief rough draft of software architecture section |
+| 02/14/2020 | rg | moving changes over from gd |
+| 02/18/2020 | jg | Added to overall design rationale section |
+| 02/19/2020 | rg | Adding to operational scenarios |
+| 02/20/2020 | om | Adding design rationale to software modules |
+| 02/20/2020 | ms | Adding operation use cases |
+| 02/20/2020 | sl | Updated software architecture section |
+| 02/27/2020 | jg | Updating document based on new focus for advisers as users and related feature/design choices |
+| 02/28/2020 | jg | Unified spelling of the word 'adviser' across documents |
+| 02/28/2020 | jg | Updated software architecture and use case A diagrams |
 
 ## 2. System Overview
 
@@ -153,7 +155,11 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ## 5. Operational Scenarios (Use Cases)
 
-**TODO: Replace all regular use case diagrams to module-labeled ones**
+**TODO: Update all use case descriptions to match that of SRS.**
+
+**TODO: Change use case content to provide insight into software design**
+
+**TODO: Replace all regular use case diagrams to module-labeled ones.**
 
 #### **Case A First Meeting**
 
