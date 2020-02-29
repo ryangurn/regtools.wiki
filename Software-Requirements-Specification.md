@@ -27,6 +27,7 @@
 | 02/20/2020 | sl | Grammar check and clarity revision |
 | 02/27/2020 | om | Modified ConOps and began creating new use cases |
 | 02/28/2020 | jg | Unified spelling of the word 'adviser' |
+| 02/28/2020 | jg | Updated Cases C and E and marked B and D as 'to be deprecated' |
 
 
 ## The Concept of Operations
@@ -88,27 +89,27 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 #### Case C: Updating a student's academic information
 
-**Brief description:** This use case describes a student updating their course history data in the system database so that they may be able to generate an up-to-date degree roadmap.
+**Brief description:** This use case describes an adviser updating a student's course history data in the system database so that they may be able to generate an up-to-date degree roadmap.
 
-**Actors:** A student.
+**Actors:** An adviser.
 
-**Preconditions:** The student has finished new courses since first completing [Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch). 
+**Preconditions:** The student being advised has finished new courses since first completing [Case A](#case-a-first-meeting) or last completing the actions in this scenario.
 
 1. The user launches regTools and is brought to the homescreen.
 
-2. The user selects the option to update their degree information.
+2. The user selects the class management option and chooses the student's profile by entering their name or ID number.
 
 3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.).
 
-4. The user goes through each subject and marks the classes which they have completed.
+4. The user goes through each subject and marks the classes which the student has newly completed.
 
-5. The system appends this new data to the same data created in [Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch). 
+5. The system appends this new data to the student profile created in [Case A](#case-a-first-meeting). 
 
 6. The user is now ready to use all functionality of the system with updated information. 
 
 **Postconditions:** The student's data is updated and ready for future use with all system functions.
 
-#### Case D: Class availability notifications
+#### Case D: Class availability notifications **< _to be deprecated_**
 
 **Brief description:** This use case describes a student launching the system to monitor their watchlist and be notified of any changes.
 
@@ -133,23 +134,23 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 #### Case E: Viewing major/degree progress and potential roadmaps
 
-**Brief description:** This use case describes a student using the system to generate and browse potential degree roadmaps for a combination of majors or minors that they have already entered into the program.
+**Brief description:** This use case describes an adviser using the system to generate and browse potential degree roadmaps for a combination of majors or minors that are a part of the student's saved profile.
 
-**Actors:** A student.
+**Actors:** An adviser.
 
-**Preconditions:** The student has maintained an up-to-date course history for the system ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))).
+**Preconditions:** The student has an up-to-date course history in their profile ([Case A](#case-a-first-meeting)/[Case C](#case-c-updating-a-students-academic-information)).
 
 1. The user launches regTools and selects the 'degree roadmap' option.
 
 2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
 
-3. The user selects the 'create roadmap' option and the system asks the user to input conditions and constraints such as term to graduate by, maximum and minimum number of major courses per term, and maximum and minimum credits per term.
+3. The user selects the 'create roadmap' option and the system asks the user to input conditions and constraints such as term to graduate by, maximum and minimum number of major courses per term, maximum and minimum credits per term. The user may also choose a different combination of majors and minors from what is stored in the student's profile.
 
 4. The system generates multiple potential roadmaps for the student containing courses that the student will need to take and which terms they should be able to take them. 
    
    (Information on which courses are offered during which term will be predicted using past data and may not be accurate.)
 
-5. The student may copy down a roadmap that looks ideal to them and/or add courses to their watchlist from the displayed roadmap.
+5. The user may show the generated roadmaps to the student being advised so that the student being advised may copy down an ideal roadmap or the user may export a roadmap in a file and send it to the student.
 
 **Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
 
