@@ -32,6 +32,7 @@
 | 02/28/2020 | jg | Unified spelling of the word 'adviser' |
 | 02/28/2020 | jg | Updated Cases C and E and marked B and D as 'to be deprecated' |
 | 03/01/2020 | jg | Updated use cases to reflect current implementation decisions including deleting deprecated use cases |
+| 03/05/2020 | jg | Made updates and corrections to all use case flowchart diagrams |
 
 
 ## 2. The Concept of Operations
