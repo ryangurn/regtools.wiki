@@ -1,4 +1,5 @@
 # Software Requirements Specification
+
 |Authors|Key|
 |---|---|
 |Ryan Gurnick|rg|
@@ -7,7 +8,9 @@
 |Mason Sayyadi|ms|
 |Owen McEvoy|om|
 
+
 ## 1. SRS Revision History
+
 |Date|Author|Description|
 |---|---|---|
 | 02/13/2020 | om | created initial document |
@@ -41,6 +44,7 @@ It should be acknowledged that the _Degree Guide_, a tool that assesses a studen
 
 In addition, it is currently difficult to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisers can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the adviser, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisers opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
 
+
 ### 2.2 Justification for a New System
 
 As stated in the previous section, advisers at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisers can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but also cost them thousands of dollars. 
@@ -48,6 +52,7 @@ As stated in the previous section, advisers at the University of Oregon help stu
 Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. RegTools will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
 
 ### 2.3 Operational Features of the Proposed System
+
 The proposed system, regTools, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system allows advisers to easily enter a students academic information 
@@ -55,21 +60,26 @@ The proposed system, regTools, is being created with the intent of providing adv
   * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
 * The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
 
+
 ### 2.4 User Classes
+
 The target user for regTools is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
 
 The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
 
+
 ### 2.5 Modes of Operation
+
 In this system, the _**adviser use mode**_ is the primary mode of operation. 
 
 * **adviser use mode** provides the adviser with relevant information pertaining to the suggested classes they should present to the student based on the students current majors/minors combination. In this mode, the adviser will be able to input the students academic information which will be saved by the system and generate a long term plan for the student using the predicted scheduling of classes. 
+
 
 ### 2.6 Operational Scenarios (Also Known as “Use Cases”)
 
 #### Case A: First Meeting
 
-![Figure 2.6.1 Dynamic diagram of Case A](img/CaseA.png)
+![Figure 2.6.1 Dynamic flowchart diagram of Case A](img/CaseA.png)
 
 **Figure 2.6.1** Dynamic flowchart diagram of Case A
 
@@ -101,7 +111,12 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Postconditions:** The student's data is successfully saved by the system in and readily available upon the next use.
 
+
 #### Case B: Updating a student's academic information
+
+![Figure 2.6.2 Dynamic flowchart diagram of Case B](img/CaseB.png)
+
+**Figure 2.6.2** Dynamic flowchart diagram of Case B
 
 **Brief description:** This use case describes an adviser updating a student's course history data in the system database so that they may be able to generate an up-to-date degree roadmap.
 
@@ -123,17 +138,22 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Postconditions:** The student's data is updated and ready for future use with all system functions.
 
+
 #### Case C: Viewing major/degree progress and potential roadmaps
+
+![Figure 2.6.3 Dynamic flowchart diagram of Case C](img/CaseC.png)
+
+**Figure 2.6.3** Dynamic flowchart diagram of Case C
 
 **Brief description:** This use case describes an adviser using the system to generate and browse potential degree roadmaps for a combination of majors or minors that are a part of the student's saved profile.
 
 **Actors:** An adviser (the user).
 
-**Preconditions:** The student has an up-to-date course history in their profile ([Case A](#case-a-first-meeting)/[Case B](#case-b-updating-a-students-academic-information)).
+**Preconditions:** The student has an up-to-date course history in their profile ([Case A](#case-a-first-meeting)/[Case B](#case-b-updating-a-students-academic-information)). The user has selected and loaded the student's profile.
 
-1. The user launches regTools and selects the 'degree roadmap' option.
+1. The user launches selects the 'degree roadmap' option.
 
-2. The system initially displays a list of degree requirements that have been met and are yet to be met by the user.
+2. The system initially displays a list of degree requirements that have been met and are yet to be met by the student being advised.
 
 3. The user selects the 'create roadmap' option and the system asks the user to input conditions and constraints such as term to graduate by, maximum and minimum number of major courses per term, maximum and minimum credits per term. The user may also choose a different combination of majors and minors from what is stored in the student's profile.
 
@@ -145,8 +165,11 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Postconditions:** The generated roadmaps are saved by the system until new roadmaps with updated data or different constraints are generated.
 
+
 ## 3. Specific Requirements
+
 ### 3.1 External Interfaces (Inputs and Outputs)
+
 #### Inputs
 
 **Classes Offered**
@@ -176,6 +199,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 * **Import Data Format:** HTML
 * **Export Data Format:** .json file
 
+
 #### Outputs
 
 **Student Major Shortlist**  
@@ -202,22 +226,20 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 * **Units of Measure:** N/A
 * **Data Format:** .txt file
 
+
 ### 3.2 Functions
 
 1. **Generate Graduation Path** - This function will take a given major from user input and check if it is a valid major at the University of Oregon. If it isn’t, the system will prompt the user to re-enter a valid major. This function will then check the UO web degree requirements of the major(s) and will generate a class hierarchy to determine importance of each class. Once generated for each major/minor, the function will link common classes that share the same importance, and group them based on prerequisite information and quarters offered. The function then displays a visual representation of the classes (color coded) needed each quarter in order to graduate. The student has the option to interact with each class generated in the path, as well as the option to save the current state of their path to load later on.
 
 * _Response to abnormal situations_: If for some reason a prerequisite class isn’t offered in the class database, or a database isn’t updated, the system will use the last instance of a successfully generated database that will be stored locally with every secure connection. 
 
-
 2. **Save Path** - Saves the class hierarchy list that was generated from the _Generate Graduation Path_ function with any class complete/incomplete states that the user added/removed. This function is stored in a database for whenever a path wants to be loaded again.
 
    _Response to abnormal situations_: There might be a corrupt save, which would in return export the printable ".txt" file for the user instead to use for loading whenever they want to view their graduation path again. 
 
-
 3. **Load Path** - Loads the class hierarchy list that was saved upon previous use of the system in the database. This function prompts the user to select the previous list from all entries in the saved database, and then returns the list in the same format for the computer to read again to generate the visual path for the user. This will keep in mind the classes the user had previously declared as "finished" as well as unlocks new classes that the user is eligible to take. Resumes the current state that the system was in upon previous use.
 
    _Response to abnormal situations_: In the event that the system is unable to load from the program itself, the user can import the generated ".txt" file for the system to parse.
-
 
 4. **Export Plan** - The function takes the current state of the system (Assuming the graduation path has been generated), and initially checks to make sure that a path has been generated. The button will be unaccessible until a graduation path has been generated. The software will take the list of classes that were used to create the on screen visual output (generated by the generate graduation path function), and write it to an easy to read “.txt” file for the student to be able to reference. The system will do this to via the use of python’s standard file I/O functions from the python standard library.
 
@@ -274,9 +296,11 @@ Because this information is always going to be updated by school administrators,
 
 
 ##  4. References
+
 Krüger, Nico. “How to Write a Software Requirements Specification (SRS Document).” Perforce Software, www.perforce.com/blog/alm/how-write-software-requirements-specification-srs-document.
 
 Vasalli, Kevin. “Collaborative ENotebook Research Testbed Software Requirements Specification.” Team Green Apple, 2005, www.se.rit.edu/~greenapple/docs/example%20SRS.doc.
+
 
 ##  5. Acknowledgements
 This document is built directly upon a template provided by Anthony Hornof, produced by him in 2019. That template itself was built slightly on another document produced by Stuart Faulk in 2017 as well as other publications.
