@@ -28,13 +28,15 @@
 | 02/27/2020 | om | Modified ConOps and began creating new use cases |
 | 02/28/2020 | jg | Unified spelling of the word 'adviser' |
 | 02/28/2020 | jg | Updated Cases C and E and marked B and D as 'to be deprecated' |
+| 03/01/2020 | jg | Updated use cases to reflect current implementation decisions including deleting deprecated use cases |
 
 
 ## 2. The Concept of Operations
 
 ### 2.1 Current System or Situation
 
-It is currently time consuming and difficult for advisers at the University of Oregon to provide solutions to students who are seeking assistance with their registration. advisers can see up to ten students a day, each with their own unique interests and needs. For each student, an adviser must diligently read through that student's transcript as well as that student's major requirements, if they have declared a major. To successfully evaluate the students current situation, the adviser must then determine which of the requirements the student has or hasn't satisfied. If the student seeking assistance is undeclared, the adviser must suggest courses that overlap between the various majors the student is considering. 
+It is currently time consuming and difficult for advisers at the University of Oregon to provide solutions to students who are seeking assistance with their registration. advisers can see up to ten students a day, each with their own unique interests and needs. For each student, an adviser must diligently read through that student's transcript as well as that student's major requirements, if they have declared a major. To successfully evaluate the students current situation, the adviser must then determine which of the requirements the student has or hasn't satisfied. If the student seeking assistance is undeclared, the adviser must suggest courses that overlap between the various majors the student is considering.
+
 It should be acknowledged that the _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to both advisers and students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Also missing, is the ability to group overlapping requirements across majors and minors. This makes it difficult to assess the theoretical minimum and maximum credits and course load needed for anything more than a single major.
 
 In addition, it is currently difficult to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisers can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the adviser, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisers opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
@@ -73,35 +75,43 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Brief description:** This use case describes the first-time an adviser is meeting with a student.
 
-**Actors:** An adviser.
+**Actors:** An adviser (the user).
 
 **Preconditions:** An adviser at the University of Oregon has a scheduled meeting with a student for the very first time. Before the student arrives, the adviser logs in to DuckWeb and opens the student's Degree Audit. 
 
-1. The adviser launches regTools and is brought to the main menu.
-2. The system performs initial information scraping to build a database of courses.
-3. The adviser clicks the class management option.
-4. The adviser is then prompted to enter the students name and DuckID
-5. The system recognizes that the student is not in the database
-6. The system prompts the adviser to fill out the rest of the student's information
-7. The adviser hits submit and the student is added as a new entry to the database
+1. The user launches regTools and is brought to the main menu.
+
+2. If necessary, the system performs initial information scraping to build a database of courses.
+
+3. The user is prompted to choose the student's profile listed by name or other identifier.
+
+4. The user notes that the student is not shown on the list and is yet to be recorded in the database.
+
+5. The user chooses the option to create a new profile and enters the student's name.
+
+6. The system prompts the user to fill out the rest of the student's information.
+
+7. The user clicks submit and the student is added as a new entry to the database.
+
 8. The system then displays a list of classes relevant to the student's major(s), grouped by the class subject (e.g CIS, MATH, ENG)
-9. The adviser goes through the students Degree Audit and checks off each class the student has completed
-   1. The system saves which classes the student has already taken.
-10. The adviser may return to the main menu or exit the program
+
+9. The adviser goes through the students Degree Audit and checks off each class or degree requirement the student has completed and the system saves which classes the student has already taken.
+
+10. The user may return to the main menu or exit the program
 
 **Postconditions:** The student's data is successfully saved by the system in and readily available upon the next use.
 
-#### Case C: Updating a student's academic information
+#### Case B: Updating a student's academic information
 
 **Brief description:** This use case describes an adviser updating a student's course history data in the system database so that they may be able to generate an up-to-date degree roadmap.
 
-**Actors:** An adviser.
+**Actors:** An adviser (the user).
 
 **Preconditions:** The student being advised has finished new courses since first completing [Case A](#case-a-first-meeting) or last completing the actions in this scenario.
 
 1. The user launches regTools and is brought to the homescreen.
 
-2. The user selects the class management option and chooses the student's profile by entering their name or ID number.
+2. The user selects the class management option and chooses the student's profile from a list of names or other identifiers.
 
 3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.).
 
@@ -113,36 +123,13 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Postconditions:** The student's data is updated and ready for future use with all system functions.
 
-#### Case D: Class availability notifications **< _to be deprecated_**
-
-**Brief description:** This use case describes a student launching the system to monitor their watchlist and be notified of any changes.
-
-**Actors:** A student.
-
-**Preconditions:** The student has added courses to the waitlist for monitoring.
-
-1. The user launches regTools and leaves it open.
-   * _[optional requirement]_ The user may also enable an option to have regTools always be running in the background.
-
-2. regTools periodically checks classes.uoregon.edu, updating its course database with the latest availability information.
-
-3. When a class that is on the watchlist meets the following conditions, the system will alert the user with a notification on their device/via email.
-   
-   * A course has become full and no longer has any seats open for registration
-   * The number of open seats in a course has fallen to a specified threshold
-   * A course has become available again when it was previously full (due to added seats or students dropping)
-
-4. The student may open Duckweb to act on the alert (or know that one of their options have been eliminated).
-
-**Postconditions:** regTools continuously monitors for changes in availability of courses in the watchlist unless the system is aborted or courses are removed from the watchlist.
-
-#### Case E: Viewing major/degree progress and potential roadmaps
+#### Case C: Viewing major/degree progress and potential roadmaps
 
 **Brief description:** This use case describes an adviser using the system to generate and browse potential degree roadmaps for a combination of majors or minors that are a part of the student's saved profile.
 
-**Actors:** An adviser.
+**Actors:** An adviser (the user).
 
-**Preconditions:** The student has an up-to-date course history in their profile ([Case A](#case-a-first-meeting)/[Case C](#case-c-updating-a-students-academic-information)).
+**Preconditions:** The student has an up-to-date course history in their profile ([Case A](#case-a-first-meeting)/[Case B](#case-b-updating-a-students-academic-information)).
 
 1. The user launches regTools and selects the 'degree roadmap' option.
 
@@ -251,6 +238,7 @@ After generating a set of roadmaps, the student will have the option to generate
 
 The system will allow the student to directly interact with their visually displayed roadmaps. For example, students may be able to click on the classes on their path to add those courses to their watchlist. 
 
+
 ### 3.4 Performance Requirements
 
 The system must startup within approximately 3 seconds of clicking the application icon and display the essential elements of the GUI such as buttons and labels upon startup.
@@ -261,6 +249,7 @@ The student must be able to get a generated class schedule path visually drawn o
 
 The system shall automatically attempt to gather the most recent course information at startup and require no manual user input for maintaining an up-to-date database other than the student's course history.
 
+
 ### 3.5 Software System Attributes
 
 Overall, this system must be very user friendly and reliable so that any student, regardless of their technical background, can use it easily and intuitively to check what classes to sign up for. 
@@ -268,7 +257,6 @@ Overall, this system must be very user friendly and reliable so that any student
 * The product must not only be easy to use for the students, but it also has to be easily maintainable by any administrative staff that might not have a strong background in programming as well. 
 
 * We don’t want to have a situation come up where a student runs into an error due to a scenario that we hadn’t thought of. 
-
 
 This requires extensive troubleshooting on our end, and we plan on rigorously testing this through the following cases: 
 
