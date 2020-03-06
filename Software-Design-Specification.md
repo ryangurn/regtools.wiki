@@ -159,7 +159,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ![Dynamic flowchart diagram of Case A grouped by modules](img/CaseA-Modules.png)
 
-*Figure 5.1* Dynamic flowchart diagram of Case A grouped by modules
+**Figure 5.1** Dynamic flowchart diagram of Case A grouped by modules
 
 **Actor:** *Student*
 
@@ -181,7 +181,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ![Dynamic flowchart diagram of Case B grouped by modules](img/CaseB-Modules.png)
 
-*Figure 5.2* Dynamic flowchart diagram of Case B grouped by modules
+**Figure 5.2** Dynamic flowchart diagram of Case B grouped by modules
 
 **Actor:** *Student*
 
@@ -203,7 +203,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ![Dynamic flowchart diagram of Case C grouped by modules](img/CaseC-Modules.png)
 
-*Figure 5.3* Dynamic flowchart diagram of Case C grouped by modules
+**Figure 5.3** Dynamic flowchart diagram of Case C grouped by modules
 
 **Actor:** *Student*
 
