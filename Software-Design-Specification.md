@@ -1,4 +1,5 @@
 # Software Design Specification
+
 |Authors|Key|
 |---|---|
 |Ryan Gurnick|rg|
@@ -27,12 +28,16 @@
 | 02/27/2020 | jg | Updating document based on new focus for advisers as users and related feature/design choices |
 | 02/28/2020 | jg | Unified spelling of the word 'adviser' across documents |
 | 02/28/2020 | jg | Updated software architecture and use case A diagrams |
+| 03/05/2020 | jg | Updated software module and use case listings as well as updating and replacing all use case diagrams |
+
 
 ## 2. System Overview
 
 This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisers. It provides useful information to the adviser and students being advised about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. advisers will also be able to easily structure multiple course road maps for students' college careers based on their current status within a major (or set of majors). The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
 
+
 ## 3. Software Architecture
+
 ### 3.1 Components and Functionality
 
 ![Figure 3.1.1 Software Architecture Diagram](img/SoftwareArchitecture.png)
@@ -48,31 +53,26 @@ _**Information Accumulation Modules**_
 
 * **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
   
-  * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves major requirements information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
+  * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves major requirements information from the uoregon website. Upon retrieval, this module will send updated class information to the **Class and Status Data Store** module.
 
 * **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
   
-  * **Interaction:** The Data Processing Scheduler is used to trigger the Class Web Scraper and Major Requirements Scraper to retrieve all necessary information for the program. This newly collected information is then passed to the Class and Status Data Store.
+  * **Interaction:** The **Data Processing Scheduler** is used to trigger the **Class Web Scraper** and **Major Requirements Scraper** to retrieve all necessary information for the program. This newly collected information is then passed to the **Class and Status Data Store**.
 
 **Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
-* **Interaction:** This module consistently receives fresh data from the Class Web Scraper and Major Requirements Scraper. This allows it to provide data to the Background Notification System in the event a previously full class now has an available spot. Furthermore, it provides data to the User Interaction Center modules. 
-
-**Background Notification System:** This module will handle receiving updates from the data store and sends user notifications where appropriate. It will handle notifying the user of any sort of notification that might be needed.
-
-* **Interaction:** The Background Notification System relies on the data within the Class and Status Data store module. It uses this data to send useful notifications to the user.
+* **Interaction:** This module consistently receives fresh data from the Class Web Scraper and Major Requirements Scraper. This allows it to provide (and in turn receive) up-to-date data from the **Adviser Interaction Center** modules.
 
 _**Adviser Interaction Center (UI):**_
 
-* **Class Management:** Graphical user interface for listing courses and adding them to a watchlist
+* **Class Management:** Graphical user interface for managing student profiles, listing courses, and updating course history
   
-  * **Interaction:** This module will interact with the class and status data store, mainly to gather class information and allow the user to monitor courses that are of interest.  
+  * **Interaction:** This module will interact with the **Class and Status Data Store**, mainly to receive student and class information and update the student's course history.  
 
 * **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
   
-  * **Interaction:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
+  * **Interaction:** This module will interact with the **Class and Status Data Store** for degree requirements, information about classes provided at the University of Oregon, and the student's current course history.
 
-The **Interface Accumulation Modules** will periodically gather and send data to the **Class and Status Data Store**. The **Class and Status Data Store** will be constantly updated and alert the **Background Notification System** as appropriate. The **User Interaction Center** will take information from the **Class and Status Data Store** for assessment and display to the user.
 
 ### 3.2 Design Rationale
 
@@ -80,7 +80,10 @@ _Maintainability_, more specifically _changeability_, is one advantage of defini
 
 Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **User Interaction Center** module require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** module, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
 
+
 ## 4. Software Modules
+
+**TODO: Add diagrams and specific design descriptions to each module**
 
 ### 4.1 Information Accumulation Modules
 
@@ -92,6 +95,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or adviser with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
 
+
 #### 4.1.2 Majors Requirements Scraper
 
 **Purpose:** The purpose of this module is to allow the system to collect information about each majors requirements from catalog.uoregon.edu/majors.
@@ -99,6 +103,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **Interactions:** The module will interact directly with the class and status data store to save the information either to disk or to a location. The Majors Requirements Scraper will also be triggered by the data processing schedule at runtime. 
 
 **Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. This information will enable the system to determine which classes it should suggest to the student being advised based on their major(s). Furthermore since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
+
 
 #### 4.1.3 Data Processing Scheduler
 
@@ -108,6 +113,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** The Data Processing Scheduler module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. It performs completely independent from the rest of the modules in the Information Accumulation Modules, so changes to the scheduling will not effect the other modules. 
 
+
 ### 4.2 Class & Status Data Store
 
 **Purpose:** The purpose of the **Class & Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
@@ -116,24 +122,11 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
 
-### Background Notification System **< _to be deprecated_**
-**Purpose:** This module is here to provide the user with a notification of change when there is a change in a class's information. It will keep track of changes that are recorded by the class web scraper and report those changes in a meaningful way to the user.
-
-**Interactions:** Background notification system relies on the class and status data store to operate properly however it also relies on the data provided by the class web scraper and the transcript ingestion interface. 
-
-**Rationale:** This module will just be a daemon that listens in the background while the user is not using the system. The  module interacts solely with the **User Interaction Center** to provide the user with crucial notifications pertaining to updates in a class's information. Due to this design, the Background Notification System module may undergo maintenance without interfering with the performance of the other modules. 
 
 ### 4.3 User Interaction Center (UI)
 
-#### 4.3.1 Long Term Planning
+#### 4.3.1  Class Management
 
-**Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student being advised about what terms to take certain classes and how to evenly spread out their classes over four years of education.
-
-**Interactions:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
-
-**Rationale:** This module provides the system with the functionality of long term planning. Since the University of Oregon  only releases the schedule for one term in advance, this module will predict the schedule of classes by analyzing which terms classes are historically offered in. This will allow the system to provide the user predicted schedules so that they may easily visualize their progress towards graduation. 
-
-#### 4.3.2 Class Management
 **Purpose:** The class management module is designed to present the user with class information in a simple and insightful way. The user will be able to select which classes they have already taken and flag classes they are interested in taking. The system will indicate which classes will help progress the user towards graduating. For each class, the information that will be displayed is: 
 
 * The number of remaining spots
@@ -143,15 +136,17 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Interactions:** This module will interact with the class and status data store, mainly to gather class information and allow monitoring of a student's courses of interest. 
 
-**Rationale:**  The Class Management module enables the system to collect user information via user input. It displays classes, grouped by their subject, in an organized manner. This system saves the data of completed classes and flagged classes to a discrete location in the user's system so that it may be accessed on a later use. The result of this design is that the Class Management module may undergo maintenance without effecting the performance of the Long Term Planning module. 
+**Rationale:**  The Class Management module enables the system to collect user information via user input. It displays classes, grouped by their subject, in an organized manner. This system saves the data of completed classes and flagged classes to a discrete location in the user's system so that it may be accessed on a later use. The result of this design is that the Class Management module may undergo maintenance without effecting the performance of the Long Term Planning module.
 
-![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20B-Modules.png)
 
-![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20C-Modules.png)
+#### 4.3.2 Long Term Planning
 
-![Use Case D](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20D-Modules.png)
+**Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student being advised about what terms to take certain classes and how to evenly spread out their classes over four years of education.
 
-![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20E-Modules.png)
+**Interactions:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
+
+**Rationale:** This module provides the system with the functionality of long term planning. Since the University of Oregon  only releases the schedule for one term in advance, this module will predict the schedule of classes by analyzing which terms classes are historically offered in. This will allow the system to provide the user predicted schedules so that they may easily visualize their progress towards graduation.
+
 
 ## 5. Operational Scenarios (Use Cases)
 
@@ -159,11 +154,12 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **TODO: Change use case content to provide insight into software design**
 
-**TODO: Replace all regular use case diagrams to module-labeled ones.**
 
 #### **Case A First Meeting**
 
-![Use Case A](img/CaseA-Modules.png)
+![Dynamic flowchart diagram of Case A grouped by modules](img/CaseA-Modules.png)
+
+*Figure 5.1* Dynamic flowchart diagram of Case A grouped by modules
 
 **Actor:** *Student*
 
@@ -180,27 +176,12 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
 
-#### Case B: Adding courses to the watchlist
 
-![Use Case B](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20B-Dynamic.png)
+#### **Case B**: Importing new degree information.
 
-**Actor:** *Student*
+![Dynamic flowchart diagram of Case B grouped by modules](img/CaseB-Modules.png)
 
-**Brief Description:** The student is wanting get notified about various different course status updates.
-
-**Preconditions:** The student has identified a class that they wish to monitor and receive notifications regarding. The student is already inside the regtools application and has completed the steps in **Case A**.
-
-1. The student clicks on the menu bar and will see an option for viewing the class list.
-2. The student is then shown a list of courses and the student will see a button to give the ability to add a class to the watchlist.
-3. The student can manually provide the course code or the CRN to add it in.
-4. The student will see a button that has the ability to save the information into regTools.
-
-**Postconditions:** Regtools will monitor for changes to that course based on the (CRN) and provide insight to the student based on changes in availability for seats in the course. 
-
-#### **Case C**: Importing new degree information.
-
-![Use Case C](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20C-Dynamic.png)
-
+*Figure 5.2* Dynamic flowchart diagram of Case B grouped by modules
 
 **Actor:** *Student*
 
@@ -215,40 +196,14 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 5. The system updates the course completion flags on each of the courses and re-calls the algorithm to check which classes are eligible to take. 
 6. The system is now able to continue to use and update the information originally generated from (Case A), as well as load and override any previous saves with the current session. 
 
-**Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine. 
-
-#### **Case D**: Class availability notifications
-
-![Use Case D](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20D-Dynamic.png)
-
-**Actor:** *Student*
-
-**Brief Description: **This use case outlines how class avaliability notifications will work for students utilizing regTools.
-
-**Preconditions**: A student has courses in their watchlist that are constantly being monitored and the application is open and running. 
-
-* The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
+**Postconditions**: The student's data is updated and stored as a JSON list into our local SQLite database that will be able to be reloaded upon any session on that machine.
 
 
-1. The user launches regTools and leaves it open. If RegTools is minimized, it’s still considered to be open and able to run periodic data application information.
+#### **Case C**: Viewing major/degree progress and potential roadmaps
 
-2. regTools periodically checks “classes.uoregon.edu", and updates its course database with the latest seat and class information, taking account available seats and potentially new classes offered. 
+![Dynamic flowchart diagram of Case C grouped by modules](img/CaseC-Modules.png)
 
-3. When a class that is on the watchlist meets the seat requirement (NumberOfSeats > 0), the system will alert the user with a notification popup on the system window. This will also be followed with a notification sound that plays if the user has the system minimized. 
-	
-
-The following conditions will be checked periodically on a timer and will check for the following conditions pertaining to any classes on the class watch list: 
-1. A course has become full and no longer has any seats open for registration
-The number of open seats in a course has fallen to a specified threshold
-2. A course has become available again when it was previously full (due to added seats or students dropping)
-
-The student may click on the notification alert (prompting them to add or check a class) and the system will open up the web address for DuckWeb for the user where the user can sign into their class.
-
-**Postconditions**: After notification has been acknowledged, and after a course is no longer on the watchList, RegTool’s periodic course checking continues to proceed as long as the system is running (Including cases where there are no classes on the watchlist).  
-
-#### **Case E**: Viewing major/degree progress and potential roadmaps
-
-![Use Case E](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Case%20E-Dynamic.png)
+*Figure 5.3* Dynamic flowchart diagram of Case C grouped by modules
 
 **Actor:** *Student*
 
@@ -268,9 +223,11 @@ The student may click on the notification alert (prompting them to add or check 
 
 **Postconditions**: The generated roadmaps are saved by the system in the form of a .JSON format into a SQLite database that can be loaded into the next session by the user. This information stays consistent until class information is updated or the user puts in different constraints to the road map. 
 
+
 ## 6. References
 
 Ryangurn. “Ryangurn/group1.” GitHub, github.com/ryangurn/group1.
+
 
 ## 7. Acknowledgements
 
