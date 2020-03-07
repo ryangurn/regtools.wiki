@@ -1,22 +1,26 @@
-# regTools
+# Registration Tools
 
 ## Revision History
 | Date | Author | Description | 
 | -- | -- | -- |
-| 2/13/20 | rg | Setting up initial document | 
-| 2/24/20 | rg | Changing title & adding to TOC |
-| 2/27/20 | rg | Adding Branch Breakdown | 
+| 02/13/2020 | rg | Setting up initial document | 
+| 02/24/2020 | rg | Changing title & adding to TOC |
+| 02/27/2020 | rg | Adding Branch Breakdown | 
+| 03/07/2020 | jg | Updated document links and branch lists to reflect current project structure |
 
 ## Table of contents
 
-* [Project Plan](https://github.com/ryangurn/cis422-project2/wiki/Project-Plan)
-* [SRS](https://github.com/ryangurn/cis422-project2/wiki/Software-Requirements-Specification)
-* [SDS](https://github.com/ryangurn/cis422-project2/wiki/Software-Design-Specification)
-* [Task Breakdown](https://github.com/ryangurn/regtools/wiki/Task-Breakdown)
-* [Interview Procedure](https://github.com/ryangurn/regtools/wiki/Interview-Procedure)
+* [Project Plan](Project-Plan.md)
+* [SRS](Software-Requirements-Specification.md)
+* [SDS](Software-Design-Specification.md)
+* [Technical Documentation](Technical-Documentation.md)
+* [Task Breakdown](Task-Breakdown.md)
+* [Interview Procedure](Interview-Procedure.md)
 
 ## Branch Breakdown
 
 1. `master` - This is where final code will end up.
 2. `ParserDev` - This is the branch that will provide space for development of the parsers.
 3. `GUIDev` - This is the branch that will provide space for the development of the various windows and graphical user interfaces.
+4. `IntegrationDev` - This branch is to be deprecated. This is an outdated branch that was being used to integrate the GUI and parsing/database portions of the codebase.
+5. `IntegrationDevV2` - This is the branch where integration of the GUI and backend codebase as well as the final stages of development are taking place.
