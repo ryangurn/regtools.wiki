@@ -10,15 +10,16 @@
 ## Revision History
 | Date | Author | Description |
 | -- | -- | -- |
-| 2/13/2020 | rg | Initial document creation, team organization, design making considerations |
-| 2/13/2020 | ms | Adding milestones |
-| 2/14/2020 | jg | Updated overall formatting |
-| 2/14/2020 | rg | Moving changes over from google drive |
-| 2/20/2020 | rg | Adding development tools section |
-| 2/20/2020 | sl | Grammar check and clarity revision |
-| 2/20/2020 | rg | Final revisions before initial documents due |
-| 2/24/2020 | rg | Updating Build Plan |
-| 2/27/2020 | rg | Adding additional tools |
+| 02/13/2020 | rg | Initial document creation, team organization, design making considerations |
+| 02/13/2020 | ms | Adding milestones |
+| 02/14/2020 | jg | Updated overall formatting |
+| 02/14/2020 | rg | Moving changes over from google drive |
+| 02/20/2020 | rg | Adding development tools section |
+| 02/20/2020 | sl | Grammar check and clarity revision |
+| 02/20/2020 | rg | Final revisions before initial documents due |
+| 02/24/2020 | rg | Updating Build Plan |
+| 02/27/2020 | rg | Adding additional tools |
+| 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
 
 ## Team Organization
 Our team will work together to complete each section of the project, as opposed to assigning any section of the project to one person. This means that no single person will be solely responsible for any particular part of the project. For smaller tasks, we will work as individuals to accomplish task completion in a streamlined manner. For larger tasks, we will have two groups of two people working on two tasks that can be worked on simultaneously and the last person in our group will do oversight to ensure that the components come together in the correct manner. The person with oversight of the project will switch at various different points during the project development to ensure that every team member understands the full breath of the application.
@@ -86,8 +87,8 @@ In summary, Discord will act as a tool for our group to keep track of conversati
 ## Project Tracking
 
 #### Build Plan
-![Gantt Chart](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Gantt%20Chart.png)
-![PERT Chart](https://raw.githubusercontent.com/wiki/ryangurn/regtools/img/Pert%20Chart.png)
+![Gantt Chart](https://raw.githubusercontent.com/wiki/ryangurn/_Registration Tools_/img/Gantt%20Chart.png)
+![PERT Chart](https://raw.githubusercontent.com/wiki/ryangurn/_Registration Tools_/img/Pert%20Chart.png)
 
 
 |Task|Date Assigned|Date Completed|Time Spent| Completed By|

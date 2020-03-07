@@ -33,6 +33,7 @@
 | 02/28/2020 | jg | Updated Cases C and E and marked B and D as 'to be deprecated' |
 | 03/01/2020 | jg | Updated use cases to reflect current implementation decisions including deleting deprecated use cases |
 | 03/05/2020 | jg | Made updates and corrections to all use case flowchart diagrams |
+| 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
 
 
 ## 2. The Concept of Operations
@@ -50,11 +51,11 @@ In addition, it is currently difficult to access information on courses that the
 
 As stated in the previous section, advisers at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisers can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but also cost them thousands of dollars. 
 
-Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. RegTools will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
+Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. _Registration Tools_ will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
 
 ### 2.3 Operational Features of the Proposed System
 
-The proposed system, regTools, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
+The proposed system, _Registration Tools_, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
 
 * The system allows advisers to easily enter a students academic information 
 * Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
@@ -64,7 +65,7 @@ The proposed system, regTools, is being created with the intent of providing adv
 
 ### 2.4 User Classes
 
-The target user for regTools is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
+The target user for _Registration Tools_ is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
 
 The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
 
@@ -90,7 +91,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Preconditions:** An adviser at the University of Oregon has a scheduled meeting with a student for the very first time. Before the student arrives, the adviser logs in to DuckWeb and opens the student's Degree Audit. 
 
-1. The user launches regTools and is brought to the main menu.
+1. The user launches _Registration Tools_ and is brought to the main menu.
 
 2. If necessary, the system performs initial information scraping to build a database of courses.
 
@@ -125,7 +126,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Preconditions:** The student being advised has finished new courses since first completing [Case A](#case-a-first-meeting) or last completing the actions in this scenario.
 
-1. The user launches regTools and is brought to the homescreen.
+1. The user launches _Registration Tools_ and is brought to the homescreen.
 
 2. The user selects the class management option and chooses the student's profile from a list of names or other identifiers.
 
@@ -204,7 +205,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 #### Outputs
 
 **Student Major Shortlist**  
-* **Description:** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch))
+* **Description:** This is the file that stores the major(s), as entered by the student in ([Case A](https://github.com/ryangurn/_Registration Tools_/wiki/Software-Requirements-Specification#case-a-first-launch))
 * **Source of input:**  User input
 * **Valid Range of Input:** The major must be recognized as an official major by the system
 * **Destination of Output:** A discrete location in the user's Documents directory 
@@ -212,7 +213,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 * **Data Format:** .txt file
 
 **Completed Class List**
-* **Description:** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
+* **Description:** This is the file that stores the classes, as entered by the student in ([Case A](https://github.com/ryangurn/_Registration Tools_/wiki/Software-Requirements-Specification#case-a-first-launch)/[Case C](https://github.com/ryangurn/_Registration Tools_/wiki/Software-Requirements-Specification#case-c-importing-a-new-transcript))
 * **Source of input:**  User input
 * **Valid Range of Input:** The classes must be recognized as an official class by the system
 * **Destination of Output:** A discrete location in the user's Documents directory 

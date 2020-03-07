@@ -17,6 +17,7 @@
 |---|---|---|
 | 03/06/2020 | jg | created initial document with placeholder sections |
 | 03/06/2020 | jg | added starter information to sections 3 and 4 as well as general guidelines for filling out the remaining information |
+| 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
 
 
 ## 2. Installation and Execution Instructions
@@ -26,7 +27,7 @@
 
 ## 3. Software Dependencies
 
-The system, regTools, is built entirely upon Python and packages from the Python Standard Library.
+The system, _Registration Tools_, is built entirely upon Python and packages from the Python Standard Library.
 
 The most significant components from the Python Standard Library that have been use are listed below:
 

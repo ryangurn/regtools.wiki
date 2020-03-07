@@ -16,8 +16,8 @@
 
 | Date    | Author | Description          |
 | ------- | ------ | -------------------- |
-| 02/13/2020 | sl     | Initial SDS Template |
-| 02/13/2020 | sl     | SDS Rough Draft      |
+| 02/13/2020 | sl | Initial SDS Template |
+| 02/13/2020 | sl | SDS Rough Draft |
 | 02/14/2020 | jg | Updated formatting, Migrated software module descriptions to the appropriate section, added basic acknowledgements, added brief rough draft of software architecture section |
 | 02/14/2020 | rg | moving changes over from gd |
 | 02/18/2020 | jg | Added to overall design rationale section |
@@ -29,6 +29,7 @@
 | 02/28/2020 | jg | Unified spelling of the word 'adviser' across documents |
 | 02/28/2020 | jg | Updated software architecture and use case A diagrams |
 | 03/05/2020 | jg | Updated software module and use case listings as well as updating and replacing all use case diagrams |
+| 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
 
 
 ## 2. System Overview
@@ -163,15 +164,15 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Actor:** *Student*
 
-**Brief Description:** A University of Oregon adviser or student has downloaded the regTools application to their computer and launches it for the first time. 
+**Brief Description:** A University of Oregon adviser or student has downloaded the _Registration Tools_ application to their computer and launches it for the first time. 
 
 **Preconditions:** A University of Oregon student has logged into DuckWeb and has reviewed their degree guide (Student Menu > Degree Guide - Interactive > "Degree Guide" > Duck ID Login Page > Request Audit > Run Degree Audit > View Audit).
 
-1. The student will launch regTools for the first time and be greeted by a welcome display. 
+1. The student will launch _Registration Tools_ for the first time and be greeted by a welcome display. 
 2. The user will be asked the first time to perform the initial information processing and scraping from classes.uoregon.edu to collect a database.
    1. If a database is already present with the installation then the user will be able to optionally choose the prior one. (This is to prevent the need for an internet connection to run the application)
 3. The system will then ask for the student to input some information regarding their degree audit, this will aid in providing accurate information based on the students goals and completed course load.
-4. Regtools then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
+4. _Registration Tools_ then processes all of this information, and then saves the students degree information as well as major/degree progress based on the selected course roadmap.
 5. The student will be able to continue utilizing the functionality of the application moving forward. 
 
 **Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
@@ -189,7 +190,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Preconditions**: The student has finished new courses since first completing (Case A), and has a file or a previous degree course path that has been saved to the database. 
 
-1. The student will launch RegTools for the first time and be greeted by a welcome display.
+1. The student will launch _Registration Tools_ for the first time and be greeted by a welcome display.
 2. The user selects the option to update their degree information by choosing a degree path to load into the system either via .txt file or via one of the saved database entries. 
 3. The system displays a list of classes relevant to the user's loaded major(s) that will be visually displayed, and grouped by the class subject. Each class is going to be generated into a class hierarchy (where prerequisites and core classes rank as more important in the earlier stages). 
 4. The user goes through each subject and marks the classes which they have completed by clicking on the buttons that are greyed out in order to select what they have completed. 
@@ -211,7 +212,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **Preconditions**: The student has an intended major with a regenerated degree path that’s been newly created or loaded into the system.
 
-1.  The user launches regTools and clicks on the 'degree roadmap' button.
+1.  The user launches _Registration Tools_ and clicks on the 'degree roadmap' button.
 
 2.  Upon loading the degree requirements, the system displays the conditions and prerequisites that the student has taken, as well as the conditions that are still required to be eligible for the remaining classes.
 
