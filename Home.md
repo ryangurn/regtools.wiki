@@ -10,12 +10,13 @@
 
 ## Table of contents
 
-* [Project Plan](Project-Plan.md)
-* [SRS](Software-Requirements-Specification.md)
-* [SDS](Software-Design-Specification.md)
-* [Technical Documentation](Technical-Documentation.md)
-* [Task Breakdown](Task-Breakdown.md)
-* [Interview Procedure](Interview-Procedure.md)
+* [Project Plan](https://github.com/ryangurn/regtools/wiki/Project-Plan)
+* [SRS](https://github.com/ryangurn/regtools/wiki/Software-Requirements-Specification)
+* [SDS](https://github.com/ryangurn/regtools/wiki/Software-Design-Specification)
+* [Technical Documentation](https://github.com/ryangurn/regtools/wiki/Technical-Documentation)
+* [Task Breakdown](https://github.com/ryangurn/regtools/wiki/Task-Breakdown)
+* [Interview Procedure](https://github.com/ryangurn/regtools/wiki/Interview-Procedure)
+* [Interview Notes](https://github.com/ryangurn/regtools/wiki/Interview-Notes)
 
 ## Branch Breakdown
 
