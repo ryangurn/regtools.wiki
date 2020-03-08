@@ -122,7 +122,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ### 4.2 Class and Status Data Store
 
-![Figure 4.2.1 Static UML class diagram for Class and Status Data Store](img/ClassDiagram-ClassWebScraper.png)
+![Figure 4.2.1 Static UML class diagram for Class and Status Data Store](img/ClassDiagram-DataStore.png)
 
 **Figure 4.2.1** Static UML class diagram for Class and Status Data Store
 
