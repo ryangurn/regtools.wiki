@@ -1,6 +1,9 @@
 # Technical Documentation
 
-**_TODO_:** Refer to the 'Technical Documentation' section found at the bottom of <https://classes.cs.uoregon.edu/20W/cis422/Project_Evaluation.html> for the expectations for this document.
+**_TODO_:**
+
+* Refer to the 'Technical Documentation' section found at the bottom of <https://classes.cs.uoregon.edu/20W/cis422/Project_Evaluation.html> for the expectations for this document.
+* Refer to previous feedback from Prof. Hornof as well. (_jg: I will post my old docs on Discord with the feedback_)
 
 |Authors|Key|
 |---|---|
@@ -76,4 +79,4 @@ The system is designed to run specifically on **macOS \[target-OS-version\]**. C
 * Each code and database or configuration file should be listed in the same groups as in the previous section.
 * Each code file should have subsections for classes, methods, and global variables as appropriate.
 * For database/config files, it would be nice to have even a brief description of how the file is structured and to be accessed, but if it feels redundant and already explained by another file's description, it should be fine to just refer to that file.
-* _jg: From my experience in the last project, I'm thinking that we needn't give in-depth explanations of each small code section here. More specifically, if something is much more effectively explainable using inline comments within source code files, it would be unnecessary and redundant to put that information here._
+* _jg: From my experience in the last project, I'm thinking that we needn't give in-depth explanations of each small code section here. More specifically, if something is much more effectively explainable using inline comments within source code files, it would be unnecessary and redundant to put that information here. At the very least, we should give an exhaustive list of classes, methods, and global variables, but the description for each can be brief._
