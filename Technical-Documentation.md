@@ -18,11 +18,16 @@
 | 03/06/2020 | jg | created initial document with placeholder sections |
 | 03/06/2020 | jg | added starter information to sections 3 and 4 as well as general guidelines for filling out the remaining information |
 | 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
+| 03/07/2020 | jg | added rudimentary install and execute instructions |
 
 
 ## 2. Installation and Execution Instructions
 
-**_TODO_:** Provide concise instructions for installing and running the application for the first time. It'll probably look like downloading and unzipping the program.
+1. Download and unzip the program archive.
+2. Open a terminal window.
+3. Type in and execute `cd <program-directory>` to change the working directory into the folder that was unzipped.
+4. Type in and execute `python3 Main.py`.
+5. The program is now running. The terminal window may be minimized but **must not be closed** before exiting the program.
 
 
 ## 3. Software Dependencies
