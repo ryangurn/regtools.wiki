@@ -1,5 +1,10 @@
 # Software Requirements Specification
 
+**_TODO_:**
+
+* Adjust ConOps sections according to Prof. Hornof's feedback.
+* Update all requirements to reflect what we have actually aimed to do since then
+
 |Authors|Key|
 |---|---|
 |Ryan Gurnick|rg|
