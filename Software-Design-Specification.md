@@ -29,7 +29,8 @@
 | 02/28/2020 | jg | Unified spelling of the word 'adviser' across documents |
 | 02/28/2020 | jg | Updated software architecture and use case A diagrams |
 | 03/05/2020 | jg | Updated software module and use case listings as well as updating and replacing all use case diagrams |
-| 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
+| 03/07/2020 | jg | All mentions of regTools changed to _Registration Tools_ |
+| 03/07/2020 | jg | Added static UML class models for Class and Status Data Store and Class Web Scraper modules |
 
 
 ## 2. System Overview
@@ -90,6 +91,10 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 #### 4.1.1 Class Web Scraper
 
+![Figure 4.1.1 Static UML class diagram for Class Web Scraper](img/ClassDiagram-ClassWebScraper.png)
+
+**Figure 4.1.1** Static UML class diagram for Class Web Scraper
+
 **Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This information includes data such as lecture/lab times, the lecturer, the cost of the course, and a course summary.
 
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
@@ -115,9 +120,13 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **Rationale:** The Data Processing Scheduler module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. It performs completely independent from the rest of the modules in the Information Accumulation Modules, so changes to the scheduling will not effect the other modules. 
 
 
-### 4.2 Class & Status Data Store
+### 4.2 Class and Status Data Store
 
-**Purpose:** The purpose of the **Class & Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
+![Figure 4.2.1 Static UML class diagram for Class and Status Data Store](img/ClassDiagram-ClassWebScraper.png)
+
+**Figure 4.2.1** Static UML class diagram for Class and Status Data Store
+
+**Purpose:** The purpose of the **Class and Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
 
 **Interactions:** This module consistently receives fresh data from **Information Accumulation Modules**. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the **User Interaction Center** modules. 
 
