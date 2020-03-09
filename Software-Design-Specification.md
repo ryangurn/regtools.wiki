@@ -1,5 +1,11 @@
 # Software Design Specification
 
+**_TODO_:**
+
+* Remove modules that we aren't doing (everything besides data store, web scraper, and UI modules) and go a bit more in-depth on the ones that remain.
+* Update use case to reflect design decisions and highlight behind-the-scenes technical aspects
+* Add diagrams (both static and dynamic) as appropriate
+
 |Authors|Key|
 |---|---|
 |Ryan Gurnick|rg|
