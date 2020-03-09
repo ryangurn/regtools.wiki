@@ -48,32 +48,37 @@ This project is designed to be a class registration and planning assistant prima
 
 Below is the set of components as well as a brief description of their function:
 
-_**Information Accumulation Modules**_
-* **Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
+**Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
   
-  * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves class information from the uoregon website. Upon retrieval, this module will send updated class information to the Class and Status Data Store module.
+  * **Interaction:** 
+  This module can be manually activated by the user from the **Collect Data Menu** in order to fetch the latest catalog of courses.
+  Once activated, it retrieves class information from the publicly displayed course listings on the University of Oregon classes website.
+  Upon retrieval, this module will send updated class information to the **Class and Status Data Store** module.
 
-* **Major Requirements Scraper:** Accesses [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) and the related pages to compile metadata for majors, minors, and specialization paths within each department at the University of Oregon. This module will also aid in the collection of the roadmaps for determining a graduation path.
-  
-  * **Interaction:** This module is activated by the Data Processing Scheduler. Once activated it retrieves major requirements information from the uoregon website. Upon retrieval, this module will send updated class information to the **Class and Status Data Store** module.
+**Class and Status Data Store:** Database of courses and their additional information, student profiles containing individual course histories, and requirements for graduation.
 
-* **Data Processing Scheduler:** This module will handle the triggering and scheduling of the **Class Web Scraper** module and the **Major Requirements Scraper** module. It will ensure that the data is not being queried to often.
-  
-  * **Interaction:** The **Data Processing Scheduler** is used to trigger the **Class Web Scraper** and **Major Requirements Scraper** to retrieve all necessary information for the program. This newly collected information is then passed to the **Class and Status Data Store**.
+  * **Interaction:** This module receives data from the **Class Web Scraper**.
+  This allows it to provide (and in turn receive) up-to-date data from the **Adviser Interaction Center** modules.
+  The **Adviser Interaction Center**'s **Student Profile Management** and **Class Management** modules can access the **Class and Status Data Store** to add or edit student profiles and course histories.
 
-**Class and Status Data Store:** This module is a database of courses and their statuses, as well as the user’s course history.
 
-* **Interaction:** This module consistently receives fresh data from the Class Web Scraper and Major Requirements Scraper. This allows it to provide (and in turn receive) up-to-date data from the **Adviser Interaction Center** modules.
+_**Adviser Interaction Center (UI):**_ These modules together provide a graphically navigable interface to access and manipulate information provided by the system's other components.
 
-_**Adviser Interaction Center (UI):**_
+* **Student Profile Selection:** Interface for selecting and managing student profiles. Also serves as the welcome screen on program startup.
+
+  * **Interaction:** This module receives and updates the list of student profiles from the **Class and Status Data Store**.
+
+* **Collect Data Menu:** Interface from which the user may fetch class data, especially for new terms.
+
+  * **Interaction:** This module triggers collection of new class data by the **Class Web Scraper**.
 
 * **Class Management:** Graphical user interface for managing student profiles, listing courses, and updating course history
   
-  * **Interaction:** This module will interact with the **Class and Status Data Store**, mainly to receive student and class information and update the student's course history.  
+  * **Interaction:** This module will interact with the **Class and Status Data Store**, mainly to receive existing course histories of students as well as update that information.  
 
 * **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
   
-  * **Interaction:** This module will interact with the **Class and Status Data Store** for degree requirements, information about classes provided at the University of Oregon, and the student's current course history.
+  * **Interaction:** This module will interact with the **Class and Status Data Store** for degree requirements, additional information regarding specific courses for specific terms, and the student's current course history.
 
 
 ### 3.2 Design Rationale
