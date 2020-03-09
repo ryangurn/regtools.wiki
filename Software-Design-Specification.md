@@ -2,9 +2,9 @@
 
 **_TODO_:**
 
-* Remove modules that we aren't doing (everything besides data store, web scraper, and UI modules) and go a bit more in-depth on the ones that remain.
-* Update use case to reflect design decisions and highlight behind-the-scenes technical aspects
-* Add diagrams (both static and dynamic) as appropriate
+* Provide new descriptions or update current content of [Software Modules](#4-software-modules) section.
+* Update use cases to reflect design decisions and highlight behind-the-scenes technical aspects
+* Add diagrams (both static and dynamic) as appropriate.
 
 |Authors|Key|
 |---|---|
@@ -16,6 +16,34 @@
 
 ## Table of Contents
 
+[**1. SDS Revision History**](#1-sds-revision-history)
+
+[**2. System Overview**](#2-system-overview)
+
+[**3. Software Architecture**](#3-software-architecture)
+
+  * [**3.1 Components and Functionality**](#31-components-and-functionality)
+  * [**3.2 Design Rationale**](#32-design-rationale)
+ 
+[**4. Software Modules**](#4-software-modules)
+
+  * [**4.1 Class Web Scraper**](#41-class-web-scraper)
+  * [**4.2 Class and Status Data Store**](#42-class-and-status-data-store)
+  * [**4.3 Adviser Interaction Center (UI)**](#43-adviser-interaction-center-ui)
+    * [**4.3.1 Student Profile Management**](#431-student-profile-management)
+    * [**4.3.2 Collect Data Menu**](#432-collect-data-menu)
+    * [**4.3.3 Class Management**](#433-class-management)
+    * [**4.3.4 Long Term Planning**](#434-long-term-planning)
+
+[**5. Operational Scenarios (Use Cases)**](#5-operational-scenarios-use-cases)
+
+  * [**Case A: First meeting**](#case-a-first-meeting)
+  * [**Case B: Importing new course history information**](#case-b-importing-new-course-history-information)
+  * [**Case C: Viewing major/degree progress and potential roadmaps**](#case-c-viewing-majordegree-progress-and-potential-roadmaps)
+
+[**6. References**](#6-references)
+
+[**7. Acknowledgements**](#7-acknowledgements)
 
 
 ## 1. SDS Revision History
@@ -37,6 +65,8 @@
 | 03/05/2020 | jg | Updated software module and use case listings as well as updating and replacing all use case diagrams |
 | 03/07/2020 | jg | All mentions of regTools changed to _Registration Tools_ |
 | 03/07/2020 | jg | Added static UML class models for Class and Status Data Store and Class Web Scraper modules |
+| 03/08/2020 | jg | Added acknowledgements regarding referencing previous group docs |
+| 03/08/2020 | jg | Added a markdown table of contents because why not |
 
 
 ## 2. System Overview
@@ -98,9 +128,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 **TODO: Add diagrams and specific design descriptions to each module**
 
-### 4.1 Information Accumulation Modules
-
-#### 4.1.1 Class Web Scraper
+#### 4.1 Class Web Scraper
 
 ![Figure 4.1.1 Static UML class diagram for Class Web Scraper](img/ClassDiagram-ClassWebScraper.png)
 
@@ -111,24 +139,6 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
 
 **Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or adviser with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
-
-
-#### 4.1.2 Majors Requirements Scraper
-
-**Purpose:** The purpose of this module is to allow the system to collect information about each majors requirements from catalog.uoregon.edu/majors.
-
-**Interactions:** The module will interact directly with the class and status data store to save the information either to disk or to a location. The Majors Requirements Scraper will also be triggered by the data processing schedule at runtime. 
-
-**Rationale:** This module is designated for scraping data pertaining to each majors requirements at the University of Oregon. This information will enable the system to determine which classes it should suggest to the student being advised based on their major(s). Furthermore since the HTML structure of this website is unique, the parser used to scrape the class information would not be applicable. This makes modifying the module easier in the event that the format of [catalog.uoregon.edu](http://catalog.uoregon.edu/majors/) ever changes.
-
-
-#### 4.1.3 Data Processing Scheduler
-
-**Purpose:** The purpose of this module is to trigger other modules within the information and accumulation component to perform data retrieval which will be used to update the class & status data store. This allows updates to any data to be done in a clean and concise manner. It operates as a clock to ensure that the correct data is collected at the proper time and stored to the correct location.
-
-**Interactions:** The data processing scheduler has functions that trigger the execution of the Majors Requirements Scraper and the Class Web Scraper modules. The newly collected data is then passed onto the Class & Status Data Store module.
-
-**Rationale:** The Data Processing Scheduler module ensures that the data maintained by the **Class & Status Data Store** is up to date with the latest information. It performs completely independent from the rest of the modules in the Information Accumulation Modules, so changes to the scheduling will not effect the other modules. 
 
 
 ### 4.2 Class and Status Data Store
@@ -144,9 +154,19 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
 
 
-### 4.3 User Interaction Center (UI)
+### 4.3 Adviser Interaction Center (UI)
 
-#### 4.3.1  Class Management
+#### 4.3.1 Student Profile Management
+
+**Purpose:**
+
+
+#### 4.3.2 Collect Data Menu
+
+**Purpose:**
+
+
+#### 4.3.3 Class Management
 
 **Purpose:** The class management module is designed to present the user with class information in a simple and insightful way. The user will be able to select which classes they have already taken and flag classes they are interested in taking. The system will indicate which classes will help progress the user towards graduating. For each class, the information that will be displayed is: 
 
@@ -160,7 +180,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **Rationale:**  The Class Management module enables the system to collect user information via user input. It displays classes, grouped by their subject, in an organized manner. This system saves the data of completed classes and flagged classes to a discrete location in the user's system so that it may be accessed on a later use. The result of this design is that the Class Management module may undergo maintenance without effecting the performance of the Long Term Planning module.
 
 
-#### 4.3.2 Long Term Planning
+#### 4.3.4 Long Term Planning
 
 **Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student being advised about what terms to take certain classes and how to evenly spread out their classes over four years of education.
 
@@ -176,7 +196,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **TODO: Change use case content to provide insight into software design**
 
 
-#### **Case A First Meeting**
+#### **Case A: First meeting**
 
 ![Dynamic flowchart diagram of Case A grouped by modules](img/CaseA-Modules.png)
 
@@ -198,7 +218,7 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 **Postconditions:** The student's data has been entered and processed by the application and the student has had the opportunity to re-generate the classes data (from classes.uoregon.edu) or use a predefined database. The student will be able to access the entire application after this case has completed.
 
 
-#### **Case B**: Importing new degree information.
+#### **Case B**: Importing new course history information
 
 ![Dynamic flowchart diagram of Case B grouped by modules](img/CaseB-Modules.png)
 
@@ -247,11 +267,13 @@ Additionally, the system has a degree of _reliability_ and _fault tolerance_. Th
 
 ## 6. References
 
-Ryangurn. “Ryangurn/group1.” GitHub, github.com/ryangurn/group1.
+Ryangurn. “ryangurn/group1.” GitHub, github.com/ryangurn/group1.
+
+Sceotere. "sceotere/uoregon-cis422-p1." Github, github.com/sceotere/uoregon-cis422-p1.
 
 
 ## 7. Acknowledgements
 
 This document is built directly upon a template provided by Anthony Hornof, produced by him in 2019. That template itself was built slightly on another document produced by Stuart Faulk in 2017 as well as other publications.
 
-
+The documentation of Groups 1 (Ryangurn) and 3 (Sceotere) for project 1 of the 2020 winter term CIS 422 course at the University of Oregon were also referenced while writing this document.
