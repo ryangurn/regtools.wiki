@@ -35,7 +35,7 @@
     * [**4.3.3 Class Management**](#433-class-management)
     * [**4.3.4 Long Term Planning**](#434-long-term-planning)
 
-[**5. Operational Scenarios (Use Cases)**](#5-operational-scenarios-use-cases)
+[**5. Operational Scenarios (Use Cases)**](#5-dynamic-models-of-operational-scenarios-use-cases)
 
   * [**Case A: First meeting**](#case-a-first-meeting)
   * [**Case B: Importing new course history information**](#case-b-importing-new-course-history-information)
@@ -82,114 +82,216 @@ This project is designed to be a class registration and planning assistant prima
 
 **Figure 3.1.1** Software Architecture Diagram
 
-Below is the set of components as well as a brief description of their function:
+Below is the set of components as well as a brief description of their function and interactions with other components:
 
 **Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
   
   * **Interaction:** 
-  This module can be manually activated by the user from the **Collect Data Menu** in order to fetch the latest catalog of courses.
+  This module can be manually activated by the user from the _Collect Data Menu_ in order to fetch the latest catalog of courses.
   Once activated, it retrieves class information from the publicly displayed course listings on the University of Oregon classes website.
-  Upon retrieval, this module will send updated class information to the **Class and Status Data Store** module.
+  Upon retrieval, this module will send updated class information to the _Class and Status Data Store_ module.
 
 **Class and Status Data Store:** Database of courses and their additional information, student profiles containing individual course histories, and requirements for graduation.
 
-  * **Interaction:** This module receives data from the **Class Web Scraper**.
-  This allows it to provide (and in turn receive) up-to-date data from the **Adviser Interaction Center** modules.
-  The **Adviser Interaction Center**'s **Student Profile Management** and **Class Management** modules can access the **Class and Status Data Store** to add or edit student profiles and course histories.
+  * **Interaction:** This module receives data from the _Class Web Scraper_.
+  This allows it to provide (and in turn receive) up-to-date data from the _Adviser Interaction Center_ modules.
+  The _Adviser Interaction Center_'s _Student Profile Management_ and _Class Management_ modules can access the _Class and Status Data Store_ to add or edit student profiles and course histories.
 
 
 _**Adviser Interaction Center (UI):**_ These modules together provide a graphically navigable interface to access and manipulate information provided by the system's other components.
 
 * **Student Profile Selection:** Interface for selecting and managing student profiles. Also serves as the welcome screen on program startup.
 
-  * **Interaction:** This module receives and updates the list of student profiles from the **Class and Status Data Store**.
+  * **Interaction:** This module receives and updates the list of student profiles from the _Class and Status Data Store_.
 
 * **Collect Data Menu:** Interface from which the user may fetch class data, especially for new terms.
 
-  * **Interaction:** This module triggers collection of new class data by the **Class Web Scraper**.
+  * **Interaction:** This module triggers collection of new class data by the _Class Web Scraper_.
 
 * **Class Management:** Graphical user interface for managing student profiles, listing courses, and updating course history
   
-  * **Interaction:** This module will interact with the **Class and Status Data Store**, mainly to receive existing course histories of students as well as update that information.  
+  * **Interaction:** This module will interact with the _Class and Status Data Store_, mainly to receive existing course histories of students as well as update that information.  
 
 * **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
   
-  * **Interaction:** This module will interact with the **Class and Status Data Store** for degree requirements, additional information regarding specific courses for specific terms, and the student's current course history.
+  * **Interaction:** This module will interact with the _Class and Status Data Store_ for degree requirements, additional information regarding specific courses for specific terms, and the student's current course history.
 
 
 ### 3.2 Design Rationale
 
-_Maintainability_, more specifically _changeability_, is one advantage of defining a clear flow of data from the **Information Accumulation** components, to the **Data Store**, and finally to the **User Interaction** modules. For example, if a change to the way the system collects information from _classes.uoregon.edu_ is required, that change can be made independently of other software components. Similarly, changes in the **User Interaction Center** module do not require significant changes to already existing functions of the **Class and Status Data Store** or **Information Accumulation** modules.
+**_TODO_:** Review design rationale section for additions and improvements
 
-Additionally, the system has a degree of _reliability_ and _fault tolerance_. Though the **User Interaction Center** module require information from the **Data Store** and the **Data Store** is dependent on data from the **Information Accumulation** module, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using existing data, and recovering the system would only involve recovery of the component that failed.
+**Maintainability**, more specifically **changeability**, is one advantage of defining a clear flow of data from the _Class Web Scraper_, to the _Class and Status Data Store_, and finally to the _Adviser Interaction Center_ modules. For example, if a change to the way the system collects information from `classes.uoregon.edu` is required, that change can be made independently of other software components.
+Similarly, changes in the _Adviser Interaction Center_ modules do not require significant changes to existing functions of the _Class and Status Data Store_ or _Class Web Scraper_ modules.
+
+Additionally, this design allows the system to have a degree of **reliability** and **fault tolerance**. Though the _Adviser Interaction Center_ modules require information from the _Class and Status Data Store_ and the _Class and Status Data Store_ is dependent on data from the _Class Web Scraper_, if an issue in one of the modules cause a failure to provide up-to-date information, other modules can still operate using the existing database with outdated but otherwise valid information and logic.
 
 
 ## 4. Software Modules
 
-**TODO: Add diagrams and specific design descriptions to each module**
+**_TODO_:** Add diagrams and design descriptions to each module
 
 #### 4.1 Class Web Scraper
 
-![Figure 4.1.1 Static UML class diagram for Class Web Scraper](img/ClassDiagram-ClassWebScraper.png)
+**_Module's role and primary function_**
+
+The purpose of this module is to allow the system to capture and parse class information from `classes.uoregon.edu` automatically en masse. This information not only includes term-specific course listings, but also additional data such as lecture/lab times, the instructor, a course summary, and general education requirement groupings.
+
+**_Interface specification_**
+
+This module will access the _Class and Status Data Store_ directly to save the collected course data. The module will be triggered manually by the user through the **Collect Data Menu** module.
+
+**_Static and dynamic models_**
+
+![Figure 4.1.1 Static UML class diagram for Class Web Scraper](img/models/ClassWebScraper-static.png)
 
 **Figure 4.1.1** Static UML class diagram for Class Web Scraper
 
-**Purpose:** The purpose of this module is to allow the system to capture class information from classes.uoregon.edu and ensure that its properly parsed. This information includes data such as lecture/lab times, the lecturer, the cost of the course, and a course summary.
+![Figure 4.1.2 Dynamic model placeholder for Class Web Scraper](img/models/ClassWebScraper-dynamic.png)
 
-**Interactions:** This module will interact directly with the class and status data store to save the information either to disk or to a location. The class web scraper will also be triggered by the data processing schedule at runtime.
+**Figure 4.1.2** Dynamic model placeholder for Class Web Scraper
 
-**Rationale:** A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or adviser with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
+**_Design rationale_**
+
+A module designated for scraping class information is essential because this information is required by the system to accurately provide a student or adviser with scheduling solutions. Furthermore since the HTML structure of this website is unique, the parser used to scrape the majors requirements would not be applicable. This makes modifying the module easier in the event that the format of [classes.uoregon.edu](http://classes.uoregon.edu) ever changes, without effecting the other modules.
 
 
 ### 4.2 Class and Status Data Store
 
-![Figure 4.2.1 Static UML class diagram for Class and Status Data Store](img/ClassDiagram-DataStore.png)
+**_Module's role and primary function_**
 
-**Figure 4.2.1** Static UML class diagram for Class and Status Data Store
+The purpose of the _Class and Status Data Store_ is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
 
-**Purpose:** The purpose of the **Class and Status Data Store** is to store the relevant data pertaining to the classes the student being advised must take or desires to take. In addition to the class itself, this module stores the number of remaining spaces in the class, the time & date of the class, and the instructor of the class. 
+**_Interface specification_**
 
-**Interactions:** This module consistently receives fresh data from **Information Accumulation Modules**. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the **User Interaction Center** modules. 
+This module consistently receives fresh data from **Information Accumulation Modules**. This allows it to provide the data to the background notification system, in the event a previously full class now has an available spot. Furthermore, it provides the data used by the **User Interaction Center** modules. 
 
-**Rationale:** The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
+**_Static and dynamic models_**
+
+![Figure 4.2.1 Static UML class diagram for Class and Status Data Store](img/models/ClassAndStatusDataStore-static.png)
+
+**Figure 4.2.1** Static UML class diagram for _Class and Status Data Store_
+
+![Figure 4.2.2 Dynamic model placeholder for Class and Status Data Store](img/models/ClassAndStatusDataStore-dynamic.png)
+
+**Figure 4.2.2** Dynamic model placeholder for _Class and Status Data Store_
+
+**_Design rationale_**
+
+The data collected from the **Information Accumulation Modules** will be converted to JSON format and stored in a SQLite database. This enables the system to ensure that the data being stored is in a uniform format that other modules rely on.  Additionally, the data is stored in a secure location to be reliably accessed by the other modules.
 
 
 ### 4.3 Adviser Interaction Center (UI)
 
 #### 4.3.1 Student Profile Management
 
-**Purpose:**
+**_Module's role and primary function_**
+
+**_TODO_:** Describe the module's purpose and function here
+
+**_Interface specification_**
+
+**_TODO_:** Describe the module's interactions and interfaces with other components here
+
+**_Static and dynamic models_**
+
+**_TODO_:** Add static and dynamic models of the component here
+
+![Figure 4.3.1 Static model placeholder for Student Profile Management module](img/models/StudentProfileManagement-static.png)
+
+**Figure 4.3.1** Static model placeholder for _Student Profile Management_ module
+
+![Figure 4.3.2 Dynamic model placeholder for Student Profile Management module](img/models/StudentProfileManagement-dynamic.png)
+
+**Figure 4.3.2** Dynamic model placeholder for _Student Profile Management_ module
+
+**_Design rationale_**
+
+**_TODO_:** Describe the above models and provide rationale here
 
 
 #### 4.3.2 Collect Data Menu
 
-**Purpose:**
+**_Module's role and primary function_**
+
+**_TODO_:** Describe the module's purpose and function here
+
+**_Interface specification_**
+
+**_TODO_:** Describe the module's interactions and interfaces with other components here
+
+**_Static and dynamic models_**
+
+**_TODO_:** Add static and dynamic models of the component here
+
+![Figure 4.3.3 Static model placeholder for Collect Data Menu](img/models/CollectData-static.png)
+
+**Figure 4.3.3** Static model placeholder for _Collect Data Menu_
+
+![Figure 4.3.4 Dynamic model placeholder for Student Profile Management module](img/models/CollectData-dynamic.png)
+
+**Figure 4.3.4** Dynamic model placeholder for _Collect Data Menu_
+
+**_Design rationale_**
+
+**_TODO_:** Describe the above models and provide rationale here
 
 
 #### 4.3.3 Class Management
 
-**Purpose:** The class management module is designed to present the user with class information in a simple and insightful way. The user will be able to select which classes they have already taken and flag classes they are interested in taking. The system will indicate which classes will help progress the user towards graduating. For each class, the information that will be displayed is: 
+**_Module's role and primary function_**
 
-* The number of remaining spots
-* The time, days, and location
-* The lecturer
-* The course summary
+**_TODO_:** Describe the module's purpose and function here
 
-**Interactions:** This module will interact with the class and status data store, mainly to gather class information and allow monitoring of a student's courses of interest. 
+**_Interface specification_**
 
-**Rationale:**  The Class Management module enables the system to collect user information via user input. It displays classes, grouped by their subject, in an organized manner. This system saves the data of completed classes and flagged classes to a discrete location in the user's system so that it may be accessed on a later use. The result of this design is that the Class Management module may undergo maintenance without effecting the performance of the Long Term Planning module.
+**_TODO_:** Describe the module's interactions and interfaces with other components here
+
+**_Static and dynamic models_**
+
+**_TODO_:** Add static and dynamic models of the component here
+
+![Figure 4.3.5 Static model placeholder for Class Management module](img/models/ClassManagement-static.png)
+
+**Figure 4.3.5** Static model placeholder for _Class Management_ module
+
+![Figure 4.3.6 Dynamic model placeholder for Class Management module](img/models/ClassManagement-dynamic.png)
+
+**Figure 4.3.6** Dynamic model placeholder for _Class Management_ module
+
+**_Design rationale_**
+
+**_TODO_:** Describe the above models and provide rationale here
 
 
 #### 4.3.4 Long Term Planning
 
-**Purpose:** The long term planning module is designed to provide an effective interface to the user for planning out their long term goals throughout their college career. The user will be able to input their major(s) to limit the scope of the system's schedules. It will provide information to the student being advised about what terms to take certain classes and how to evenly spread out their classes over four years of education.
+**_Module's role and primary function_**
 
-**Interactions:** This module will interact with the class and status data store for information about classes provided at the University of Oregon, as well as the student’s degree audit on Duckweb.
+**_TODO_:** Describe the module's purpose and function here
 
-**Rationale:** This module provides the system with the functionality of long term planning. Since the University of Oregon  only releases the schedule for one term in advance, this module will predict the schedule of classes by analyzing which terms classes are historically offered in. This will allow the system to provide the user predicted schedules so that they may easily visualize their progress towards graduation.
+**_Interface specification_**
+
+**_TODO_:** Describe the module's interactions and interfaces with other components here
+
+**_Static and dynamic models_**
+
+**_TODO_:** Add static and dynamic models of the component here
+
+![Figure 4.3.7 Static model placeholder for Long Term Planning module](img/models/LongTermPlanning-static.png)
+
+**Figure 4.3.7** Static model placeholder for _Long Term Planning_ module
+
+![Figure 4.3.8 Dynamic model placeholder for Long Term Planning module](img/models/LongTermPlanning-dynamic.png)
+
+**Figure 4.3.8** Dynamic model placeholder for _Long Term Planning_ module
+
+**_Design rationale_**
+
+**_TODO_:** Describe the above models and provide rationale here
 
 
-## 5. Operational Scenarios (Use Cases)
+## 5. Dynamic Models of Operational Scenarios (Use Cases)
 
 **TODO: Update all use case descriptions to match that of SRS.**
 
