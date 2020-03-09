@@ -1,11 +1,5 @@
 # Software Design Specification
 
-**_TODO_:**
-
-* Provide new descriptions or update current content of [Software Modules](#4-software-modules) section.
-* Update use cases to reflect design decisions and highlight behind-the-scenes technical aspects
-* Add diagrams (both static and dynamic) as appropriate.
-
 |Authors|Key|
 |---|---|
 |Ryan Gurnick|rg|
@@ -71,7 +65,11 @@
 
 ## 2. System Overview
 
-This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisers. It provides useful information to the adviser and students being advised about which classes are available, how often they are offered, and which classes the student should take in order to make progress towards graduation. advisers will also be able to easily structure multiple course road maps for students' college careers based on their current status within a major (or set of majors). The program will provide this information by scraping data from classes.uoregon.edu and from the students degree audit or unofficial transcript on Duckweb should they choose to provide it.
+This project is designed to be a class registration and planning assistant primarily for use by University of Oregon advisers.
+It provides useful information to the adviser and students being advised about which classes are available and which classes the student should take in order to make progress towards graduation.
+Advisers will also be able to easily structure potential course roadmaps for students' college careers based on major degree requirements and the student's course history.
+Advisers will also be able to save and manage such information for multiple students for future use.
+The system will provide course information by web scraping data from `classes.uoregon.edu` and manage all its data in a local database.
 
 
 ## 3. Software Architecture
@@ -84,7 +82,7 @@ This project is designed to be a class registration and planning assistant prima
 
 Below is the set of components as well as a brief description of their function and interactions with other components:
 
-**Class Web Scraper:** Accesses [classes.uoregon.edu](http://classes.uoregon.edu) to collect information regarding classes offered and the related metadata for the class offering.
+**Class Web Scraper:** Accesses `classes.uoregon.edu` to collect information regarding classes offered and the related metadata for the class offering.
   
   * **Interaction:** 
   This module can be manually activated by the user from the _Collect Data Menu_ in order to fetch the latest catalog of courses.
@@ -108,13 +106,13 @@ _**Adviser Interaction Center (UI):**_ These modules together provide a graphica
 
   * **Interaction:** This module triggers collection of new class data by the _Class Web Scraper_.
 
-* **Class Management:** Graphical user interface for managing student profiles, listing courses, and updating course history
+* **Class Management:** Interface for viewing an exhaustive list of courses by term and for updating the course history of a student.
   
   * **Interaction:** This module will interact with the _Class and Status Data Store_, mainly to receive existing course histories of students as well as update that information.  
 
-* **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly
+* **Long Term Planning:** Assesses and displays major and degree requirements to fulfill and also creates and shows long term roadmaps accordingly.
   
-  * **Interaction:** This module will interact with the _Class and Status Data Store_ for degree requirements, additional information regarding specific courses for specific terms, and the student's current course history.
+  * **Interaction:** This module will interact with the _Class and Status Data Store_ for degree requirements, additional information on courses that meet the wanted criteria for specific terms, and the student's current course history.
 
 
 ### 3.2 Design Rationale
