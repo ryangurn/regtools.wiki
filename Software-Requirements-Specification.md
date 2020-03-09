@@ -39,47 +39,46 @@
 | 03/01/2020 | jg | Updated use cases to reflect current implementation decisions including deleting deprecated use cases |
 | 03/05/2020 | jg | Made updates and corrections to all use case flowchart diagrams |
 | 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
+| 03/08/2020 | om | Updating sections to match the current functionality of the system |
 
 
 ## 2. The Concept of Operations
 
 ### 2.1 Current System or Situation
 
-It is currently time consuming and difficult for advisers at the University of Oregon to provide solutions to students who are seeking assistance with their registration. advisers can see up to ten students a day, each with their own unique interests and needs. For each student, an adviser must diligently read through that student's transcript as well as that student's major requirements, if they have declared a major. To successfully evaluate the students current situation, the adviser must then determine which of the requirements the student has or hasn't satisfied. If the student seeking assistance is undeclared, the adviser must suggest courses that overlap between the various majors the student is considering.
+It is currently time consuming and difficult for advisers at the University of Oregon to provide solutions to CIS students who are seeking assistance with their registration. Advisers can see up to ten students a day, each with their own unique interests and needs. For each student, an adviser must diligently read through that student's transcript as well as that student's major requirements. To successfully evaluate that students current situation, the adviser must then determine which of the requirements the student has or hasn't satisfied. 
 
-It should be acknowledged that the _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to both advisers and students. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Also missing, is the ability to group overlapping requirements across majors and minors. This makes it difficult to assess the theoretical minimum and maximum credits and course load needed for anything more than a single major.
+It should be acknowledged that the _Degree Guide_, a tool that assesses a student's completion of major/minor and general degree requirements and their completion, is already available to both advisers and students on Duckweb. However, _Degree Guide_ can only categorize and list course requirements. It cannot provide information on what classes are prerequisites for other classes, which classes satisfy a specific requirment that the student is yet to fulfill, nor can it recommend a sequence or priority list of courses for the student to take based on a long-term plan. Due to the *Degree Guide's* limited scope, advisers must handle these tasks themselves. 
 
-In addition, it is currently difficult to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisers can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the adviser, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisers opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
+In addition to the _Degree Guide's_ limitations, it is difficult for advisers to access information on courses that the student may want to take in the future due to the fact that the university only publishes courses one term in advance. If the student is already aware of which classes they would like to take or is seeking a two year plan, advisers can inspect the university's class website of years past in order to make predictions on the future schedule. This requires a lot of tedious work for the adviser, taking up a lot of the limited time that could be better used for actually advising the student. Due to this, some advisers opt to give students a suggested schedule by simply suggesting classes that seem to follow a sequence or fulfill a requirement. This process can result in an inefficient solution in the event a class is not offered in the suggested term, potentially delaying the students progress towards graduation and thus costing them thousands of dollars. 
 
 
 ### 2.2 Justification for a New System
 
-As stated in the previous section, advisers at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisers can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but also cost them thousands of dollars. 
+As stated in the previous section, advisers at the University of Oregon help students determine which classes they need to take in order to progress towards graduation. During class registration periods, advisers can only see about ten students per day resulting with students having to wait up to two weeks to for an appointment. Therefore the majority of students are unable to successfully schedule an advising appointment at an appropriate time and are forced to register for classes unadvised. This can lead to a student registering for classes which they do not have to take, which may not only delay their graduation but can also end up costing them thousands of dollars. 
 
-Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, checking the student's major(s) requirements, looking for overlapping requirements if the student is undeclared, and trying to predict the availability of classes. _Registration Tools_ will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment while also decreasing the number of students who end up registering for classes which they do not need to take. 
+Part of the reason each advising session takes so long, is the repetetive and tedious work advisers do such as checking the student's degree guide, trying to predict the availability of classes for a given term, and figuring out which requirements a student should aim to satisfy without overwhelming them. _Registration Tools_ will _automate_ these steps, decreasing the amount of time for each advising session. As a result, advisers will be able to meet with more students in a given day, thus significantly decreasing the wait time students experience when scheduling an advising appointment. Additionally, this will also decrease the number of students who end up registering for classes which they do not need to take. 
 
 ### 2.3 Operational Features of the Proposed System
 
-The proposed system, _Registration Tools_, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major/minor requirements.
+The proposed system, _Registration Tools_, is being created with the intent of providing advisers at the University of Oregon with quick and reliable assistance during registration periods and with long term planning of major requirements.
 
-* The system allows advisers to easily enter a students academic information 
-* Undeclared students will have the ability to enter the majors that they are considering, the system will automatically analyze each majors requirements in search of overlaps. 
-  * The system will then suggest the classes which will ultimately help progress the student towards graduation, regardless of the major they end up selecting later on. 
-* The system will attempt to project class schedules for future terms based on historical data on course availability to aid in the long term scheduling of classes.
+* The system allows advisers to add new students and their academic information into the database
+  * Advisers will be able to easily update each student's academic information
+* The system will allow advisers to easily collect new class information based on a subject, term, and year
+* The system will display a student's progress towards completing their major's requirements
 
 
 ### 2.4 User Classes
 
-The target user for _Registration Tools_ is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions. 
-
-The student must be currently enrolled at the UO with a minimum of 1 quarter left in the completion of their major(s).
+The target user for _Registration Tools_ is advisers at the University of Oregon, although it has the potential to be expanded to other educational institutions
 
 
 ### 2.5 Modes of Operation
 
 In this system, the _**adviser use mode**_ is the primary mode of operation. 
 
-* **adviser use mode** provides the adviser with relevant information pertaining to the suggested classes they should present to the student based on the students current majors/minors combination. In this mode, the adviser will be able to input the students academic information which will be saved by the system and generate a long term plan for the student using the predicted scheduling of classes. 
+* **adviser use mode** provides the adviser with all of the tools they need to successfully advise their students. In this mode, the adviser will be able to easily add new student, update a student's academic information, view and collect new information about classes, and view which requirements the student has or hasn't completed. 
 
 
 ### 2.6 Operational Scenarios (Also Known as “Use Cases”)
