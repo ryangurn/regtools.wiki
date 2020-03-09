@@ -86,7 +86,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 #### Case A: First Meeting
 
-![Figure 2.6.1 Dynamic flowchart diagram of Case A](img/CaseA.png)
+![Figure 2.6.1 Dynamic flowchart diagram of Case A](img/usecases/CaseA.png)
 
 **Figure 2.6.1** Dynamic flowchart diagram of Case A
 
@@ -115,7 +115,7 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 #### Case B: Updating a student's academic information
 
-![Figure 2.6.2 Dynamic flowchart diagram of Case B](img/CaseB.png)
+![Figure 2.6.2 Dynamic flowchart diagram of Case B](img/usecases/CaseB.png)
 
 **Figure 2.6.2** Dynamic flowchart diagram of Case B
 
