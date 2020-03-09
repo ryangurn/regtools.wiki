@@ -222,11 +222,11 @@ The data collected from the **Information Accumulation Modules** will be convert
 
 **_TODO_:** Add static and dynamic models of the component here
 
-![Figure 4.3.3 Static model placeholder for Collect Data Menu](img/models/CollectData-static.png)
+![Figure 4.3.3 Static model placeholder for Collect Data Menu](img/models/CollectDataMenu-static.png)
 
 **Figure 4.3.3** Static model placeholder for _Collect Data Menu_
 
-![Figure 4.3.4 Dynamic model placeholder for Student Profile Management module](img/models/CollectData-dynamic.png)
+![Figure 4.3.4 Dynamic model placeholder for Student Profile Management module](img/models/CollectDataMenu-dynamic.png)
 
 **Figure 4.3.4** Dynamic model placeholder for _Collect Data Menu_
 
