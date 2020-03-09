@@ -40,6 +40,7 @@
 | 03/05/2020 | jg | Made updates and corrections to all use case flowchart diagrams |
 | 03/07/2020 | jg | all mentions of regTools changed to _Registration Tools_ |
 | 03/08/2020 | om | Updating sections to match the current functionality of the system |
+| 03/08/2020 | om | Updated use cases & use case diagrams |
 
 
 ## 2. The Concept of Operations
@@ -96,26 +97,20 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 **Preconditions:** An adviser at the University of Oregon has a scheduled meeting with a student for the very first time. Before the student arrives, the adviser logs in to DuckWeb and opens the student's Degree Audit. 
 
 1. The user launches _Registration Tools_ and is brought to the main menu.
+2. The user is prompted to choose the student's profile listed by name or other identifier.
+3. As expected the user notices the student does not appear in their list of students and clicks the _Add Student_ button
+4. The user enters the student's name, clicks _Add_, and is returned to the main menu
+5. The user sees the newly added name in their list of students, clicks on it, and is brought to the _Class Management_ page
+   1. In the event the user entered the name incorrectly they may click on the student's name and then click the _d_ key to delete the student
+6. The user enters the term and year the class was taken in, as well as the subject of the class
+   1. ex: Term: Spring, Year: 2020, Subject: CIS
+7. A list of relevant classes is displayed and the user clicks on the one taken by the student
+   1. The recently selected class now appears in the _Taken Classes_ list displayed on the screen and is saved in the database
+   2. In the event the user selected the wrong class, they may click on the newly added class in the _Taken Classes_ list to remove it 
+8. The user repeats steps 6-7 until all of the students taken classes have been added
+9. The user may return to the main menu or exit the program
 
-2. If necessary, the system performs initial information scraping to build a database of courses.
-
-3. The user is prompted to choose the student's profile listed by name or other identifier.
-
-4. The user notes that the student is not shown on the list and is yet to be recorded in the database.
-
-5. The user chooses the option to create a new profile and enters the student's name.
-
-6. The system prompts the user to fill out the rest of the student's information.
-
-7. The user clicks submit and the student is added as a new entry to the database.
-
-8. The system then displays a list of classes relevant to the student's major(s), grouped by the class subject (e.g CIS, MATH, ENG)
-
-9. The adviser goes through the students Degree Audit and checks off each class or degree requirement the student has completed and the system saves which classes the student has already taken.
-
-10. The user may return to the main menu or exit the program
-
-**Postconditions:** The student's data is successfully saved by the system in and readily available upon the next use.
+**Postconditions:** The student's data is saved by the system in a database and is readibly available upon the next use.
 
 
 #### Case B: Updating a student's academic information
@@ -130,19 +125,17 @@ In this system, the _**adviser use mode**_ is the primary mode of operation.
 
 **Preconditions:** The student being advised has finished new courses since first completing [Case A](#case-a-first-meeting) or last completing the actions in this scenario.
 
-1. The user launches _Registration Tools_ and is brought to the homescreen.
+1. The user launches _Registration Tools_ and is brought to the main menu.
+2. The user clicks on the name of the student they are meeting with and is brought to the _Class Management_ page.
+3. The user selects the term and the year the classes were taken in as well as the subject of the recently taken class
+1. ex: Term: Spring, Year: 2020, Subject: CIS
+4. A list of relevant classes is displayed and the user clicks on the one taken by the student
+   1. The recently selected class now appears in the _Taken Classes_ list displayed on the screen and is saved in the database
+   2. In the event the user selected the wrong class, they may click on the newly added class in the _Taken Classes_ list to remove it 
+5. The user repeats steps 3-4 until all the recently taken classes have been added 
+6. The user may return to the main menu or exit the program
 
-2. The user selects the class management option and chooses the student's profile from a list of names or other identifiers.
-
-3. The system displays a list of classes relevant to the user's major(s), grouped by the class subject (e.g CIS, MATH, ENG, etc.).
-
-4. The user goes through each subject and marks the classes which the student has newly completed.
-
-5. The system appends this new data to the student profile created in [Case A](#case-a-first-meeting). 
-
-6. The user is now ready to use all functionality of the system with updated information. 
-
-**Postconditions:** The student's data is updated and ready for future use with all system functions.
+**Postconditions:** The student's updated data is saved by the system in a database and is readibly available upon the next use.
 
 
 #### Case C: Viewing major/degree progress and potential roadmaps
