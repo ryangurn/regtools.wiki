@@ -12,7 +12,6 @@
 ## Official Documents
 
 * [Final Requirements Checklist for Turn-In](https://docs.google.com/document/d/1LBQ4EotUFya9kV8REL8Y6AawluF5evmUmgEoFgUca0g/edit)
-
 * [README](https://docs.google.com/document/d/1dJuuXpOXU0jQO3B0wtFW20xtQBfkC7bTvdoxtneOg7I/edit)
 * [Project Plan](https://docs.google.com/document/d/1g8MjDldSregMIumkU8WDmI7IcNWy0eQNz6UHEUT8Ovk/edit)
 * [Installation Instructions](https://docs.google.com/document/d/19vdTQCq3MfM35SK_72IZsW4HerPcwOaFW00gV2Vp1xA/edit)
