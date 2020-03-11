@@ -33,8 +33,8 @@
 
 ## Branch Breakdown
 
-1. `master` - This is where final code will end up.
-2. `ParserDev` - This is the branch that will provide space for development of the parsers.
+1. `master` - This is where the final code will end up.
+2. `ParserDev` - This is the branch that will provide space for the development of the parsers.
 3. `GUIDev` - This is the branch that will provide space for the development of the various windows and graphical user interfaces.
 4. `IntegrationDev` - This branch is to be deprecated. This is an outdated branch that was being used to integrate the GUI and parsing/database portions of the codebase.
-5. `IntegrationDevV2` - This is the branch where integration of the GUI and backend codebase as well as the final stages of development are taking place.
+5. `IntegrationDevV2` - This is the branch where the integration of the GUI and backend codebase, as well as the final stages of development, are taking place.
